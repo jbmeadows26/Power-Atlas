@@ -38,7 +38,9 @@ assert API.startswith("https://") and API.endswith(".neon.tech"), "Invalid publi
 MIRROR = os.environ.get("EA_PUBLIC_FALLBACK_DIR")
 MIRROR_ROUTES = {"/api/overview", *("/api/global-systems/" + c for c in ("WLD","US","CN","RU","IR"))}
 mirror_payloads = {}
-report = {"api": API, "checkedAtUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()), "routes":[], "problems":[]}
+report = {"api": API, "checkedAtUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()), "routes":[], "problems":[],
+          "clientResponseBytes":0,
+          "transferMeasurementNote":"HTTP response bytes read by this audit only; not Neon database-transfer attribution."}
 for route, keys in ROUTES:
     item = {"route":route}
     request = urllib.request.Request(API + route, headers={"Accept":"application/json","Origin":ORIGIN})
@@ -57,6 +59,8 @@ for route, keys in ROUTES:
         raw = b""
     try: payload=json.loads(raw)
     except Exception: payload=None
+    item["responseBytes"]=len(raw)
+    report["clientResponseBytes"]+=len(raw)
     item["keys"] = sorted(payload.keys())[:25] if isinstance(payload,dict) else []
     if isinstance(payload,dict) and isinstance(payload.get("records"),list):
         item["recordCount"]=len(payload["records"])

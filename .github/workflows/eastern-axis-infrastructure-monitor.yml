@@ -1,0 +1,67 @@
+name: Eastern Axis infrastructure quota monitor
+on:
+  pull_request:
+    paths:
+      - 'scripts/neon_quota_monitor.py'
+      - 'scripts/neon_release_recovery.py'
+      - 'tests/test_neon_*.py'
+      - '.github/workflows/eastern-axis-infrastructure-monitor.yml'
+      - '.github/workflows/eastern-axis-release-recovery.yml'
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ea-infrastructure-quota-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: long-moon-55587048
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify quota and recovery policy
+        run: python -m unittest discover -s tests -p 'test_neon_*.py' -v
+      - name: Read one control-plane project record
+        id: capture
+        run: |
+          mkdir -p audit-output
+          if [ -z "$NEON_API_KEY" ]; then
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            echo 'NEON_API_KEY is unavailable; quota state was not inferred.' > audit-output/infrastructure-monitor-unavailable.txt
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID" \
+            -o audit-output/neon-project.json
+          echo 'configured=true' >> "$GITHUB_OUTPUT"
+      - name: Calculate quota state and growth
+        if: steps.capture.outputs.configured == 'true'
+        run: |
+          python scripts/neon_quota_monitor.py \
+            --project-json audit-output/neon-project.json \
+            --previous site/development-control/infrastructure-health.json \
+            --output audit-output/infrastructure-health.json \
+            --observed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open('audit-output/infrastructure-health.json'))
+          q=d['quota']
+          print(f"## Neon transfer budget\n\nState: **{q['state']}** · {q['percentUsed']}% · {q['remainingBytes']} bytes remaining · reported reset {q['reportedResetAt']}")
+          PY
+      - name: Preserve every monitoring attempt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-infrastructure-monitor-${{ github.run_id }}
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 30

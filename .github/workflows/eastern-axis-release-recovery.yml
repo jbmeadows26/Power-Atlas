@@ -1,0 +1,73 @@
+name: Eastern Axis bounded release recovery
+on:
+  schedule:
+    - cron: '47 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: ea-bounded-release-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: long-moon-55587048
+      NOT_BEFORE: '2026-12-01T00:00:00Z'
+      API_BASE: 'https://br-icy-recipe-bbq0sogp-eapublicapi.compute.c-15.us-east-1.aws.neon.tech'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stop when the latest main release is already deployed
+        id: release
+        run: |
+          mkdir -p audit-output
+          deployed="$(curl --fail --silent --show-error --max-time 20 https://jbmeadows26.github.io/Power-Atlas/release-identity.json | python -c 'import json,sys; print(json.load(sys.stdin).get("commit", ""))' || true)"
+          echo "deployed=$deployed" >> "$GITHUB_OUTPUT"
+          if [ "$deployed" = "$GITHUB_SHA" ]; then echo 'needed=false' >> "$GITHUB_OUTPUT"; else echo 'needed=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Verify actual quota headroom from the control plane
+        if: steps.release.outputs.needed == 'true'
+        run: |
+          test -n "$NEON_API_KEY" || { echo 'NEON_API_KEY is required for actual capacity verification; no deployment requested.'; exit 1; }
+          curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID" \
+            -o audit-output/neon-project.json
+          python scripts/neon_quota_monitor.py \
+            --project-json audit-output/neon-project.json \
+            --previous site/development-control/infrastructure-health.json \
+            --output audit-output/infrastructure-health.json \
+            --observed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          python - <<'PY'
+          import json
+          q=json.load(open('audit-output/infrastructure-health.json'))['quota']
+          if q['percentUsed'] >= 70: raise SystemExit('Insufficient transfer headroom for a full release: '+str(q['percentUsed'])+'% used')
+          PY
+      - name: Execute one bounded recovery probe
+        if: steps.release.outputs.needed == 'true'
+        run: |
+          python scripts/neon_release_recovery.py --base "$API_BASE" \
+            --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --not-before "$NOT_BEFORE" \
+            --output audit-output/recovery-probe.json
+      - name: Run the complete public API acceptance audit once
+        if: steps.release.outputs.needed == 'true'
+        env:
+          EA_PUBLIC_FALLBACK_DIR: ${{ runner.temp }}/api-fallback
+        run: python eastern-axis/scripts/neon_api_audit.py
+      - name: Request the existing fully gated Pages release
+        if: steps.release.outputs.needed == 'true'
+        run: gh workflow run deploy-pages.yml --ref main
+      - name: Preserve unsuccessful and successful recovery attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-release-recovery-${{ github.run_id }}
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 30

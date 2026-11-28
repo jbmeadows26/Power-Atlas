@@ -43,6 +43,8 @@ export function router(routes: Record<string, Route[]>) {
 }
 
 type RecordEntry = { id: string; record?: any; [key: string]: any };
+type ListOptions = { limit?: number; where?: Record<string,string|string[]>; orderBy?: string[] };
+const SAFE_JSON_FIELD = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
 let dbInitialization: Promise<void> | null = null;
 function connection() {
   const url = process.env.EA_DATABASE_URL;
@@ -65,11 +67,26 @@ export const db = {
     const byId = new Map(rows.map((row: any) => [String(row.id), row.payload]));
     return ids.map(id => (byId.get(String(id)) as T) ?? null);
   },
-  async list<T>(collection: string, opts?: { limit?: number }): Promise<{ items: T[] }> {
+  async list<T>(collection: string, opts?: ListOptions): Promise<{ items: T[] }> {
     await ready();
     const limit = Math.min(1000, Math.max(1, Number(opts?.limit || 100)));
+    const params:any[]=[collection];
+    const clauses=['collection=$1'];
+    for(const [field,raw] of Object.entries(opts?.where||{})){
+      if(!SAFE_JSON_FIELD.test(field))throw new Error('Unsafe JSON filter field');
+      const values=(Array.isArray(raw)?raw:[raw]).filter(value=>typeof value==='string'&&value.length<=200);
+      if(!values.length)throw new Error('Empty JSON filter');
+      params.push(field,values);
+      clauses.push(`payload->>$${params.length-1} = ANY($${params.length}::text[])`);
+    }
+    const orderFields=(opts?.orderBy||[]).slice(0,3);
+    if(orderFields.some(field=>!SAFE_JSON_FIELD.test(field)))throw new Error('Unsafe JSON order field');
+    const order=orderFields.length
+      ? `COALESCE(${orderFields.map(field=>{params.push(field);return `NULLIF(payload->>$${params.length},'')`;}).join(',')},'') DESC, created_at DESC`
+      : 'created_at DESC';
+    params.push(limit);
     const rows = await connection().query(
-      'SELECT payload FROM eastern_axis_v2_records WHERE collection=$1 ORDER BY created_at DESC LIMIT $2', [collection, limit]
+      `SELECT payload FROM eastern_axis_v2_records WHERE ${clauses.join(' AND ')} ORDER BY ${order} LIMIT $${params.length}`, params
     );
     return { items: rows.map((row: any) => row.payload as T) };
   },
