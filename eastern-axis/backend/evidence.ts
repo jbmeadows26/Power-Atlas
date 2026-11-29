@@ -83,9 +83,9 @@ const sourceGroup=(url:string,fallback:string)=>{
 };
 export async function readEvidenceWorkbench() {
  const reads=await Promise.allSettled([
-   db.list<IndexedRecord>('intel_records',{limit:220}),
-   db.list<RunEntry>('intel_collection_attempts',{limit:80}),
-   db.list<CaptureEntry>('intel_capture_digests',{limit:80})
+   db.list<IndexedRecord>('intel_records',{limit:120,where:{sourceId:['doj','fara','cisa','ofac']},orderBy:['collectedAt']}),
+   db.list<RunEntry>('intel_collection_attempts',{limit:60,orderBy:['attemptedAt']}),
+   db.list<CaptureEntry>('intel_capture_digests',{limit:40,orderBy:['capturedAt']})
  ]);
  const from=<T>(i:number):T[]=>reads[i].status==='fulfilled'?(reads[i] as PromiseFulfilledResult<{items:T[]}>).value.items:[];
  const indexed=from<IndexedRecord>(0).filter(r=>['doj','fara','cisa','ofac'].includes(r.sourceId||''))

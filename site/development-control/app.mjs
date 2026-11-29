@@ -3,7 +3,7 @@ import {summarizeAcceptance} from './acceptance-rules.mjs';
 const root=document.querySelector('#requirements'),summary=document.querySelector('#acceptance-summary');
 const node=(tag,text)=>{const element=document.createElement(tag);if(text!==undefined)element.textContent=text;return element;};
 try {
- const [registryResponse,identityResponse,analystResponse]=await Promise.all([fetch('./acceptance.json',{cache:'no-store'}),fetch('../release-identity.json',{cache:'no-store'}).catch(()=>null),fetch('../business-intelligence/data/analyst-registry.json',{cache:'no-store'}).catch(()=>null)]);
+ const [registryResponse,identityResponse,analystResponse,infrastructureResponse]=await Promise.all([fetch('./acceptance.json',{cache:'no-store'}),fetch('../release-identity.json',{cache:'no-store'}).catch(()=>null),fetch('../business-intelligence/data/analyst-registry.json',{cache:'no-store'}).catch(()=>null),fetch('./infrastructure-health.json',{cache:'no-store'}).catch(()=>null)]);
  if(!registryResponse.ok)throw new Error('Registry unavailable');
  const data=await registryResponse.json();
  let releaseContext=null;
@@ -53,4 +53,15 @@ try {
    analystMount.append(details);
   }
  }else analystMount.append(node('p','Analyst execution registry is unavailable. No operational or production status is inferred.'));
+ const infrastructureMount=document.querySelector('#infrastructure');
+ if(infrastructureResponse?.ok){
+  const health=await infrastructureResponse.json(),quota=health.quota;
+  if(health.schema!=='eastern-axis.infrastructure-health.v1'||!Number.isFinite(quota?.usedBytes)||!Number.isFinite(quota?.limitBytes))throw new Error('Infrastructure health invalid');
+  infrastructureMount.append(node('p',`Observed ${health.observedAt} from ${health.source}`));
+  infrastructureMount.append(node('p',`Transfer: ${quota.usedBytes.toLocaleString()} / ${quota.limitBytes.toLocaleString()} bytes (${quota.percentUsed}%). State: ${quota.state}. Remaining: ${quota.remainingBytes.toLocaleString()} bytes.`));
+  infrastructureMount.append(node('p',`Provider-reported reset: ${quota.reportedResetAt}. Reset independently verified: ${quota.resetVerified?'yes':'no'}.`));
+  infrastructureMount.append(node('p',`Availability: ${health.availability.status}. Affected services: ${health.availability.affectedServices.join(', ')||'None established'}. ${health.availability.reason}`));
+  infrastructureMount.append(node('p',`Daily growth: ${health.growth.dailyBytes??'Unavailable'}. Expected exhaustion: ${health.growth.expectedExhaustionAt??'Unavailable'}. ${health.growth.basis}`));
+  if(health.measurements)infrastructureMount.append(node('p',`Measured deployment-audit response bytes: ${health.measurements.deploymentAuditClientResponseBytes.toLocaleString()}. Database row bound: ${health.measurements.inspectedDatabaseRowBound.before} → ${health.measurements.inspectedDatabaseRowBound.after} (${health.measurements.inspectedDatabaseRowBound.reductionPercent}%); ${health.measurements.inspectedDatabaseRowBound.status}.`));
+ }else infrastructureMount.append(node('p','Infrastructure telemetry is unavailable. Capacity is not inferred.'));
 }catch(error){summary.textContent='Acceptance registry or current-release context is invalid. No readiness claim can be computed.';}

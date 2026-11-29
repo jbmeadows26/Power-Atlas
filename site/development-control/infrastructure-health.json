@@ -1,0 +1,65 @@
+{
+  "schema": "eastern-axis.infrastructure-health.v1",
+  "observedAt": "2026-11-28T18:20:29Z",
+  "source": "Authenticated Neon control-plane project metadata; no customer database query.",
+  "project": {
+    "id": "long-moon-55587048",
+    "name": "Eastern Axis Intelligence"
+  },
+  "quota": {
+    "usedBytes": 3034107856,
+    "limitBytes": 3000000000,
+    "remainingBytes": 0,
+    "percentUsed": 101.137,
+    "state": "exhausted",
+    "reportedResetAt": "2026-12-01T00:00:00Z",
+    "resetVerified": false
+  },
+  "thresholds": {
+    "advisory": 70.0,
+    "elevated": 85.0,
+    "critical": 95.0,
+    "exhausted": 100.0
+  },
+  "growth": {
+    "dailyBytes": null,
+    "expectedExhaustionAt": null,
+    "basis": "Requires at least two control-plane observations; unavailable values are not zero."
+  },
+  "availability": {
+    "status": "unavailable",
+    "affectedServices": [
+      "allied-sanctions",
+      "energy-supply",
+      "source-monitor"
+    ],
+    "reason": "Transfer quota exhausted"
+  },
+  "measurements": {
+    "deploymentAuditClientResponseBytes": 144496,
+    "measurementScope": "One complete public API audit on 2026-11-28; HTTP response bytes read by the audit, not Neon database-transfer attribution.",
+    "largestObservedResponses": [
+      {"path": "/api/overview", "bytes": 61518},
+      {"path": "/api/factbook/countries", "bytes": 19407},
+      {"path": "/api/defense-intel", "bytes": 16582},
+      {"path": "/api/world-signals", "bytes": 8116},
+      {"path": "/api/factbook/RU", "bytes": 7120}
+    ],
+    "inspectedDatabaseRowBound": {
+      "before": 740,
+      "after": 328,
+      "reductionPercent": 55.7,
+      "status": "source-level bound; post-reset byte measurement pending"
+    }
+  },
+  "observations": [
+    {
+      "observedAt": "2026-11-28T18:20:29Z",
+      "usedBytes": 3034107856
+    }
+  ],
+  "limitations": [
+    "The free plan does not expose daily branch-consumption telemetry; per-query byte attribution is unavailable.",
+    "The reported reset timestamp is an expectation until a later control-plane observation confirms restored capacity."
+  ]
+}

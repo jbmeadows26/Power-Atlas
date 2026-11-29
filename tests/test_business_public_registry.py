@@ -36,3 +36,11 @@ class PublicRegistryTests(unittest.TestCase):
   self.assertIn('production ${analyst.productionVerificationStatus}',js)
   self.assertIn('Historical failures remain visible after later success.',js)
   self.assertNotIn("operationalStatus==='operational'",js)
+ def test_control_center_labels_observed_infrastructure_without_assuming_reset(self):
+  health=json.loads((ROOT/'site/development-control/infrastructure-health.json').read_text())
+  js=(ROOT/'site/development-control/app.mjs').read_text()
+  self.assertEqual(health['quota']['state'],'exhausted')
+  self.assertFalse(health['quota']['resetVerified'])
+  self.assertIsNone(health['growth']['dailyBytes'])
+  self.assertIn('Reset independently verified:',js)
+  self.assertIn("Daily growth: ${health.growth.dailyBytes??'Unavailable'}",js)

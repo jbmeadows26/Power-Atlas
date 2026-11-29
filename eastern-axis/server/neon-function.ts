@@ -1,4 +1,5 @@
 import { handler as application, invokeScheduledJob } from '../backend/index';
+import { createHash } from 'node:crypto';
 
 /**
  * Public cross-origin adapter for Neon Functions.
@@ -7,6 +8,18 @@ import { handler as application, invokeScheduledJob } from '../backend/index';
  * connections with a pooled pg client, as recommended for long-lived Neon Functions.
  */
 const defaultAllowedOrigins = ['https://jbmeadows26.github.io'];
+type CachedResponse={body:string;contentType:string;etag:string;storedAt:number;expiresAt:number;ttlSeconds:number};
+const publicGetCache=new Map<string,CachedResponse>();
+const cacheSeconds=(path:string)=>path.startsWith('/api/factbook/')||path==='/api/defense-intel'?300:60;
+const responseHeaders=(cors:Record<string,string>,entry:CachedResponse)=>({
+  ...cors,'Content-Type':entry.contentType,'ETag':entry.etag,
+  'Cache-Control':`public, max-age=${entry.ttlSeconds}, must-revalidate`,
+  'Age':String(Math.max(0,Math.floor((Date.now()-entry.storedAt)/1000)))
+});
+function retain(key:string,entry:CachedResponse){
+  publicGetCache.set(key,entry);
+  while(publicGetCache.size>128)publicGetCache.delete(publicGetCache.keys().next().value as string);
+}
 
 function allowedOrigin(request: Request): string | null {
   const origin = request.headers.get('origin');
@@ -72,6 +85,16 @@ export default {
     if (!process.env.EA_DATABASE_URL && process.env.DATABASE_URL) {
       process.env.EA_DATABASE_URL = process.env.DATABASE_URL;
     }
+    const cacheKey=url.pathname+url.search;
+    if(request.method==='GET'){
+      const cached=publicGetCache.get(cacheKey);
+      if(cached&&cached.expiresAt>Date.now()){
+        const headers=responseHeaders(cors,cached);
+        if(request.headers.get('if-none-match')===cached.etag)return new Response(null,{status:304,headers});
+        return new Response(cached.body,{status:200,headers});
+      }
+      if(cached)publicGetCache.delete(cacheKey);
+    }
     let body: unknown;
     if (request.method === 'POST') {
       if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
@@ -95,6 +118,15 @@ export default {
       });
       const headers = new Headers(result.headers);
       for (const [k, v] of Object.entries(cors)) headers.set(k, v);
+      if(request.method==='GET'&&result.status===200){
+        const responseBody=await result.text();
+        const ttlSeconds=cacheSeconds(url.pathname);
+        const entry:CachedResponse={body:responseBody,contentType:headers.get('content-type')||'application/json; charset=utf-8',
+          etag:'"'+createHash('sha256').update(responseBody).digest('hex')+'"',storedAt:Date.now(),expiresAt:Date.now()+ttlSeconds*1000,ttlSeconds};
+        retain(cacheKey,entry);
+        return new Response(responseBody,{status:200,headers:responseHeaders(cors,entry)});
+      }
+      headers.set('Cache-Control','no-store');
       return new Response(result.body, { status: result.status, headers });
     } catch (error) {
       console.error('Eastern Axis Neon adapter failed', error);

@@ -164,7 +164,7 @@ const SOURCE_IDS: FeedId[] = ['doj','fara','cisa','ofac'];
 export async function readIntelligenceDesk() {
   const [stateRead,recordRead,ofacRead] = await Promise.allSettled([
     db.get<FeedState>('intel_source_health', SOURCE_IDS, {consistent:true}),
-    db.list<IntakeRecord>('intel_records', { limit:240 }),
+    db.list<IntakeRecord>('intel_records', {limit:60,where:{sourceId:SOURCE_IDS,reviewState:'unreviewed'},orderBy:['date','collectedAt']}),
     readOFACMetadata()
   ]);
   const states = stateRead.status==='fulfilled'?stateRead.value:SOURCE_IDS.map(()=>null);

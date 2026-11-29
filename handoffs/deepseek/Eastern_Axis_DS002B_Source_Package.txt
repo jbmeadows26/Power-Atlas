@@ -1,0 +1,2477 @@
+EASTERN AXIS — DS-002B NEON TRANSFER EFFICIENCY ENGINEERING
+
+BASELINE COMMIT: 7a21bfef69664cf28be0b632d7a7d4f0af949484
+
+ENGINEERING ASSIGNMENT
+Perform initial engineering review of the zero-cost Neon transfer-control implementation. Verify query filtering semantics, cache correctness, freshness labelling, quota calculations, recovery gating, concurrency, and failure preservation. Identify any path that can report stale data as current, retry an explicit quota failure, dispatch deployment without measured headroom, or lose historical observations. Propose corrected unified diffs and executable regression tests. Distinguish measured client bytes, source-level row bounds, and unavailable provider query attribution. Do not deploy, alter infrastructure, disable gates, or claim tests were executed.
+
+FILE OWNERSHIP EXCLUSIONS
+Own only infrastructure efficiency, public API adapter/client, quota telemetry, recovery workflows and their tests. Exclude Business Digital Twin, private documents, vault, exposure/decision logic and acceptance-state promotion.
+
+REQUIRED HANDOFF FORMAT
+Return numbered findings with severity and exact source locations; proposed unified diffs labelled D1, D2, and so on; corrected or new regression tests; expected behavior; unresolved evidence needs; and a complete statement of commands actually executed. Do not claim repository writes, test execution, CI, merge, deployment or production verification unless actually performed. Codex owns final engineering and may modify or reject every proposal.
+
+SOURCE INTEGRITY MANIFEST
+Algorithm: SHA-256. Each line is digest, byte length, repository-relative path. Every source was verified byte-for-byte against the baseline commit. If a source lacks a trailing newline, the single newline immediately before its END SOURCE FILE delimiter is structural and excluded from the recorded byte length and digest.
+47a5360ef2ff9e569741d08735c4caedce0c5ad88d33e6a54383ecbd60d89797  14193  .github/workflows/deploy-pages.yml
+3d17e45e4626db7b3b86a5d8c6c24f55cdac44d08a1cc9bbce98205c0e9f9491  2651  .github/workflows/eastern-axis-infrastructure-monitor.yml
+dd025dd4b8c7ee25cb39ebf7fa5fdffd1d3a0180b0033fe51b61eef4d3ab17ff  3399  .github/workflows/eastern-axis-release-recovery.yml
+dc78ab3d7f39122ca249c28114775198270d850b198d113b34b27145ed2051c3  6726  eastern-axis/backend/runtime-sdk.ts
+a23a194589b2e6f40aee119a63ece86015915ca672606a8c20177304a1236494  13396  eastern-axis/backend/collector.ts
+3d18a370a2dd08312056cee2b6bbd8081419746c79c7c0807cc99f1b89826bb5  10156  eastern-axis/backend/evidence.ts
+7eace764de22c6c2838a2efc20c8002a25921dda8707df984361249fe4554010  14996  eastern-axis/backend/militaryMonitor.ts
+85095be6fab9939748fd09d86a353561c1dce1fa8fe5ee7dab6dc5753de34500  7674  eastern-axis/backend/energySupply.ts
+6077541e25024044616304eb903a9ab3ae9f613cd093dea535eaa7f9cb8372bc  12207  eastern-axis/backend/internationalCoverage.ts
+741bc01a7b74a31786910f011a0e86a5f4f5486dc2520a92bce68bb7ee604502  7097  eastern-axis/server/neon-function.ts
+82ef05699aaf6b5a012370d6172ae50b31dee8c9a79f75a64b3f0bc7bcc13fbf  4607  eastern-axis/src/lib/api.ts
+a9e37652a307dc58ae1f39b7217dae2ebe34cf5717f7f5b2d9cdd3f12791e555  7158  eastern-axis/scripts/neon_api_audit.py
+0e971327946aae25e9484fc20b0541ae267462d04bc4ca66c3ae3c0c524cef16  5989  scripts/neon_quota_monitor.py
+8c8fea945b5809068c361b8f208e9ee4997805bdda42ab21909bfdde17dff32a  2944  scripts/neon_release_recovery.py
+c628c1cf612ee630faca45ce03a69974c9eaa7dc09b19df355a2eb494c5057d6  2091  site/development-control/infrastructure-health.json
+76815e788b86fd38478a34e24edabf325924271d7d8e19bd504843ee997f7e00  1603  site/development-control/evidence/neon-api-quota-01be7249.json
+367f2535aee45428794e69054c58f5377d04fc3948639867c9905805058e9523  3473  governance/eastern-axis/NEON-TRANSFER-BUDGET.md
+6c26d9c05550aa93a9f34379f041eebf8adc24f6609b29ca86577cbe4c3d2b54  2123  tests/test_neon_quota_monitor.py
+2e9c2be2a4c5f3a777fc0c5480791b8aada3d55b6fe6930485e99ff4a533a7f0  1017  tests/test_neon_release_recovery.py
+03ec453838ad0433453f0936cc3653a891cc51029d17e14c2800303a91408cd5  1975  tests/test_neon_transfer_efficiency.py
+
+BEGIN SOURCE FILE: .github/workflows/deploy-pages.yml
+name: Publish Power Atlas + Eastern Axis to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'adaptive-intelligence/**'
+      - 'tests/adaptive-intelligence*'
+      - 'tests/private-vault*'
+      - 'business-intelligence/**'
+      - 'tests/business-intelligence*'
+      - 'tests/test_business_hts_reference.py'
+      - 'tests/test_business_ofac_reference.py'
+      - 'personal-intelligence/**'
+      - 'tests/personal-intelligence*'
+      - 'eastern-axis/src/**'
+      - 'eastern-axis/tests/**'
+      - 'eastern-axis/index.html'
+      - 'eastern-axis/vite.config.ts'
+      - 'eastern-axis/package.json'
+      - 'eastern-axis/package-lock.json'
+      - 'eastern-axis/public/favicon.svg'
+      - 'eastern-axis/public/analysis/**'
+      - 'eastern-axis/public-api-origin.txt'
+      - 'eastern-axis/scripts/pages_browser_qa.cjs'
+      - 'eastern-axis/scripts/neon_api_audit.py'
+      - 'eastern-axis/scripts/collect_military_inventory.py'
+      - 'eastern-axis/scripts/collect_military_equipment.py'
+      - '.github/workflows/deploy-pages.yml'
+      - 'scripts/pages_release_identity.py'
+      - 'tests/test_pages_release_identity.py'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Eastern Axis intelligence analyst', 'Eastern Axis physical early warning', 'Eastern Axis signal analyst', 'Eastern Axis market contagion watch', 'Eastern Axis product shortage intelligence', 'Eastern Axis global conflict analyst', 'Eastern Axis military asset change analyst']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: power-atlas-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare and validate Personal Intelligence local import reader
+        run: |
+          node --test tests/personal-intelligence-import.test.mjs
+          bash personal-intelligence/backend/prepare-local-reader.sh
+      - name: Preserve the existing Power Atlas site
+        run: |
+          test -s site/index.html
+          test ! -f site/.env
+      - name: Validate the independent public Neon API before publishing
+        env:
+          EA_PUBLIC_FALLBACK_DIR: eastern-axis/public/api-fallback
+        run: |
+          test -s eastern-axis/public-api-origin.txt
+          python3 eastern-axis/scripts/neon_api_audit.py
+      - name: Fail closed on unsupported published analyst promotions
+        run: python3 -m unittest discover -s eastern-axis/tests -p 'test_signal_analyst.py' -v
+      - name: Check reviewed military sources and year classifications
+        run: python3 -m unittest discover -s eastern-axis/tests -p 'test_military_inventory.py' -v
+      - name: Enrich static military inventory with dated World Bank observations
+        run: |
+          python3 eastern-axis/scripts/collect_military_inventory.py
+          python3 -m unittest discover -s eastern-axis/tests -p 'test_military_inventory.py' -v
+      - name: Audit published intelligence snapshots and source provenance
+        run: python3 eastern-axis/scripts/audit_published_data.py
+      - name: Validate worldwide military equipment schema and zero handling
+        run: python3 -m unittest discover -s eastern-axis/tests -p 'test_military_equipment.py' -v
+      - name: Import CC BY 4.0 military equipment with pinned SHA-256 and completeness gates
+        run: |
+          python3 eastern-axis/scripts/collect_military_equipment.py
+          python3 -m unittest discover -s eastern-axis/tests -p 'test_military_equipment.py' -v
+      - name: Check analyst interpretation coverage and source gating
+        run: node --experimental-strip-types --test eastern-axis/tests/domainAnalysts.test.mjs
+      - name: Validate international source provenance and ISO3 country mapping
+        run: node --experimental-strip-types --test eastern-axis/tests/multilateralSources.test.mjs
+      - name: Install and build Eastern Axis for its Pages subpath
+        working-directory: eastern-axis
+        env:
+          VITE_EA_TARGET: github-pages
+        run: |
+          export VITE_EA_API_ORIGIN="$(tr -d '\r\n' < public-api-origin.txt)"
+          case "$VITE_EA_API_ORIGIN" in
+            https://*.neon.tech) ;;
+            *) echo 'Refusing to publish without a verified independent HTTPS API.' >&2; exit 1 ;;
+          esac
+          npm install --no-audit --no-fund
+          npx vite build --base ./
+          test -s dist/index.html
+          grep -q './assets/' dist/index.html
+          grep -q 'data-ea-dashboard-css="inline"' dist/index.html
+          grep -q "content=\"$GITHUB_SHA\"" dist/index.html
+          if grep -R -E 'postgres(ql)?://' dist; then
+            echo 'Unexpected database credential-like URI in frontend output' >&2
+            exit 1
+          fi
+      - name: Install browser regression tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ea-pages-check" --no-save playwright@1.56.1
+          "$RUNNER_TEMP/ea-pages-check/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Verify mobile touch navigation at 320px and 390px, plus desktop
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/ea-pages-check/node_modules/playwright
+        run: node eastern-axis/tests/mobile_navigation_smoke.cjs
+      - name: Start the compiled Pages candidate
+        working-directory: eastern-axis
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4174 --strictPort > /tmp/ea-pages-deploy-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && exit 0; sleep 1; done
+          cat /tmp/ea-pages-deploy-preview.log; exit 1
+      - name: Verify iPhone WebKit layout even when external stylesheets are blocked
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/ea-pages-check/node_modules/playwright
+          EA_BROWSER_ORIGIN: http://127.0.0.1:4174
+        run: node eastern-axis/tests/stylesheet_integrity.cjs
+      - name: Verify real intelligence content and country context on desktop/mobile
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/ea-pages-check/node_modules/playwright
+          EA_BROWSER_ORIGIN: http://127.0.0.1:4174
+        run: |
+          mkdir -p audit-output
+          node eastern-axis/scripts/pages_browser_qa.cjs
+      - name: Keep test screenshots and API evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-pages-release-qa
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publish the verified Eastern Axis app without replacing Power Atlas
+        run: |
+          mkdir -p site/eastern-axis
+          cp -R eastern-axis/dist/. site/eastern-axis/
+          test -s site/index.html
+          test -s site/eastern-axis/index.html
+          test -d site/eastern-axis/assets
+          test ! -f site/eastern-axis/.env
+          echo 'Power Atlas remains the root; Eastern Axis is at /Power-Atlas/eastern-axis/.'
+      - name: Verify Personal Intelligence import in both browser engines
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/ea-pages-check/node_modules/playwright
+        run: |
+          python3 -m http.server 4175 --directory site > /tmp/pi-import-preview.log 2>&1 &
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:4175/personal-intelligence/ >/dev/null && break; sleep 1; done
+          node tests/personal-intelligence-import-browser.cjs
+      - name: Prepare local document parsers
+        run: bash business-intelligence/prepare-document-assets.sh
+      - name: Build business procurement reference
+        run: |
+          node --test tests/business-intelligence-procurement.test.mjs
+          python3 -m unittest discover -s tests -p test_business_hts_reference.py -v
+          python3 business-intelligence/collect_hts_reference.py
+          node --test tests/business-intelligence-suppliers.test.mjs
+          python3 -m unittest discover -s tests -p test_business_ofac_reference.py -v
+          python3 business-intelligence/collect_ofac_reference.py
+      - name: Prepare and test Adaptive Intelligence local assets
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/ea-pages-check/node_modules/playwright
+        run: |
+          node --test tests/adaptive-intelligence.test.mjs
+          bash adaptive-intelligence/prepare-assets.sh
+          node tests/adaptive-intelligence-browser.cjs
+      - name: Verify encrypted local profile storage before publishing
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/ea-pages-check/node_modules/playwright
+        run: |
+          node --test tests/private-vault.test.mjs
+          node tests/private-vault-browser.cjs
+          node tests/private-vault-personal-browser.cjs
+      - name: Verify business document and relational workflows before publishing
+        env:
+          BUSINESS_TEST_URL: http://127.0.0.1:4175/business-intelligence/
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/ea-pages-check/node_modules/playwright
+        run: |
+          node --test tests/business-*.test.mjs
+          node tests/business-documents-browser.cjs
+          node tests/business-document-review-browser.cjs
+          node tests/business-document-formats-browser.cjs
+          node tests/business-twin-browser.cjs
+          node tests/business-twin-editing-browser.cjs
+          node tests/business-document-twin-browser.cjs
+          node tests/business-command-browser.cjs
+          node tests/business-public-case-browser.cjs
+      - name: Record content-addressed public release identity
+        run: |
+          python3 -m unittest discover -s tests -p test_pages_release_identity.py -v
+          python3 scripts/pages_release_identity.py build
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload one Pages artifact containing both sites
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish Power Atlas and Eastern Axis to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify-production:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify exact published HTML and embedded stylesheet
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsSL "https://jbmeadows26.github.io/Power-Atlas/eastern-axis/?release=$GITHUB_SHA" -o /tmp/ea-published.html &&
+               grep -q 'data-ea-dashboard-css="inline"' /tmp/ea-published.html &&
+               grep -q "content=\"$GITHUB_SHA\"" /tmp/ea-published.html; then exit 0; fi
+            sleep 8
+          done
+          echo "Expected release or embedded stylesheet not served by Pages" >&2
+          exit 1
+      - name: Verify exact business release and public asset integrity
+        run: python3 scripts/pages_release_identity.py verify --commit "$GITHUB_SHA"
+      - name: Verify published Business Intelligence and procurement reference status
+        run: |
+          curl -fsSL "https://jbmeadows26.github.io/Power-Atlas/business-intelligence/?release=$GITHUB_SHA" | grep 'id="procurement"'
+          curl -fsSL "https://jbmeadows26.github.io/Power-Atlas/business-intelligence/data/hts-manifest.json?release=$GITHUB_SHA" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schemaVersion"]==1 and d["status"] in ("available","unavailable"); print("HTS reference status:",d["status"],d["release"])'
+      - name: Verify published supplier reference status
+        run: |
+          curl -fsSL "https://jbmeadows26.github.io/Power-Atlas/business-intelligence/?release=$GITHUB_SHA" | grep 'id="suppliers"'
+          curl -fsSL "https://jbmeadows26.github.io/Power-Atlas/business-intelligence/data/ofac-organizations.json?release=$GITHUB_SHA" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schemaVersion"]==1 and set(d["sources"])=={"SDN","Consolidated"}; print({k:v["status"] for k,v in d["sources"].items()})'
+      - name: Verify published Adaptive Intelligence model manifest
+        run: |
+          curl -fsSL "https://jbmeadows26.github.io/Power-Atlas/private-workspace/adaptive-assets/manifest.json?release=$GITHUB_SHA" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schemaVersion"]==1 and d["model"]=="Xenova/all-MiniLM-L6-v2" and d["bytes"]>20000000; print(d["runtime"],d["bytes"])'
+      - name: Verify published local vault modules
+        run: |
+          for file in private-workspace/vault-core.mjs private-workspace/vault-ui.mjs business-intelligence/app.mjs personal-intelligence/app.mjs; do
+            curl -fsSL "https://jbmeadows26.github.io/Power-Atlas/$file?release=$GITHUB_SHA" -o /tmp/published-vault-module.mjs
+            cmp "/tmp/published-vault-module.mjs" "site/$file"
+          done
+      - name: Install WebKit production QA
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ea-pages-check" --no-save playwright@1.56.1
+          "$RUNNER_TEMP/ea-pages-check/node_modules/.bin/playwright" install --with-deps webkit chromium
+      - name: Verify real published iPhone and desktop styling
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/ea-pages-check/node_modules/playwright
+          EA_BROWSER_ORIGIN: https://jbmeadows26.github.io/Power-Atlas/eastern-axis
+        run: node eastern-axis/tests/stylesheet_integrity.cjs
+      - name: Save production screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-production-style-qa
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 14
+END SOURCE FILE: .github/workflows/deploy-pages.yml
+
+BEGIN SOURCE FILE: .github/workflows/eastern-axis-infrastructure-monitor.yml
+name: Eastern Axis infrastructure quota monitor
+on:
+  pull_request:
+    paths:
+      - 'scripts/neon_quota_monitor.py'
+      - 'scripts/neon_release_recovery.py'
+      - 'tests/test_neon_*.py'
+      - '.github/workflows/eastern-axis-infrastructure-monitor.yml'
+      - '.github/workflows/eastern-axis-release-recovery.yml'
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ea-infrastructure-quota-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: long-moon-55587048
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify quota and recovery policy
+        run: python -m unittest discover -s tests -p 'test_neon_*.py' -v
+      - name: Read one control-plane project record
+        id: capture
+        run: |
+          mkdir -p audit-output
+          if [ -z "$NEON_API_KEY" ]; then
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            echo 'NEON_API_KEY is unavailable; quota state was not inferred.' > audit-output/infrastructure-monitor-unavailable.txt
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID" \
+            -o audit-output/neon-project.json
+          echo 'configured=true' >> "$GITHUB_OUTPUT"
+      - name: Calculate quota state and growth
+        if: steps.capture.outputs.configured == 'true'
+        run: |
+          python scripts/neon_quota_monitor.py \
+            --project-json audit-output/neon-project.json \
+            --previous site/development-control/infrastructure-health.json \
+            --output audit-output/infrastructure-health.json \
+            --observed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open('audit-output/infrastructure-health.json'))
+          q=d['quota']
+          print(f"## Neon transfer budget\n\nState: **{q['state']}** · {q['percentUsed']}% · {q['remainingBytes']} bytes remaining · reported reset {q['reportedResetAt']}")
+          PY
+      - name: Preserve every monitoring attempt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-infrastructure-monitor-${{ github.run_id }}
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 30
+END SOURCE FILE: .github/workflows/eastern-axis-infrastructure-monitor.yml
+
+BEGIN SOURCE FILE: .github/workflows/eastern-axis-release-recovery.yml
+name: Eastern Axis bounded release recovery
+on:
+  schedule:
+    - cron: '47 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: ea-bounded-release-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: long-moon-55587048
+      NOT_BEFORE: '2026-12-01T00:00:00Z'
+      API_BASE: 'https://br-icy-recipe-bbq0sogp-eapublicapi.compute.c-15.us-east-1.aws.neon.tech'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stop when the latest main release is already deployed
+        id: release
+        run: |
+          mkdir -p audit-output
+          deployed="$(curl --fail --silent --show-error --max-time 20 https://jbmeadows26.github.io/Power-Atlas/release-identity.json | python -c 'import json,sys; print(json.load(sys.stdin).get("commit", ""))' || true)"
+          echo "deployed=$deployed" >> "$GITHUB_OUTPUT"
+          if [ "$deployed" = "$GITHUB_SHA" ]; then echo 'needed=false' >> "$GITHUB_OUTPUT"; else echo 'needed=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Verify actual quota headroom from the control plane
+        if: steps.release.outputs.needed == 'true'
+        run: |
+          test -n "$NEON_API_KEY" || { echo 'NEON_API_KEY is required for actual capacity verification; no deployment requested.'; exit 1; }
+          curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID" \
+            -o audit-output/neon-project.json
+          python scripts/neon_quota_monitor.py \
+            --project-json audit-output/neon-project.json \
+            --previous site/development-control/infrastructure-health.json \
+            --output audit-output/infrastructure-health.json \
+            --observed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          python - <<'PY'
+          import json
+          q=json.load(open('audit-output/infrastructure-health.json'))['quota']
+          if q['percentUsed'] >= 70: raise SystemExit('Insufficient transfer headroom for a full release: '+str(q['percentUsed'])+'% used')
+          PY
+      - name: Execute one bounded recovery probe
+        if: steps.release.outputs.needed == 'true'
+        run: |
+          python scripts/neon_release_recovery.py --base "$API_BASE" \
+            --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --not-before "$NOT_BEFORE" \
+            --output audit-output/recovery-probe.json
+      - name: Run the complete public API acceptance audit once
+        if: steps.release.outputs.needed == 'true'
+        env:
+          EA_PUBLIC_FALLBACK_DIR: ${{ runner.temp }}/api-fallback
+        run: python eastern-axis/scripts/neon_api_audit.py
+      - name: Request the existing fully gated Pages release
+        if: steps.release.outputs.needed == 'true'
+        run: gh workflow run deploy-pages.yml --ref main
+      - name: Preserve unsuccessful and successful recovery attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-release-recovery-${{ github.run_id }}
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 30
+END SOURCE FILE: .github/workflows/eastern-axis-release-recovery.yml
+
+BEGIN SOURCE FILE: eastern-axis/backend/runtime-sdk.ts
+import { neon } from '@neondatabase/serverless';
+
+type Scope = { params: Record<string,string>; query: Record<string,string>; body: any; headers: Record<string,string|undefined> };
+type RequestScope = { method: string; path: string; query?: Record<string,string>; body?: any; headers?: Record<string,string|undefined> };
+type Route = (ctx: Scope) => Promise<Response> | Response;
+const asJson = (data: unknown, status: number) => new Response(JSON.stringify(data), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
+});
+export const json = (data: unknown) => asJson(data, 200);
+export const error = (message: string, status = 500) => asJson({ error: message }, status);
+
+export function router(routes: Record<string, Route[]>) {
+  const mapped = Object.entries(routes).map(([route, handlers]) => {
+    const first = route.indexOf(' ');
+    const method = route.slice(0, first);
+    const path = route.slice(first + 1);
+    const names: string[] = [];
+    const matcher = new RegExp('^' + path.split('/').map(segment => {
+      if (segment.startsWith(':')) { names.push(segment.slice(1)); return '([^/]+)'; }
+      return segment;
+    }).join('/') + '/?$');
+    return { method, matcher, names, handlers };
+  });
+  return async (request: RequestScope): Promise<Response> => {
+    for (const route of mapped) {
+      if (route.method !== request.method.toUpperCase()) continue;
+      const match = route.matcher.exec(request.path);
+      if (!match) continue;
+      const params: Record<string,string> = {};
+      route.names.forEach((name, index) => { params[name] = decodeURIComponent(match[index + 1]); });
+      const context: Scope = { params, query: request.query || {}, body: request.body, headers: request.headers || {} };
+      try {
+        let response: Response = error('Endpoint handler returned no response', 500);
+        for (const handler of route.handlers) response = await handler(context);
+        return response;
+      } catch (e) {
+        console.error('Eastern Axis API handler failed', request.method, request.path, e);
+        return error('Source temporarily unavailable', 503);
+      }
+    }
+    return error('Not found', 404);
+  };
+}
+
+type RecordEntry = { id: string; record?: any; [key: string]: any };
+type ListOptions = { limit?: number; where?: Record<string,string|string[]>; orderBy?: string[] };
+const SAFE_JSON_FIELD = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
+let dbInitialization: Promise<void> | null = null;
+function connection() {
+  const url = process.env.EA_DATABASE_URL;
+  if (!url) throw new Error('EA_DATABASE_URL is not configured');
+  return neon(url);
+}
+async function ready() {
+  if (!dbInitialization) dbInitialization = connection().query(
+    'CREATE TABLE IF NOT EXISTS eastern_axis_v2_records (collection text NOT NULL, id text NOT NULL, payload jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (collection, id))'
+  ).then(() => undefined).catch(e => { dbInitialization = null; throw e; });
+  await dbInitialization;
+}
+export const db = {
+  async get<T>(collection: string, ids: string[], _options?: unknown): Promise<Array<T|null>> {
+    if (!ids.length) return [];
+    await ready();
+    const rows = await connection().query(
+      'SELECT id,payload FROM eastern_axis_v2_records WHERE collection=$1 AND id = ANY($2::text[])', [collection, ids]
+    );
+    const byId = new Map(rows.map((row: any) => [String(row.id), row.payload]));
+    return ids.map(id => (byId.get(String(id)) as T) ?? null);
+  },
+  async list<T>(collection: string, opts?: ListOptions): Promise<{ items: T[] }> {
+    await ready();
+    const limit = Math.min(1000, Math.max(1, Number(opts?.limit || 100)));
+    const params:any[]=[collection];
+    const clauses=['collection=$1'];
+    for(const [field,raw] of Object.entries(opts?.where||{})){
+      if(!SAFE_JSON_FIELD.test(field))throw new Error('Unsafe JSON filter field');
+      const values=(Array.isArray(raw)?raw:[raw]).filter(value=>typeof value==='string'&&value.length<=200);
+      if(!values.length)throw new Error('Empty JSON filter');
+      params.push(field,values);
+      clauses.push(`payload->>$${params.length-1} = ANY($${params.length}::text[])`);
+    }
+    const orderFields=(opts?.orderBy||[]).slice(0,3);
+    if(orderFields.some(field=>!SAFE_JSON_FIELD.test(field)))throw new Error('Unsafe JSON order field');
+    const order=orderFields.length
+      ? `COALESCE(${orderFields.map(field=>{params.push(field);return `NULLIF(payload->>$${params.length},'')`;}).join(',')},'') DESC, created_at DESC`
+      : 'created_at DESC';
+    params.push(limit);
+    const rows = await connection().query(
+      `SELECT payload FROM eastern_axis_v2_records WHERE ${clauses.join(' AND ')} ORDER BY ${order} LIMIT $${params.length}`, params
+    );
+    return { items: rows.map((row: any) => row.payload as T) };
+  },
+  tx: {
+    async add(collection: string, records: RecordEntry[]): Promise<boolean[]> {
+      await ready();
+      const results: boolean[] = [];
+      for (const item of records) {
+        if (!item.id) { results.push(false); continue; }
+        const rows = await connection().query(
+          'INSERT INTO eastern_axis_v2_records (collection,id,payload) VALUES ($1,$2,$3::jsonb) ON CONFLICT DO NOTHING RETURNING id',
+          [collection, String(item.id), JSON.stringify(item)]
+        );
+        results.push(rows.length > 0);
+      }
+      return results;
+    },
+    async update(collection: string, records: RecordEntry[]): Promise<boolean[]> {
+      await ready();
+      const results: boolean[] = [];
+      for (const item of records) {
+        if (!item.id) { results.push(false); continue; }
+        const payload = item.record ?? item;
+        const rows = await connection().query(
+          'INSERT INTO eastern_axis_v2_records (collection,id,payload) VALUES ($1,$2,$3::jsonb) ON CONFLICT(collection,id) DO UPDATE SET payload=EXCLUDED.payload,updated_at=now() RETURNING id',
+          [collection, String(item.id), JSON.stringify(payload)]
+        );
+        results.push(rows.length > 0);
+      }
+      return results;
+    }
+  }
+};
+
+// No fake evidence archiving: WARC capture must be wired to durable object storage.
+export const storage = { async write(items: unknown[]): Promise<boolean[]> {
+  console.warn('WARC object storage not configured; archive state remains false');
+  return items.map(() => false);
+} };
+// AI synthesis deliberately unavailable until an independent, reviewed provider is configured.
+export const ai = { async generate(_input: unknown): Promise<{ text: string }> {
+  throw new Error('AI analysis provider is not configured; no generated analysis is returned');
+} };
+END SOURCE FILE: eastern-axis/backend/runtime-sdk.ts
+
+BEGIN SOURCE FILE: eastern-axis/backend/collector.ts
+import { db } from './runtime-sdk';
+import { readOFACMetadata, syncOFAC } from './ofac';
+import { recordCollectionAttempt, recordHttpDigest } from './evidence';
+
+export type FeedId = 'doj' | 'fara' | 'cisa' | 'ofac';
+type FeedState = {
+  sourceId: FeedId;
+  status: 'ok' | 'error';
+  lastAttemptAt: string;
+  lastSuccessAt?: string;
+  lastError?: string;
+  examined: number;
+  inserted: number;
+  duplicates: number;
+};
+export type IntakeRecord = {
+  id: string;
+  sourceId: FeedId;
+  sourceRecordId: string;
+  title: string;
+  summary: string;
+  date: string;
+  sourceUrl: string;
+  countryMention?: string;
+  countryRule?: string;
+  recordType: string;
+  reviewState: 'unreviewed';
+  evidenceTier: 'original-source-index';
+  collectedAt: string;
+};
+const FEEDS: { id: FeedId; name: string; agency: string; documentation: string; category: string; caveat: string }[] = [
+  {id:'ofac',name:'Treasury OFAC SDN Register',agency:'U.S. Treasury / OFAC',
+    documentation:'https://ofac.treasury.gov/sanctions-list-service',category:'Sanctions',
+    caveat:'SDN list only. Names and program codes do not establish physical location, citizenship or state direction; aliases and the non-SDN lists are not yet resolved.'},
+  {
+    id: 'doj', name: 'DOJ Press Releases', agency: 'U.S. Department of Justice',
+    documentation: 'https://www.justice.gov/developer/api-documentation/api_v1',
+    category: 'Legal records',
+    caveat: 'A DOJ release can contain allegations, settlements or convictions. A headline is not evidence of final liability.'
+  },
+  {
+    id: 'fara', name: 'FARA Active Registrants', agency: 'U.S. Department of Justice',
+    documentation: 'https://efile.fara.gov/ords/fara/f?p=API:ENDPOINTS',
+    category: 'Foreign-agent disclosures',
+    caveat: 'FARA registration is a legal disclosure, NOT evidence of crime or hostile foreign activity.'
+  },
+  {
+    id: 'cisa', name: 'CISA Known Exploited Vulnerabilities', agency: 'Cybersecurity and Infrastructure Security Agency',
+    documentation: 'https://github.com/cisagov/kev-data',
+    category: 'Defensive cyber risk',
+    caveat: 'An exploited software vulnerability does NOT establish an attacker, country or state sponsorship.'
+  }
+];
+const MENTIONS = [
+  { code:'RU', re:/\b(russia|russian)\b/i },
+  { code:'CN', re:/\b(china|chinese|prc)\b/i },
+  { code:'IR', re:/\b(iran|iranian)\b/i },
+  { code:'KP', re:/\b(north korea|north korean|dprk)\b/i },
+  { code:'CU', re:/\b(cuba|cuban)\b/i },
+  { code:'BY', re:/\b(belarus|belarusian)\b/i },
+  { code:'VE', re:/\b(venezuela|venezuelan)\b/i }
+];
+const DOJ_RE = /\b(russia|russian|china|chinese|iran|iranian|north korea|north korean|dprk|belarus|belarusian|cuba|cuban|venezuela|venezuelan|espionage|foreign agent|trade secret|export control|sanctions evasion|state-sponsored|foreign interference)\b/i;
+const clean = (text: unknown) => String(text ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const isoDate = (d: unknown) => {
+  const x = String(d ?? '');
+  if (/^\d{10}$/.test(x)) return new Date(Number(x) * 1000).toISOString().slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}/.test(x)) return x.slice(0, 10);
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(x)) {
+    const [month, day, year] = x.split('/');
+    return year + '-' + month + '-' + day;
+  }
+  return '';
+};
+async function jsonGet(url: string, timeoutMs = 9000): Promise<unknown> {
+  const response = await fetch(url, {
+    headers: { Accept: 'application/json', 'User-Agent': 'EasternAxisOpenResearch/1.0' },
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+  if (!response.ok) throw new Error('Upstream HTTP ' + response.status);
+  const raw = await response.text();
+  await recordHttpDigest(url, raw, response);
+  return JSON.parse(raw);
+}
+function safeDoJUrl(input: unknown): string | null {
+  try {
+    const url = new URL(String(input));
+    if (url.protocol !== 'https:' || (url.hostname !== 'justice.gov' && !url.hostname.endsWith('.justice.gov'))) return null;
+    return url.href;
+  } catch { return null; }
+}
+function countryMention(title: string): string | undefined {
+  return MENTIONS.find(m => m.re.test(title))?.code;
+}
+type DOJItem = { uuid?: string; title?: string; date?: string; url?: string };
+async function readDOJ(): Promise<{ rows: IntakeRecord[]; examined: number }> {
+  const params = new URLSearchParams({ sort:'date', direction:'DESC', pagesize:'50', fields:'uuid,title,date,url' });
+  const body = await jsonGet('https://www.justice.gov/api/v1/press_releases.json?' + params.toString()) as { results?: DOJItem[] };
+  if (!Array.isArray(body.results)) throw new Error('Invalid DOJ response schema');
+  const collectedAt = new Date().toISOString();
+  const items = body.results;
+  const rows: IntakeRecord[] = [];
+  for (const item of items) {
+    const title = clean(item.title);
+    const url = safeDoJUrl(item.url);
+    const id = String(item.uuid || '').toLowerCase();
+    if (!/^[a-f\d-]{20,48}$/.test(id) || !title || !url || !DOJ_RE.test(title)) continue;
+    const mention = countryMention(title);
+    rows.push({
+      id:'doj-' + id, sourceId:'doj', sourceRecordId:id, title, date:isoDate(item.date),
+      summary:'DOJ news release matched a topic keyword. Review the original text for the applicable allegations, evidence and subsequent case outcomes.',
+      sourceUrl:url, recordType:'DOJ news release', reviewState:'unreviewed',
+      evidenceTier:'original-source-index', collectedAt,
+      ...(mention ? { countryMention:mention, countryRule:'Headline word match only; NOT a government-attribution finding' } : {})
+    });
+  }
+  return { rows:rows.slice(0, 20), examined:items.length };
+}
+type FARARow = { Registration_Number?: number | string; Name?: string; Registration_Date?: string };
+async function readFARA(): Promise<{ rows: IntakeRecord[]; examined: number }> {
+  const body = await jsonGet('https://efile.fara.gov/api/v1/Registrants/json/Active', 10000) as { REGISTRANTS_ACTIVE?: { ROW?: FARARow[] | FARARow } };
+  const raw = body.REGISTRANTS_ACTIVE?.ROW;
+  const items = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  if (!items.length) throw new Error('Invalid or empty FARA active-register schema');
+  const collectedAt = new Date().toISOString();
+  const rows: IntakeRecord[] = items
+    .filter(item=>/^\d{1,8}$/.test(String(item.Registration_Number || '')) && clean(item.Name).length>0)
+    .sort((a,b)=>Number(b.Registration_Number)-Number(a.Registration_Number))
+    .slice(0,18)
+    .map(item=>({
+      id:'fara-' + String(item.Registration_Number),
+      sourceId:'fara' as const, sourceRecordId:String(item.Registration_Number),
+      title:clean(item.Name), date:isoDate(item.Registration_Date),
+      summary:'Active foreign-agent registration as listed by DOJ FARA. Registration is a disclosure requirement; it does not imply misconduct. Foreign principal, country and filings must be checked separately.',
+      sourceUrl:'https://efile.fara.gov/api/v1/Registrants/json/Active',
+      recordType:'FARA active registration', reviewState:'unreviewed' as const,
+      evidenceTier:'original-source-index' as const, collectedAt
+    }));
+  return {rows,examined:items.length};
+}
+type KEVItem = { cveID?:string; vendorProject?:string; product?:string; vulnerabilityName?:string; shortDescription?:string; dateAdded?:string };
+async function readCISA(): Promise<{rows:IntakeRecord[];examined:number}> {
+  // CISA-managed GitHub mirror avoids the primary website's occasional anti-bot rejection.
+  const body = await jsonGet('https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json', 13000) as { vulnerabilities?:KEVItem[]; count?:number };
+  if (!Array.isArray(body.vulnerabilities) || !body.vulnerabilities.length || body.vulnerabilities.length !== body.count)
+    throw new Error('CISA catalog completeness check failed');
+  const collectedAt = new Date().toISOString();
+  const rows:IntakeRecord[] = [...body.vulnerabilities]
+    .filter(v=>/^CVE-\d{4}-\d{4,}$/.test(String(v.cveID || '')))
+    .sort((a,b)=>String(b.dateAdded || '').localeCompare(String(a.dateAdded || '')))
+    .slice(0,18)
+    .map(v=>({
+      id:'cisa-' + String(v.cveID), sourceId:'cisa' as const, sourceRecordId:String(v.cveID),
+      title:clean(v.vulnerabilityName || (v.vendorProject + ' ' + v.product)),
+      summary:clean(v.shortDescription).slice(0,420),
+      date:isoDate(v.dateAdded),
+      sourceUrl:'https://nvd.nist.gov/vuln/detail/' + String(v.cveID),
+      recordType:'CISA KEV catalog entry', reviewState:'unreviewed' as const,
+      evidenceTier:'original-source-index' as const, collectedAt
+    }));
+  return {rows,examined:body.vulnerabilities.length};
+}
+const SOURCE_IDS: FeedId[] = ['doj','fara','cisa','ofac'];
+export async function readIntelligenceDesk() {
+  const [stateRead,recordRead,ofacRead] = await Promise.allSettled([
+    db.get<FeedState>('intel_source_health', SOURCE_IDS, {consistent:true}),
+    db.list<IntakeRecord>('intel_records', {limit:60,where:{sourceId:SOURCE_IDS,reviewState:'unreviewed'},orderBy:['date','collectedAt']}),
+    readOFACMetadata()
+  ]);
+  const states = stateRead.status==='fulfilled'?stateRead.value:SOURCE_IDS.map(()=>null);
+  const entries = recordRead.status==='fulfilled'?recordRead.value:{items:[] as IntakeRecord[]};
+  const ofac = ofacRead.status==='fulfilled'?ofacRead.value:null;
+  const records = entries.items
+    .filter(r=>SOURCE_IDS.includes(r.sourceId) && r.reviewState==='unreviewed')
+    .sort((a,b)=>((b.date || '').localeCompare(a.date || '') || (b.collectedAt || '').localeCompare(a.collectedAt || '')))
+    .slice(0, 60);
+  return {
+    sources:FEEDS.map(s=>({...s,health:states[SOURCE_IDS.indexOf(s.id)] || null})),
+    ofac, records, sampled:records.length,
+    resultsNote:'This is a bounded recent intake sample, not a complete database search or a count of global incidents.',
+    reviewPolicy:'Records are automatically imported source references. None are published as validated accusations; no government or person is assigned responsibility from a name or headline.'
+  };
+}
+export async function syncFeed(sourceId: FeedId) {
+  const attemptedAt = new Date().toISOString();
+  let previous:FeedState | null = null;
+  try {
+    if(sourceId==='ofac') {
+      const outcome = await syncOFAC();
+      await recordCollectionAttempt({sourceId,attemptedAt,finishedAt:new Date().toISOString(),
+        status:outcome.status==='ok'?'ok':'failed',examined:outcome.examined||0,
+        matched:outcome.examined||0,inserted:outcome.inserted||0,
+        zeroMatches:outcome.status==='ok' && (outcome.examined||0)===0,
+        ...(outcome.status==='error'?{failureReason:String(outcome.error||'OFAC collection failed').slice(0,220)}:{}),
+        collectionScope:'bounded-scheduled-official-public'});
+      return outcome;
+    }
+    [previous] = await db.get<FeedState>('intel_source_health', [sourceId], {consistent:true});
+    const feed = sourceId==='doj' ? await readDOJ() : sourceId==='fara' ? await readFARA() : await readCISA();
+    if (feed.rows.length === 0 && sourceId !== 'doj') throw new Error('No valid source rows after normalization');
+    // Stable chosen IDs guarantee duplicate prevention across daily runs.
+    // Only a small change-detection window is processed; never scan historical tables.
+    const added = feed.rows.length ? await db.tx.add('intel_records', feed.rows) : [];
+    const inserted = added.filter(Boolean).length;
+    const state: FeedState = {
+      sourceId, status:'ok', lastAttemptAt:attemptedAt, lastSuccessAt:attemptedAt,
+      examined:feed.examined, inserted, duplicates:feed.rows.length-inserted
+    };
+    const [saved] = await db.tx.update('intel_source_health', [{id:sourceId,record:state}]);
+    if (!saved) throw new Error('Source health status write not confirmed');
+    await recordCollectionAttempt({sourceId,attemptedAt,finishedAt:new Date().toISOString(),status:'ok',
+      examined:feed.examined,matched:feed.rows.length,inserted,zeroMatches:feed.rows.length===0,
+      collectionScope:'bounded-scheduled-official-public'});
+    return { sourceId, status:'ok', inserted, duplicates:state.duplicates, examined:feed.examined };
+  } catch (err) {
+    const failure = err instanceof Error ? err.name + ': ' + err.message : 'Unexpected ingestion failure';
+    const state: FeedState = {
+      sourceId, status:'error', lastAttemptAt:attemptedAt, lastSuccessAt:previous?.lastSuccessAt,
+      lastError:failure.slice(0,220), examined:previous?.examined||0,
+      inserted:0, duplicates:0
+    };
+    try { await db.tx.update('intel_source_health', [{id:sourceId,record:state}]); }
+    catch (stateErr) { console.error('Failed to retain source health status', sourceId, stateErr); }
+    await recordCollectionAttempt({sourceId,attemptedAt,finishedAt:new Date().toISOString(),status:'failed',
+      examined:0,matched:0,inserted:0,zeroMatches:false,failureReason:failure.slice(0,220),
+      collectionScope:'bounded-scheduled-official-public'});
+    console.error('Official source intake failed',sourceId,failure);
+    return {sourceId,status:'error',error:failure};
+  }
+}
+export async function runCollectorCron(event: { payload?: { sourceId?: string } }) {
+  const sourceId = event.payload?.sourceId;
+  if (!SOURCE_IDS.includes(sourceId as FeedId)) {
+    console.error('Ignored unknown collector source', sourceId);
+    return { statusCode:200 };
+  }
+  await syncFeed(sourceId as FeedId);
+  return { statusCode:200 };
+}
+END SOURCE FILE: eastern-axis/backend/collector.ts
+
+BEGIN SOURCE FILE: eastern-axis/backend/evidence.ts
+import { createHash } from 'node:crypto';
+import { db, storage } from './runtime-sdk';
+
+type RunStatus = 'ok' | 'failed';
+type Capture = {
+  sourceUrl: string; capturedAt: string; sha256: string; bytes: number; contentType: string;
+  etag: string | null; lastModified: string | null; rawArchived: boolean;
+  archiveFormat: 'warc-1.1' | 'none'; archivePath?: string; archiveSha256?: string;
+  captureKind: 'decoded-http-api-response'; storageClass: 'managed-mutable-object-storage';
+  archiveStatus: 'stored' | 'unavailable' | 'size-limit';
+};
+type Attempt = { sourceId: string; attemptedAt: string; finishedAt: string; status: RunStatus; examined: number; matched: number; inserted: number; zeroMatches: boolean; failureReason?: string; collectionScope: 'bounded-scheduled-official-public' };
+const sha = (text: string) => createHash('sha256').update(text, 'utf8').digest('hex');
+const key = (prefix: string, value: string) => prefix + '-' + sha(value).slice(0, 36);
+const MAX_WARC_BYTES=800_000;
+
+// WARC/1.1 response record from HTTP fetch-decoded bytes. This is NOT an exact wire-level packet capture.
+// Object paths are content addressed and kept inaccessible to anonymous clients. Storage has no Object Lock.
+function makeWarc(sourceUrl:string, raw:string, response:Response, capturedAt:string) {
+  const status=Number.isInteger(response.status)?response.status:200;
+  const headers:Array<[string,string]>=[];
+  response.headers.forEach((v,k)=>{if(/^[a-z0-9-]{1,80}$/.test(k)&&!/[\\r\\n]/.test(v)) headers.push([k,v.slice(0,1500)]);});
+  const inner='HTTP/1.1 '+status+' '+(response.statusText||'OK').replace(/[\\r\\n]/g,' ').slice(0,80)+'\r\n'+
+    headers.map(([k,v])=>k+': '+v).join('\r\n')+'\r\n\r\n'+raw;
+  const innerBytes=Buffer.byteLength(inner,'utf8');
+  const id=sha(sourceUrl+'|'+capturedAt+'|'+sha(raw)).slice(0,40);
+  const header='WARC/1.1\r\nWARC-Type: response\r\nWARC-Target-URI: '+sourceUrl+
+    '\r\nWARC-Date: '+capturedAt+'\r\nWARC-Record-ID: <urn:uuid:'+id.slice(0,8)+'-'+id.slice(8,12)+'-'+id.slice(12,16)+'-'+id.slice(16,20)+'-'+id.slice(20,32)+
+    '>\r\nContent-Type: application/http; msgtype=response\r\nContent-Length: '+innerBytes+
+    '\r\nWARC-Payload-Digest: sha256:'+sha(raw)+'\r\n\r\n';
+  return header+inner+'\r\n\r\n';
+}
+
+export async function recordHttpDigest(sourceUrl: string, raw: string, response: Response) {
+  const capturedAt = new Date().toISOString();
+  const payloadHash=sha(raw);
+  const length=Buffer.byteLength(raw,'utf8');
+  const record:Capture={
+    sourceUrl,capturedAt,sha256:payloadHash,bytes:length,
+    contentType:(response.headers.get('content-type')||'').slice(0,120),
+    etag:response.headers.get('etag'),lastModified:response.headers.get('last-modified'),
+    rawArchived:false,archiveFormat:'none',
+    captureKind:'decoded-http-api-response',storageClass:'managed-mutable-object-storage',
+    archiveStatus:'unavailable'
+  };
+  if(length<=MAX_WARC_BYTES){
+    try{
+      const warc=makeWarc(sourceUrl,raw,response,capturedAt);
+      const archiveSize=Buffer.byteLength(warc,'utf8');
+      if(archiveSize>MAX_WARC_BYTES)record.archiveStatus='size-limit';
+      else{
+        const warcHash=sha(warc);
+        const path='official-collection/warc/sha256/'+warcHash.slice(0,2)+'/'+warcHash+'.warc';
+        const [ok]=await storage.write([{path,content:Buffer.from(warc,'utf8').toString('base64'),contentType:'application/warc'}]);
+        if(ok){record.rawArchived=true;record.archiveFormat='warc-1.1';record.archivePath=path;record.archiveSha256=warcHash;record.archiveStatus='stored';}
+      }
+    }catch(err){console.error('WARC preservation failed; not marked archived',sourceUrl,err);}
+  }else record.archiveStatus='size-limit';
+  // Metadata is keyed by exact capture receipt, cannot be conflated with a new capture.
+  try{
+    const [saved]=await db.tx.add('intel_capture_digests',[{
+      id:key('cap',sourceUrl+'|'+capturedAt+'|'+payloadHash),...record
+    }]);
+    if(!saved)console.warn('Duplicate capture receipt');
+  }catch(err){console.error('Capture receipt write failed',sourceUrl,err);}
+  return {archived:record.rawArchived,archiveStatus:record.archiveStatus,sha256:payloadHash};
+}
+
+export async function recordCollectionAttempt(input: Attempt) {
+  const identifier=key('run',input.sourceId+'|'+input.attemptedAt+'|'+input.status);
+  try{
+    const [saved]=await db.tx.add('intel_collection_attempts',[{id:identifier,...input}]);
+    if(!saved)console.warn('Duplicate collection attempt',identifier);
+  }catch(err){console.error('Collection audit failed',input.sourceId,err);}
+}
+
+type IndexedRecord={id:string;sourceId?:string;sourceRecordId?:string;title?:string;summary?:string;date?:string;sourceUrl?:string;countryMention?:string;countryRule?:string;recordType?:string;reviewState?:string;collectedAt?:string;evidenceTier?:string};
+type RunEntry=Attempt&{id:string};
+type CaptureEntry=Capture&{id:string};
+const sourceGroup=(url:string,fallback:string)=>{
+  try{const h=new URL(url).hostname.toLowerCase();return h.endsWith('.justice.gov')?'DOJ':h.endsWith('.treasury.gov')||h.endsWith('.treas.gov')?'US Treasury':h.endsWith('.nist.gov')?'NIST':h.endsWith('.gov')?h:fallback;}
+  catch{return fallback;}
+};
+export async function readEvidenceWorkbench() {
+ const reads=await Promise.allSettled([
+   db.list<IndexedRecord>('intel_records',{limit:120,where:{sourceId:['doj','fara','cisa','ofac']},orderBy:['collectedAt']}),
+   db.list<RunEntry>('intel_collection_attempts',{limit:60,orderBy:['attemptedAt']}),
+   db.list<CaptureEntry>('intel_capture_digests',{limit:40,orderBy:['capturedAt']})
+ ]);
+ const from=<T>(i:number):T[]=>reads[i].status==='fulfilled'?(reads[i] as PromiseFulfilledResult<{items:T[]}>).value.items:[];
+ const indexed=from<IndexedRecord>(0).filter(r=>['doj','fara','cisa','ofac'].includes(r.sourceId||''))
+   .sort((a,b)=>(b.collectedAt||'').localeCompare(a.collectedAt||'')).slice(0,120);
+ const attempts=from<RunEntry>(1).sort((a,b)=>(b.attemptedAt||'').localeCompare(a.attemptedAt||'')).slice(0,60);
+ const digests=from<CaptureEntry>(2).sort((a,b)=>(b.capturedAt||'').localeCompare(a.capturedAt||'')).slice(0,40);
+ const trusted=indexed.map(r=>{
+   const originGroup=sourceGroup(r.sourceUrl||'',r.sourceId||'unknown');
+   const normalizedText=[r.title||'',r.summary||''].join(' ').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+   return {
+     id:r.id,sourceId:r.sourceId,sourceRecordId:r.sourceRecordId,title:r.title||'',summary:r.summary||'',
+     date:r.date||'',sourceUrl:r.sourceUrl||'',collectedAt:r.collectedAt||'',
+     countryCode:r.countryMention||null,geographicBasis:r.countryRule||'Country attribution unavailable',
+     reviewState:r.reviewState||'unreviewed',evidenceTier:r.evidenceTier||'source-index',
+     referenceHash:sha([r.sourceId,r.sourceRecordId,r.sourceUrl,r.title,r.date].join('|')),
+     hashScope:'normalized-reference-fields-not-original-document',
+     originGroup,syndicationCluster:sha(normalizedText).slice(0,24),
+     independentConfirmation:false,informationCredibility:'not-assessed',
+     sourceReliability:'not-assessed'
+   };
+ });
+ const clusters=new Map<string,{count:number;origins:Set<string>}>();
+ for(const r of trusted){
+   const c=clusters.get(r.syndicationCluster)||{count:0,origins:new Set<string>()};
+   c.count++;c.origins.add(r.originGroup);clusters.set(r.syndicationCluster,c);
+ }
+ const records=trusted.map(r=>({...r,syndicationCopies:clusters.get(r.syndicationCluster)?.count||1,
+   distinctOriginGroups:clusters.get(r.syndicationCluster)?.origins.size||1}));
+ const observedEdges=records.filter(r=>/^https:\/\//.test(r.sourceUrl)).slice(0,60)
+   .map(r=>({source:r.id,target:r.sourceUrl,relation:'references_document_url',
+      basis:'direct-source-link',attribution:false,provenance:r.sourceUrl,layer:'observed-selector'}));
+ return {
+   schemaVersion:2,generatedAt:new Date().toISOString(),
+   sampleBound:{records:120,collectionRuns:60,responseDigests:40},
+   collectionStatus:{
+    recordStore:reads[0].status==='fulfilled'?'available':'unavailable',
+    attemptLog:reads[1].status==='fulfilled'?'available':'unavailable',
+    digestLedger:reads[2].status==='fulfilled'?'available':'unavailable'
+   },
+   metrics:{
+    indexedReferences:records.length,reviewedReferences:records.filter(r=>r.reviewState==='reviewed').length,
+    recordedCollectionAttempts:attempts.length,
+    zeroMatchChecks:attempts.filter(r=>r.status==='ok'&&r.zeroMatches).length,
+    failedChecks:attempts.filter(r=>r.status==='failed').length,responseFingerprints:digests.length,
+    warcRecords:digests.filter(d=>d.rawArchived&&d.archiveFormat==='warc-1.1').length,
+    observedReferenceEdges:observedEdges.length,syndicationClusters:clusters.size,
+    analystApprovedAttributionEdges:0,immutableArchives:0
+   },
+   records,observedEdges,hypothesisEdges:[],collectionAttempts:attempts,
+   responseDigests:digests.map(d=>({...d,archivePath:undefined})), // Never leak private paths
+   limitations:[
+    'Original HTTP API response bodies are preserved in WARC/1.1 for successful bounded captures. Linked filing PDFs and source documents are not automatically captured.',
+    'AppDeploy storage permits modification; these WARC objects are NOT S3 Object Lock or write-once legal hold.',
+    'WARC records use fetch-decoded response payloads and observed HTTP headers, not complete TLS or wire-level traffic captures.',
+    'Original API responses larger than 800,000 bytes may only receive a SHA-256 fingerprint and size-limit status.',
+    'Source similarity groups are exact normalized-text matches and publisher groups. These clusters do not prove cross-source independence or confirm the underlying claim.',
+    'Country mentions are lexical references, not foreign-government attribution. There are no AI-approved identity mergers.',
+    'Logs and archives start with new collector executions; historical public records are not backfilled.',
+    'Analyst verification, secure reviewer approval and immutable retention require further infrastructure and human examination.',
+    'No-match searches and source outages are recorded but neither establishes an absence of activity.'
+   ]
+ };
+}
+END SOURCE FILE: eastern-axis/backend/evidence.ts
+
+BEGIN SOURCE FILE: eastern-axis/backend/militaryMonitor.ts
+import { ai, db } from './runtime-sdk';
+import { readDefenseIntelligence } from './defenseIntel';
+
+/**
+ * Free-first metadata monitoring: official public feeds, one bounded page each.
+ * Not a tactical asset tracker. Feed items are unreviewed research leads.
+ * No AI call occurs on the daily cron: AI is opt-in and cached.
+ */
+type FeedId = 'us-defense' | 'uk-mod' | 'un-security';
+type FeedConfig = { id: FeedId; name: string; url: string; domains: string[] };
+const FEEDS: FeedConfig[] = [
+  {
+    id: 'us-defense',
+    name: 'U.S. Department of Defense news',
+    url: 'https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?max=20&ContentType=1&Site=945',
+    domains: ['defense.gov', 'war.gov']
+  },
+  {
+    id: 'uk-mod',
+    name: 'UK Ministry of Defence publications',
+    url: 'https://www.gov.uk/government/organisations/ministry-of-defence.atom',
+    domains: ['gov.uk']
+  },
+  {
+    id: 'un-security',
+    name: 'UN News: Peace and Security',
+    url: 'https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml',
+    domains: ['un.org']
+  }
+];
+type FeedHealth = {
+  sourceId: FeedId; status: 'ok' | 'error'; lastAttemptAt: string;
+  lastSuccessAt?: string; lastError?: string; examined: number;
+  changed: number; baselined: number;
+};
+export type WatchRecord = {
+  id: string; sourceId: FeedId; publisher: string; url: string; title: string;
+  excerpt: string; published: string; firstSeenAt: string; changedAt: string;
+  countryMentions: string[]; fingerprint: string;
+  changeType: 'baseline' | 'new-publication' | 'source-revised';
+  reviewState: 'unreviewed';
+};
+const COUNTRIES: { code: string; words: RegExp }[] = [
+  { code: 'RU', words: /\b(russia|russian|moscow)\b/i },
+  { code: 'UA', words: /\b(ukraine|ukrainian|kyiv)\b/i },
+  { code: 'CN', words: /\b(china|chinese|beijing|prc)\b/i },
+  { code: 'IR', words: /\b(iran|iranian|tehran)\b/i },
+  { code: 'KP', words: /\b(north korea|north korean|dprk|pyongyang)\b/i },
+  { code: 'KR', words: /\b(south korea|south korean|seoul)\b/i },
+  { code: 'YE', words: /\b(yemen|yemeni|houthi)\b/i },
+  { code: 'SD', words: /\b(sudan|sudanese|darfur)\b/i },
+  { code: 'IL', words: /\b(israel|israeli|gaza)\b/i },
+  { code: 'PS', words: /\b(palestine|palestinian|gaza)\b/i },
+  { code: 'MM', words: /\b(myanmar|burma|burmese)\b/i },
+  { code: 'SO', words: /\b(somalia|somali|al-shabaab)\b/i },
+  { code: 'BY', words: /\b(belarus|belarusian)\b/i },
+  { code: 'VE', words: /\b(venezuela|venezuelan)\b/i },
+  { code: 'CU', words: /\b(cuba|cuban)\b/i },
+  { code: 'TW', words: /\b(taiwan|taiwanese|taipei)\b/i },
+  { code: 'JP', words: /\b(japan|japanese|tokyo)\b/i },
+  { code: 'IN', words: /\b(india|indian|new delhi)\b/i },
+  { code: 'PK', words: /\b(pakistan|pakistani)\b/i }
+];
+const TOPICS = /\b(defen[cs]e|military|armed forces|troops|missiles?|aircraft|warships?|navy|naval|submarines?|fighter|battle|armed conflict|security council|ceasefire|peacekeeping|strike|drone|weapons?|sanctions?|invasion|warfare|geopolitic|geostrategic|allied|allies|espionage|cyberattack|cybersecurity|security operations|joint exercise|deterrence|command|intelligence|conflict|gaza|ukraine|sudan|yemen)\b/i;
+const deEnt = (value: string) => value
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+  .replace(/&#(\d+);/g, (_, n: string) => {
+    const code = Number(n);
+    return code > 31 && code < 0x110000 ? String.fromCodePoint(code) : '';
+  })
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const findTag = (xml: string, tag: string) => {
+  const match = xml.match(new RegExp('<(?:[a-z0-9]+:)?' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[a-z0-9]+:)?' + tag + '>', 'i'));
+  return match ? deEnt(match[1]) : '';
+};
+const checksum = (s: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+};
+const safeUrl = (raw: string, feed: FeedConfig): string | null => {
+  try {
+    const url = new URL(raw, feed.url);
+    if (url.protocol !== 'https:') return null;
+    if (!feed.domains.some(d => url.hostname === d || url.hostname.endsWith('.' + d))) return null;
+    return url.href.split('#')[0];
+  } catch { return null; }
+};
+const feedLink = (item: string, feed: FeedConfig) => {
+  const alternate = [...item.matchAll(/<link\b([^>]*)\/?\s*>/gi)]
+    .map(m => m[1])
+    .find(attrs => /href\s*=/.test(attrs) && (!/rel\s*=/.test(attrs) || /rel\s*=\s*['"]alternate['"]/.test(attrs)));
+  const href = alternate?.match(/href\s*=\s*['"]([^'"]+)['"]/i)?.[1] || findTag(item, 'link');
+  return safeUrl(deEnt(href || ''), feed);
+};
+function parseItems(text: string, feed: FeedConfig) {
+  const tags = /<(?:item|entry)\b[^>]*>([\s\S]*?)<\/(?:item|entry)>/gi;
+  const output: Array<{title: string; excerpt: string; url: string; published: string}> = [];
+  for (const m of text.matchAll(tags)) {
+    const item = m[1];
+    const title = findTag(item, 'title').slice(0, 260);
+    const excerpt = (findTag(item, 'description') || findTag(item, 'summary') || '').slice(0, 600);
+    const url = feedLink(item, feed);
+    const publication = findTag(item, 'pubDate') || findTag(item, 'published') || findTag(item, 'updated');
+    const iso = publication && !Number.isNaN(Date.parse(publication)) ? new Date(publication).toISOString().slice(0, 10) : '';
+    if (url && title && TOPICS.test(title + ' ' + excerpt)) {
+      output.push({title, excerpt, url, published: iso});
+    }
+    if (output.length >= 10) break;
+  }
+  return output;
+}
+async function fetchFeed(feed: FeedConfig) {
+  const response = await fetch(feed.url, {
+    headers: {Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml'},
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const text = await response.text();
+  if (text.length < 80 || text.length > 2000000) throw new Error('Invalid feed size');
+  if (!/<(?:rss|feed|rdf:RDF)\b/i.test(text)) throw new Error('Unexpected XML document');
+  const parsed = parseItems(text, feed);
+  if (!parsed.length) throw new Error('No usable defense/security records in this feed window');
+  return parsed;
+}
+export async function checkOfficialReportChanges() {
+  for (const feed of FEEDS) {
+    const now = new Date().toISOString();
+    let health: FeedHealth;
+    try {
+      const items = await fetchFeed(feed);
+      const [previousState] = await db.get<FeedHealth>('mil_watch_health', [feed.id], {consistent: true});
+      const isBaseline = !previousState?.lastSuccessAt;
+      const prepared = items.map(item => ({
+        ...item,
+        id: feed.id + '-' + checksum(item.url) + checksum(item.url.length + item.url),
+        fingerprint: checksum([item.title, item.excerpt, item.published].join('|')),
+        countryMentions: COUNTRIES.filter(c => c.words.test(item.title + ' ' + item.excerpt)).map(c => c.code)
+      }));
+      const old = await db.get<WatchRecord>('mil_watch_records', prepared.map(item => item.id), {consistent: true});
+      let changed = 0;
+      let baselined = 0;
+      for (let i = 0; i < prepared.length; i++) {
+        const item = prepared[i];
+        const past = old[i];
+        if (past?.fingerprint === item.fingerprint) continue;
+        const changeType: WatchRecord['changeType'] = past ? 'source-revised' : isBaseline ? 'baseline' : 'new-publication';
+        const record: WatchRecord = {
+          id:item.id, sourceId:feed.id, publisher:feed.name, url:item.url,
+          title:item.title, excerpt:item.excerpt, published:item.published,
+          firstSeenAt:past?.firstSeenAt || now, changedAt:now,
+          countryMentions:item.countryMentions, fingerprint:item.fingerprint,
+          changeType, reviewState:'unreviewed'
+        };
+        if (past) {
+          const [updated] = await db.tx.update('mil_watch_records', [{id:item.id,record}]);
+          if (!updated) throw new Error('Record update not confirmed');
+        } else {
+          const [inserted] = await db.tx.add('mil_watch_records', [record]);
+          if (!inserted) continue;
+        }
+        if (changeType === 'baseline') baselined++;
+        else changed++;
+      }
+      health = {
+        sourceId:feed.id,status:'ok',lastAttemptAt:now,lastSuccessAt:now,
+        examined:items.length,changed,baselined
+      };
+    } catch (e) {
+      const [past] = await db.get<FeedHealth>('mil_watch_health', [feed.id], {consistent: true});
+      health = {
+        sourceId:feed.id,status:'error',lastAttemptAt:now,lastSuccessAt:past?.lastSuccessAt,
+        lastError:(e instanceof Error?e.message:'Unknown collection failure').slice(0,200),
+        examined:0,changed:0,baselined:0
+      };
+    }
+    const [saved] = await db.tx.update('mil_watch_health', [{id:feed.id,record:health}]);
+    if (!saved) console.error('Could not store official feed state', feed.id);
+  }
+  return {statusCode:200};
+}
+export async function readOfficialReportChanges() {
+  const [health, stored] = await Promise.all([
+    db.get<FeedHealth>('mil_watch_health', FEEDS.map(f => f.id), {consistent: true}),
+    db.list<WatchRecord>('mil_watch_records', {limit:48,where:{sourceId:FEEDS.map(feed=>feed.id),reviewState:'unreviewed'},orderBy:['changedAt']})
+  ]);
+  const records = stored.items
+    .filter(x => x.reviewState === 'unreviewed' && FEEDS.some(f => f.id === x.sourceId))
+    .sort((a,b) => (b.changedAt || '').localeCompare(a.changedAt || ''))
+    .slice(0,48);
+  return {
+    feeds:FEEDS.map((f,i) => ({id:f.id,name:f.name,url:f.url,health:health[i] || null})),
+    records,
+    mode:'Official public-feed document metadata, not battlefield observation',
+    explanation:'Initial imports are baselines, not alerts. New and revised documents are unreviewed. Country mentions are headline matches only; capability changes are not established by metadata.',
+    nextScan:'Scheduled daily at 11:05 UTC'
+  };
+}
+const limitedCountry = (code: unknown) =>
+  typeof code === 'string' && /^[A-Z]{2}$/.test(code.toUpperCase()) ? code.toUpperCase() : '';
+const cacheFor = async (id: string) => {
+  const [existing] = await db.get<{text:string;generatedAt:string}>('mil_ai_analysis', [id], {consistent: true});
+  return existing;
+};
+async function makeAnalysis(id: string, prompt: string) {
+  const saved = await cacheFor(id);
+  if (saved) return {...saved, reused:true};
+  const result = await ai.generate({
+    system:'You are an evidence-constrained public-source research analyst. Use only the provided text, which is an editor-curated extract or an official-feed headline. Never claim to have read full reports. Distinguish official assessment from proven conduct, deployed strength from inventory, and headline leads from verified change. Do not infer agreement, disagreement or government attribution from missing evidence. Do not provide actionable tactical locations. Use plain language, concise headings, and source identifiers like [A1] or [M1].',
+    prompt,maxTokens:950,temperature:0,thinkingMode:'FAST',cache:true
+  });
+  const text = result.text.trim().slice(0,7000);
+  if (!text) throw new Error('AI model returned no analysis');
+  const generatedAt = new Date().toISOString();
+  await db.tx.add('mil_ai_analysis', [{id,text,generatedAt}]);
+  return {text,generatedAt,reused:false};
+}
+export async function compareAlliedReports(input: unknown) {
+  const code = limitedCountry(input);
+  if (!code) return {error:'Invalid country code',status:'invalid'};
+  const library = readDefenseIntelligence();
+  const docs = library.assessments.filter(a => a.countries.includes(code));
+  const distinct = new Set(docs.map(a => a.government));
+  const sources = docs.map((a,i) => ({
+    label:'A'+(i+1),title:a.title,agency:a.agency,government:a.government,
+    date:a.published,excerpt:a.finding,url:a.url
+  }));
+  if (distinct.size < 2) return {
+    status:'insufficient',code,sources,
+    text:'At least two different issuing governments or alliance bodies are required for an allied-perspective comparison. No agreement or disagreement is inferred.',
+    requiredSources:2
+  };
+  const fingerprint = checksum(JSON.stringify(sources));
+  const prompt = 'Compare allied public assessments linked to country '+code+'. Sources are EDITOR SUMMARIES ONLY.\n'+
+    sources.map(s => '['+s.label+'] '+s.government+' / '+s.agency+', '+s.date+': '+s.title+' — '+s.excerpt).join('\n')+
+    '\n\nReturn sections: Shared themes; Meaningful differences in focus; Genuine contradictions (only if explicitly stated; otherwise NONE IDENTIFIED); Unresolved questions; Evidence limits. Name source labels in each finding. Do not conflate a different mandate or time period with contradiction.';
+  return {status:'ready',code,sources,mode:'AI comparison of curated extracts, not full-document verification',
+    ...(await makeAnalysis('allies-'+code+'-'+fingerprint,prompt))};
+}
+export async function analyzeSourceChanges(input: unknown) {
+  const code = limitedCountry(input);
+  const report = await readOfficialReportChanges();
+  const leads = report.records.filter(x =>
+    x.changeType !== 'baseline' && (!code || x.countryMentions.includes(code))
+  ).slice(0,10);
+  if (!leads.length) return {
+    status:'no-changes',code,
+    text:'No new or revised official-feed items are recorded for this filter yet. Source checks may be pending or incomplete; this does NOT mean there was no military activity or capability change.',
+    sources:[],mode:'No AI call required'
+  };
+  const library = readDefenseIntelligence();
+  const reference = library.assets.filter(x => !code || x.code === code).slice(0,9);
+  const sources = leads.map((l,i) => ({
+    label:'M'+(i+1),title:l.title,url:l.url,publisher:l.publisher,
+    published:l.published,changeType:l.changeType,excerpt:l.excerpt
+  }));
+  const prompt = 'Assess possible changes in recent official military/public reporting'+(code?' mentioning '+code:'')+
+    '. The entries below are HEADLINE/FEED EXCERPTS, NOT VERIFIED REPORT TEXT.\n'+
+    sources.map(s => '['+s.label+'] '+s.publisher+' ('+(s.published||'date unknown')+') '+s.changeType+': '+s.title+'; '+s.excerpt).join('\n')+
+    '\nOld curated asset reference points (not assumed authoritative inventory): '+reference.map(a => a.code+' '+a.name+' '+a.quantity+' ('+a.published+')').join('; ')+
+    '\n\nReturn: Newly published official material; Possible capability or posture implications (unverified leads only); What changed in confirmed inventory (say NONE CONFIRMED absent comparable verified data); What needs manual verification. Cite [M#] and distinguish publication date from detection date. No invented quantities or real-time military tracking.';
+  const fp = checksum(JSON.stringify(sources)+JSON.stringify(reference));
+  return {status:'ready',code,sources,mode:'AI triage of unreviewed official-feed records',
+    ...(await makeAnalysis('watch-'+(code||'all')+'-'+fp,prompt))};
+}
+END SOURCE FILE: eastern-axis/backend/militaryMonitor.ts
+
+BEGIN SOURCE FILE: eastern-axis/backend/energySupply.ts
+import { createHash } from 'node:crypto';
+import { db } from './runtime-sdk';
+import { iso3Of } from '../src/lib/multilateralSources';
+import { matchEnergyCountry } from '../src/lib/countryEnergyMatch';
+
+const SOURCE = 'https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv';
+const CATALOG = 'https://catalog.ourworldindata.org/energy/owid_energy/';
+type Observation = { value: number; year: number };
+type EnergyCountry = { name: string; iso3: string; fields: Record<string, Observation> };
+type EnergySnapshot = {
+  id: 'latest'; checkedAt: string; fileSha256: string;
+  sourceUrl: string; countryCount: number; parsedRows: number;
+  byCountry: Record<string, EnergyCountry>;
+};
+const cols = [
+  { key:'oil_production_twh',label:'Oil production',unit:'TWh',group:'Fuel production',meaning:'Crude oil, condensates, NGLs and other liquid fuels.' },
+  { key:'gas_production_twh',label:'Natural-gas production',unit:'TWh',group:'Fuel production',meaning:'Excludes flared and recycled gas.' },
+  { key:'coal_production_twh',label:'Coal production',unit:'TWh',group:'Fuel production',meaning:'Physical energy equivalent, not tonnes of coal.' },
+  { key:'oil_energy_twh',label:'Oil energy supply',unit:'TWh',group:'Energy supply',meaning:'Total energy supply, not bilateral trade.' },
+  { key:'gas_energy_twh',label:'Natural-gas energy supply',unit:'TWh',group:'Energy supply',meaning:'Energy supply, not domestic production.' },
+  { key:'coal_energy_twh',label:'Coal energy supply',unit:'TWh',group:'Energy supply',meaning:'Energy supply, not domestic production.' },
+  { key:'electricity_generation_twh',label:'Electricity generated',unit:'TWh',group:'Electricity systems',meaning:'Total electric output across all sources.' },
+  { key:'electricity_net_imports_twh',label:'Net electricity imports',unit:'TWh',group:'Electricity systems',meaning:'Positive net imports; negative values indicate net exports.' },
+  { key:'solar_electricity_twh',label:'Solar electricity',unit:'TWh',group:'Electricity systems',meaning:'Electricity generated from solar power.' },
+  { key:'wind_electricity_twh',label:'Wind electricity',unit:'TWh',group:'Electricity systems',meaning:'Electricity generated from wind.' },
+  { key:'nuclear_electricity_twh',label:'Nuclear electricity',unit:'TWh',group:'Electricity systems',meaning:'Electricity generated by nuclear plants.' }
+] as const;
+
+function* csvRows(text: string): Generator<string[]> {
+  let field = '', fields:string[] = [], quote = false;
+  for (let index=0; index<text.length; index++) {
+    const c=text[index];
+    if(c === '"') {
+      if(quote && text[index+1] === '"'){field+='"';index++;}
+      else quote=!quote;
+    } else if(c === ',' && !quote) {fields.push(field);field='';}
+    else if((c === '\n'||c === '\r') && !quote){
+      if(c==='\r'&&text[index+1]==='\n')index++;
+      fields.push(field);field='';
+      if(fields.length>1) yield fields;
+      fields=[];
+    } else field+=c;
+  }
+  if(field.length || fields.length){fields.push(field); yield fields;}
+}
+export async function syncEnergy() {
+  const started = new Date().toISOString();
+  try {
+    const response=await fetch(SOURCE,{
+      headers:{Accept:'text/csv, */*'},signal:AbortSignal.timeout(28_000)
+    });
+    if(!response.ok)throw new Error('OWID CSV HTTP '+response.status);
+    const length=Number(response.headers.get('content-length')||0);
+    if(length>16_000_000)throw new Error('Unexpected OWID data size');
+    const raw=await response.text();
+    if(raw.length>16_000_000)throw new Error('OWID payload exceeds configured limit');
+    const reader=csvRows(raw);
+    const header=reader.next().value;
+    if(!header || !header.includes('country') || !header.includes('year') || !header.includes('iso_code') ||
+      !header.includes('oil_production_twh') || !header.includes('electricity_generation_twh'))
+      throw new Error('OWID energy schema mismatch');
+    const indexes=Object.fromEntries(['country','year','iso_code',...cols.map(c=>c.key)].map(c=>[c,header.indexOf(c)]));
+    const byCountry:Record<string,EnergyCountry> = {};
+    let parsedRows=0;
+    for(const row of reader) {
+      parsedRows++;
+      const name = (row[indexes.country]||'').trim();
+      const iso3 = (row[indexes.iso_code]||'').trim();
+      const year = Number(row[indexes.year]);
+      if(!name || !Number.isInteger(year) || year<1800 || year>2035)continue;
+      // Keys are canonical ISO3, never country names or ambiguous aggregate aliases.
+      const standardCode=iso3Of(iso3);
+      const key=name==='World'?'OWID_WRL':standardCode;
+      if(!key)continue;
+      const country = byCountry[key] || {name,iso3:key,fields:{}};
+      for(const col of cols) {
+        const str=row[indexes[col.key]];
+        if(str===undefined || str==='') continue;
+        const value=Number(str);
+        if(!Number.isFinite(value))continue;
+        if(!country.fields[col.key]||country.fields[col.key].year<year){
+          country.fields[col.key]={value,year};
+        }
+      }
+      byCountry[key]=country;
+    }
+    const countryCount=Object.keys(byCountry).filter(k=>k!=='OWID_WRL').length;
+    if(parsedRows<10000 || countryCount<160)throw new Error('OWID energy source completeness guard failed');
+    const snap:EnergySnapshot={
+      id:'latest',checkedAt:started,fileSha256:createHash('sha256').update(raw,'utf8').digest('hex'),
+      sourceUrl:SOURCE,countryCount,parsedRows,byCountry
+    };
+    if(Buffer.byteLength(JSON.stringify(snap),'utf8')>240_000)throw new Error('OWID summary too large for single snapshot');
+    const [ok]=await db.tx.update('global_energy_snapshots',[{id:'latest',record:snap}]);
+    if(!ok)throw new Error('OWID snapshot write unconfirmed');
+    await db.tx.update('global_energy_health',[{id:'latest',record:{status:'ok',checkedAt:started}}]);
+    return {source:'energy',status:'ok',countryCount,parsedRows};
+  }catch(e){
+    const message=e instanceof Error?e.message:'Energy dataset error';
+    await db.tx.update('global_energy_health',[{id:'latest',record:{status:'failed',checkedAt:started,lastError:message.slice(0,200)}}]);
+    return {source:'energy',status:'failed',error:message};
+  }
+}
+export async function readEnergy(code:string,countryName?:string) {
+  if(code!=='all'&&!/^[A-Z]{2}$/.test(code))return null;
+  let [saved]=await db.get<EnergySnapshot>('global_energy_snapshots',['latest'],{consistent:true});
+  let warmup:'not-needed'|'attempted'='not-needed';
+  if(!saved) {
+    warmup='attempted';
+    await syncEnergy();
+    [saved]=await db.get<EnergySnapshot>('global_energy_snapshots',['latest'],{consistent:true});
+  }
+  const country=matchEnergyCountry(saved?.byCountry,code,countryName);
+  return {
+    code, checkedAt:saved?.checkedAt||null,
+    status:!saved?'unavailable':country?'reported':'no-country-match',
+    sourceName:'Our World in Data / Energy Institute / Ember / EIA',
+    sourceUrl:CATALOG,downloadUrl:SOURCE,
+    sourceHash:saved?.fileSha256||null,
+    countryCount:saved?.countryCount||null,parsedRows:saved?.parsedRows||null,warmup,
+    location:country?.name||countryName||code,
+    indicators:cols.map(c=>({
+      ...c,value:country?.fields[c.key]?.value??null,
+      year:country?.fields[c.key]?.year??null
+    })),
+    warning:!saved?'Energy data is not available; the upstream download or validation failed.'
+      :'Annual energy observations may be published in different years by source and country. The new OWID total-energy-supply methodology is NOT directly comparable to its discontinued legacy dataset.',
+    interpretation:'Physical production figures are not verified ownership, exports by destination, supply-chain control or proof of political influence.'
+  };
+}
+END SOURCE FILE: eastern-axis/backend/energySupply.ts
+
+BEGIN SOURCE FILE: eastern-axis/backend/internationalCoverage.ts
+import { createHash } from 'node:crypto';
+import { db } from './runtime-sdk';
+
+const UK_URL = 'https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv';
+const CA_URL = 'https://www.international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml';
+
+type Sample = {
+  identifier: string;
+  name: string;
+  kind: string;
+  regime: string;
+  reportedParent?: string;
+};
+type CountrySummary = { count: number; samples: Sample[] };
+type Snapshot = {
+  id: string;
+  checkedAt: string;
+  publicationDate: string | null;
+  fileSha256: string;
+  sourceUrl: string;
+  source: string;
+  status: 'ok';
+  totalUniqueDesignations: number;
+  recordsParsed: number;
+  regimeCounts: Record<string, number>;
+  countryRegimes: Record<string, CountrySummary>;
+  unidentifiedCountryRegimes: number;
+  sampleLimit: number;
+};
+type SourceHealth = {
+  id: string;
+  status: 'ok' | 'failed';
+  attemptedAt: string;
+  lastSuccessAt?: string;
+  error?: string;
+};
+const regimes: Array<[RegExp, string]> = [
+  [/\brussia|russian\b/i, 'RU'],
+  [/\bbelarus/i, 'BY'],
+  [/\biran|iranian\b/i, 'IR'],
+  [/\bnorth korea|dprk\b/i, 'KP'],
+  [/\bchina|chinese\b/i, 'CN'],
+  [/\bvenezuela/i, 'VE'],
+  [/\bcuba\b/i, 'CU'],
+  [/\bafghan/i, 'AF'],
+  [/\bmyanmar|burma\b/i, 'MM'],
+  [/\bsyria/i, 'SY'],
+  [/\blibya/i, 'LY'],
+  [/\bsudan/i, 'SD'],
+  [/\bsouth sudan/i, 'SS'],
+  [/\bsomalia/i, 'SO'],
+  [/\byemen/i, 'YE'],
+  [/\biraq/i, 'IQ'],
+  [/\bethiopia/i, 'ET'],
+  [/\bcentral african republic/i, 'CF'],
+  [/\bcongo/i, 'CD'],
+  [/\bnicaragua/i, 'NI'],
+  [/\bmali\b/i, 'ML'],
+  [/\bburundi/i, 'BI'],
+  [/\bguinea/i, 'GN'],
+  [/\bhaiti/i, 'HT'],
+  [/\bzimbabwe/i, 'ZW'],
+  [/\blebanon/i, 'LB']
+];
+const sha = (input: string) => createHash('sha256').update(input, 'utf8').digest('hex');
+
+function regimeCode(regime: string) {
+  // A legal regime is NOT a sanctioned person's nationality or location.
+  return regimes.find(([re]) => re.test(regime))?.[1] || '';
+}
+function tag(xml: string, name: string): string {
+  const value = xml.match(new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + name + '>'));
+  return (value?.[1] || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+}
+function* csvRows(text: string): Generator<string[]> {
+  let row: string[] = [];
+  let cell = '';
+  let quote = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"') {
+      if (quote && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else {
+        quote = !quote;
+      }
+    } else if (!quote && char === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (!quote && (char === '\r' || char === '\n')) {
+      if (char === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell);
+      cell = '';
+      if (row.some(x => x.length > 0)) yield row;
+      row = [];
+    } else {
+      cell += char;
+    }
+  }
+  row.push(cell);
+  if (row.some(x => x.length > 0)) yield row;
+}
+async function publicFile(url: string, maxBytes: number, timeout: number) {
+  const response = await fetch(url, {
+    headers: { Accept: 'text/csv, application/xml, text/xml, */*' },
+    signal: AbortSignal.timeout(timeout)
+  });
+  if (!response.ok) throw new Error('Official source HTTP ' + response.status);
+  const advertisedSize = Number(response.headers.get('content-length') || 0);
+  if (advertisedSize > maxBytes) throw new Error('Official file exceeds configured size ceiling');
+  const raw = await response.text();
+  if (Buffer.byteLength(raw, 'utf8') > maxBytes) throw new Error('Official response exceeds configured size ceiling');
+  return raw;
+}
+function accumulator(id: string, sourceUrl: string, name: string, publicationDate: string | null, fileSha256: string): Snapshot {
+  return {
+    id, sourceUrl, source: name, checkedAt: new Date().toISOString(), publicationDate, fileSha256,
+    status: 'ok', totalUniqueDesignations: 0, recordsParsed: 0,
+    regimeCounts: {}, countryRegimes: {}, unidentifiedCountryRegimes: 0, sampleLimit: 5
+  };
+}
+function addRecord(snap: Snapshot, regime: string, sample: Sample | null) {
+  const label = regime.slice(0, 180) || 'Unspecified legal regime';
+  snap.regimeCounts[label] = (snap.regimeCounts[label] || 0) + 1;
+  const country = regimeCode(label);
+  if (!country) {
+    snap.unidentifiedCountryRegimes++;
+    return;
+  }
+  const countryRecord = snap.countryRegimes[country] || { count: 0, samples: [] };
+  countryRecord.count++;
+  if (sample && countryRecord.samples.length < 5) countryRecord.samples.push(sample);
+  snap.countryRegimes[country] = countryRecord;
+}
+async function recordSnapshot(snap: Snapshot) {
+  const serialized = JSON.stringify(snap);
+  if (Buffer.byteLength(serialized, 'utf8') > 220_000) {
+    throw new Error('Sanctions snapshot too large; refusing unbounded database write');
+  }
+  const [saved] = await db.tx.update('allied_sanctions_snapshots', [{ id: snap.id, record: snap }]);
+  if (!saved) throw new Error('Sanctions snapshot write unconfirmed');
+}
+async function health(id: string, status: SourceHealth['status'], attemptedAt: string, reason?: string) {
+  const [previous] = await db.get<SourceHealth>('allied_sanctions_health', [id]);
+  const record: SourceHealth = {
+    id, status, attemptedAt,
+    lastSuccessAt: status === 'ok' ? attemptedAt : previous?.lastSuccessAt,
+    ...(reason ? { error: reason.slice(0, 220) } : {})
+  };
+  await db.tx.update('allied_sanctions_health', [{ id, record }]);
+}
+export async function syncUK() {
+  const started = new Date().toISOString();
+  try {
+    const data = await publicFile(UK_URL, 85_000_000, 28_000);
+    const newline = data.indexOf('\n');
+    if (newline < 0 || !data.slice(0, newline).includes('Report Date:')) throw new Error('UK CSV version header missing');
+    const reportDate = data.slice(0, newline).split(':').slice(1).join(':').trim();
+    const reader = csvRows(data.slice(newline + 1));
+    const columns = reader.next().value;
+    if (!columns || !columns.includes('Unique ID') || !columns.includes('Regime Name') || !columns.includes('Designation Type')) {
+      throw new Error('UK Sanctions List column schema changed');
+    }
+    const get = (row: string[], key: string) => row[columns.indexOf(key)]?.trim() || '';
+    const snap = accumulator('uk', UK_URL, 'United Kingdom FCDO UK Sanctions List', reportDate, sha(data));
+    const seen = new Set<string>();
+    for (const row of reader) {
+      snap.recordsParsed++;
+      const uid = get(row, 'Unique ID');
+      if (!/^[A-Za-z0-9-]{4,48}$/.test(uid) || seen.has(uid)) continue;
+      seen.add(uid);
+      const regime = get(row, 'Regime Name');
+      const kind = get(row, 'Designation Type');
+      const name = get(row, 'Name 6') || [get(row,'Name 1'),get(row,'Name 2'),get(row,'Name 3')].filter(Boolean).join(' ');
+      const parent = get(row, 'Parent company');
+      const corporate = /entity|ship/i.test(kind) && name.length > 0;
+      const sample: Sample | null = corporate ? {
+        identifier: uid, name: name.slice(0, 160), kind: kind.slice(0, 50),
+        regime: regime.slice(0, 130), ...(parent ? { reportedParent: parent.slice(0, 160) } : {})
+      } : null;
+      addRecord(snap, regime, sample);
+    }
+    snap.totalUniqueDesignations = seen.size;
+    if (seen.size < 1500) throw new Error('UK CSV incomplete: insufficient unique designation IDs');
+    await recordSnapshot(snap);
+    await health('uk', 'ok', started);
+    return { source: 'uk', status: 'ok', count: snap.totalUniqueDesignations, checkedAt: snap.checkedAt };
+  } catch (e) {
+    const message = e instanceof Error ? e.message : 'UK ingestion unknown failure';
+    await health('uk', 'failed', started, message);
+    return { source: 'uk', status: 'failed', reason: message };
+  }
+}
+export async function syncCanada() {
+  const started = new Date().toISOString();
+  try {
+    const data = await publicFile(CA_URL, 10_000_000, 20_000);
+    if (!data.includes('<data-set') || !data.includes('<record>')) throw new Error('Canadian XML schema changed');
+    const snap = accumulator('canada', CA_URL, 'Global Affairs Canada Autonomous Sanctions List', null, sha(data));
+    const seen = new Set<string>();
+    for (const match of data.matchAll(/<record>([\s\S]*?)<\/record>/g)) {
+      snap.recordsParsed++;
+      const record = match[1];
+      const regime = tag(record, 'Country-Pays').split('/')[0].trim();
+      const schedule = tag(record, 'Schedule-Annexe');
+      const index = tag(record, 'Item-NumeroDarticle');
+      const lastname = tag(record, 'LastName-NomDeFamille');
+      const org = tag(record, 'Entity-Entite') || tag(record, 'Entity-Entité');
+      const name = org || lastname;
+      const signature = [regime, schedule, index, name].join('|');
+      if (!name || seen.has(signature)) continue;
+      seen.add(signature);
+      const example: Sample | null = org ? {
+        identifier: sha(signature).slice(0, 16), name: org.slice(0, 160),
+        kind: 'Entity (as published)', regime: regime.slice(0, 130)
+      } : null;
+      addRecord(snap, regime, example);
+    }
+    snap.totalUniqueDesignations = seen.size;
+    if (seen.size < 300) throw new Error('Canadian XML incomplete: fewer than 300 unique records');
+    await recordSnapshot(snap);
+    await health('canada', 'ok', started);
+    return { source:'canada', status:'ok', count:snap.totalUniqueDesignations, checkedAt:snap.checkedAt };
+  } catch (e) {
+    const message = e instanceof Error ? e.message : 'Canada ingestion unknown failure';
+    await health('canada', 'failed', started, message);
+    return { source:'canada', status:'failed', reason:message };
+  }
+}
+export async function readAlliedSanctions(code: string) {
+  if (!/^[A-Z]{2}$/.test(code) && code !== 'all') return null;
+  const keys = ['uk', 'canada'];
+  let [snapshots, healths] = await Promise.all([
+    db.get<Snapshot>('allied_sanctions_snapshots', keys, { consistent: true }),
+    db.get<SourceHealth>('allied_sanctions_health', keys)
+  ]);
+  // The smaller Canadian register is safe to initialize from an official XML
+  // query on first country visit. UK CSV is much larger: scheduled only.
+  if (!snapshots[1]) {
+    await syncCanada();
+    [snapshots, healths] = await Promise.all([
+      db.get<Snapshot>('allied_sanctions_snapshots', keys, { consistent: true }),
+      db.get<SourceHealth>('allied_sanctions_health', keys)
+    ]);
+  }
+  return {
+    scope: code, checkedAt: new Date().toISOString(),
+    sources: keys.map((id, i) => {
+      const snap = snapshots[i];
+      const report = code === 'all' ? null : snap?.countryRegimes[code] || null;
+      return {
+        id, name: id === 'uk' ? 'United Kingdom · UK Sanctions List' : 'Canada · Autonomous Sanctions List',
+        sourceUrl: id === 'uk' ? UK_URL : CA_URL,
+        status: snap ? 'snapshot' : healths[i]?.status === 'failed' ? 'failed' : 'awaiting-first-sync',
+        lastAttemptAt: healths[i]?.attemptedAt || null,
+        checkedAt: snap?.checkedAt || null, publicationDate: snap?.publicationDate || null,
+        contentSha256: snap?.fileSha256 || null,
+        listedUniqueDesignations: snap?.totalUniqueDesignations || null,
+        parsedSourceRows: snap?.recordsParsed || null,
+        regimeRecordCount: code === 'all' ? null : report?.count || 0,
+        samples: code === 'all' ? [] : report?.samples || [],
+        regimes: code === 'all' ? Object.entries(snap?.regimeCounts || {}).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([name,count])=>({name,count})) : [],
+        warning: 'Country filtering uses the named legal SANCTIONS REGIME, not the location or nationality of listed parties. Alias and address rows are collapsed by publisher ID. No identity, ownership, criminal liability or foreign-government direction is inferred.'
+      };
+    }),
+    policy: 'These are source-index summaries for research, not legal screening. Legal scope, delisting, aliases and ownership-control tests require the current official regulations. The UK OFSI list ceased updates on 28 January 2026.',
+    graphPolicy: 'Any parent-company label is an uncorroborated, source-reported field. It is not an analyst-validated beneficial-owner link.'
+  };
+}
+END SOURCE FILE: eastern-axis/backend/internationalCoverage.ts
+
+BEGIN SOURCE FILE: eastern-axis/server/neon-function.ts
+import { handler as application, invokeScheduledJob } from '../backend/index';
+import { createHash } from 'node:crypto';
+
+/**
+ * Public cross-origin adapter for Neon Functions.
+ * Neon injects DATABASE_URL; the existing database adapter expects EA_DATABASE_URL.
+ * This is a compatibility step. Next optimization should replace HTTP-per-query
+ * connections with a pooled pg client, as recommended for long-lived Neon Functions.
+ */
+const defaultAllowedOrigins = ['https://jbmeadows26.github.io'];
+type CachedResponse={body:string;contentType:string;etag:string;storedAt:number;expiresAt:number;ttlSeconds:number};
+const publicGetCache=new Map<string,CachedResponse>();
+const cacheSeconds=(path:string)=>path.startsWith('/api/factbook/')||path==='/api/defense-intel'?300:60;
+const responseHeaders=(cors:Record<string,string>,entry:CachedResponse)=>({
+  ...cors,'Content-Type':entry.contentType,'ETag':entry.etag,
+  'Cache-Control':`public, max-age=${entry.ttlSeconds}, must-revalidate`,
+  'Age':String(Math.max(0,Math.floor((Date.now()-entry.storedAt)/1000)))
+});
+function retain(key:string,entry:CachedResponse){
+  publicGetCache.set(key,entry);
+  while(publicGetCache.size>128)publicGetCache.delete(publicGetCache.keys().next().value as string);
+}
+
+function allowedOrigin(request: Request): string | null {
+  const origin = request.headers.get('origin');
+  if (!origin) return null;
+  const allowed = new Set([
+    ...defaultAllowedOrigins,
+    ...(process.env.EA_ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean),
+  ]);
+  return allowed.has(origin) ? origin : null;
+}
+
+export default {
+  async fetch(request: Request): Promise<Response> {
+    const origin = request.headers.get('origin');
+    const allowed = allowedOrigin(request);
+    if (origin && !allowed) return Response.json({ error: 'Origin not allowed' }, { status: 403 });
+    const cors: Record<string, string> = {
+      'Vary': 'Origin',
+      ...(allowed ? { 'Access-Control-Allow-Origin': allowed } : {}),
+      'Access-Control-Allow-Headers': 'content-type, authorization',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Cache-Control': 'no-store',
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    if (!['GET', 'POST'].includes(request.method)) {
+      return Response.json({ error: 'Method not allowed' }, { status: 405, headers: cors });
+    }
+    const url = new URL(request.url);
+    // Neon removes any client-supplied X-Neon-* headers at the edge.
+    // Only a real Neon Function Trigger may enter this private scheduler route.
+    if (url.pathname.startsWith('/_neon/cron/')) {
+      const job = url.pathname.slice('/_neon/cron/'.length);
+      const allowed = ['doj','fara','cisa','ofac','uk','canada','energy','military','worldbank'];
+      if (!allowed.includes(job)) return Response.json({error:'Not found'},{status:404,headers:cors});
+      if (request.method !== 'POST') return Response.json({error:'Method not allowed'},{status:405,headers:cors});
+      const attestedId = request.headers.get('x-neon-trigger-invocation-id');
+      if (!attestedId) return Response.json({error:'Unauthorized'},{status:401,headers:cors});
+      let payload: any;
+      try { payload = await request.json(); }
+      catch { return Response.json({error:'Invalid scheduled payload'},{status:400,headers:cors}); }
+      if (payload?.version !== 1 || payload?.invocation_id !== attestedId ||
+          payload?.trigger?.type !== 'schedule' || payload?.trigger?.name !== 'ea-collect-' + job ||
+          !Number.isFinite(Date.parse(payload?.data?.scheduled_at || ''))) {
+        return Response.json({error:'Invalid scheduled trigger'},{status:403,headers:cors});
+      }
+      if (!process.env.EA_DATABASE_URL && process.env.DATABASE_URL) {
+        process.env.EA_DATABASE_URL = process.env.DATABASE_URL;
+      }
+      try {
+        await invokeScheduledJob(job);
+        console.log('Neon scheduled collection completed',job,payload.invocation_id);
+        return Response.json({ok:true,job,invocationId:payload.invocation_id,
+          note:'Check persisted source health; invocation is not evidence that every upstream feed succeeded.'},
+          {status:200,headers:cors});
+      } catch (error) {
+        console.error('Neon collection trigger failed',job,payload.invocation_id,error);
+        return Response.json({error:'Scheduled collection failed',job},{status:503,headers:{...cors,'Retry-After':'120'}});
+      }
+    }
+    if (!url.pathname.startsWith('/api/')) {
+      return Response.json({ error: 'Not found' }, { status: 404, headers: cors });
+    }
+    if (!process.env.EA_DATABASE_URL && process.env.DATABASE_URL) {
+      process.env.EA_DATABASE_URL = process.env.DATABASE_URL;
+    }
+    const cacheKey=url.pathname+url.search;
+    if(request.method==='GET'){
+      const cached=publicGetCache.get(cacheKey);
+      if(cached&&cached.expiresAt>Date.now()){
+        const headers=responseHeaders(cors,cached);
+        if(request.headers.get('if-none-match')===cached.etag)return new Response(null,{status:304,headers});
+        return new Response(cached.body,{status:200,headers});
+      }
+      if(cached)publicGetCache.delete(cacheKey);
+    }
+    let body: unknown;
+    if (request.method === 'POST') {
+      if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+        return Response.json({ error: 'JSON required' }, { status: 415, headers: cors });
+      }
+      try {
+        const text = await request.text();
+        if (text.length > 65536) return Response.json({ error: 'Request too large' }, { status: 413, headers: cors });
+        body = JSON.parse(text || '{}');
+      } catch {
+        return Response.json({ error: 'Invalid JSON' }, { status: 400, headers: cors });
+      }
+    }
+    try {
+      const result = await application({
+        method: request.method,
+        path: url.pathname,
+        query: Object.fromEntries(url.searchParams.entries()),
+        body,
+        headers: Object.fromEntries(request.headers.entries()),
+      });
+      const headers = new Headers(result.headers);
+      for (const [k, v] of Object.entries(cors)) headers.set(k, v);
+      if(request.method==='GET'&&result.status===200){
+        const responseBody=await result.text();
+        const ttlSeconds=cacheSeconds(url.pathname);
+        const entry:CachedResponse={body:responseBody,contentType:headers.get('content-type')||'application/json; charset=utf-8',
+          etag:'"'+createHash('sha256').update(responseBody).digest('hex')+'"',storedAt:Date.now(),expiresAt:Date.now()+ttlSeconds*1000,ttlSeconds};
+        retain(cacheKey,entry);
+        return new Response(responseBody,{status:200,headers:responseHeaders(cors,entry)});
+      }
+      headers.set('Cache-Control','no-store');
+      return new Response(result.body, { status: result.status, headers });
+    } catch (error) {
+      console.error('Eastern Axis Neon adapter failed', error);
+      return Response.json({ error: 'Intelligence service temporarily unavailable' }, { status: 503, headers: cors });
+    }
+  },
+};
+END SOURCE FILE: eastern-axis/server/neon-function.ts
+
+BEGIN SOURCE FILE: eastern-axis/src/lib/api.ts
+export type ApiResult<T = any> = { data: T; fallbackCapturedAt?:string };
+
+const apiOrigin = String(import.meta.env.VITE_EA_API_ORIGIN || '').trim().replace(/\/$/, '');
+const pagesTarget = import.meta.env.VITE_EA_TARGET === 'github-pages';
+const inflight=new Map<string,Promise<ApiResult<any>>>();
+const completed=new Map<string,{storedAt:number,value:ApiResult<any>}>();
+const configuredCacheMs=Number(import.meta.env.VITE_EA_API_CACHE_MS||60000);
+const defaultCacheMs=Number.isFinite(configuredCacheMs)?Math.min(300000,Math.max(0,configuredCacheMs)):60000;
+const mirrorPaths=new Set(['/api/overview',...['WLD','US','CN','RU','IR'].map(code=>'/api/global-systems/'+code)]);
+const signal=(path:string,capturedAt?:string)=>{if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('ea-api-fallback',{detail:{path,capturedAt}}));};
+class HttpError extends Error{status:number;constructor(status:number,message:string){super(message);this.status=status;}}
+async function fetchJson(url:string,method:'GET'|'POST',payload?:unknown){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),15000);
+ try{
+   const res=await fetch(url,{method,credentials:apiOrigin?'omit':'same-origin',
+    headers:{Accept:'application/json',...(method==='POST'?{'Content-Type':'application/json'}:{})},
+    ...(method==='POST'?{body:JSON.stringify(payload??{})}:{}),cache:'no-store',signal:controller.signal});
+   if(!res.ok)throw new HttpError(res.status,'API request failed ('+res.status+')');
+   const data=await res.json();
+   if(!data||typeof data!=='object')throw Error('Unexpected JSON response');
+   return data;
+ }finally{clearTimeout(timer);}
+}
+function validMirror(path:string,data:any){
+ if(path==='/api/overview')return Array.isArray(data?.countries)&&data.countries.length>=195&&Array.isArray(data.cases)&&Array.isArray(data.sources);
+ return data?.code===path.split('/').at(-1)&&Array.isArray(data.indicators)&&data.indicators.length===12&&data.indicators.every((x:any)=>x.value==null||(typeof x.value==='number'&&Number.isFinite(x.value)&&x.year&&x.sourceUrl));
+}
+async function request<T=any>(path:string,method:'GET'|'POST',payload?:unknown):Promise<ApiResult<T>>{
+ if(!path.startsWith('/api/'))throw Error('Unexpected API path');
+ if(pagesTarget&&!apiOrigin)throw Error('Eastern Axis live API is not connected. Source data is unavailable, not zero.');
+ const url=apiOrigin?apiOrigin+path:path;
+ try{
+   let data:any;
+   try{data=await fetchJson(url,method,payload);}
+   catch(error){
+     // One bounded retry is reserved for gateway failures and transport errors.
+     // An explicit 503/429 is an availability or quota state, not a reason to
+     // immediately duplicate the same database request.
+     if(method==='POST'||(error instanceof HttpError&&![502,504].includes(error.status)))throw error;
+     data=await fetchJson(url,method,payload);
+   }
+   if(mirrorPaths.has(path)&&!validMirror(path,data))throw Error('Invalid or mismatched API response');
+   if(method==='GET')signal(path);
+   return {data:data as T};
+ }catch(error){
+   // Only the intentionally published public read-only catalog and baselines.
+   // Never fallback for writes, explicit authorization failures or arbitrary paths.
+   if(!pagesTarget||method!=='GET'||!mirrorPaths.has(path)||(error instanceof HttpError&&error.status<500))throw error;
+   const mirrorUrl=String(import.meta.env.BASE_URL||'/')+'api-fallback/'+path.slice(5).replaceAll('/','-')+'.json';
+   try{
+     const mirror=await fetchJson(mirrorUrl,'GET');
+     if(mirror.path!==path||!Number.isFinite(Date.parse(mirror.capturedAt))||!validMirror(path,mirror.data))throw Error('Invalid release snapshot');
+     signal(path,mirror.capturedAt);
+     return {data:mirror.data as T,fallbackCapturedAt:mirror.capturedAt};
+   }catch{throw error;}
+ }
+}
+export const api={
+ get:<T=any>(path:string,options?:{maxAgeMs?:number;force?:boolean}):Promise<ApiResult<T>>=>{
+   const maxAge=Math.min(300000,Math.max(0,options?.maxAgeMs??defaultCacheMs));
+   const cached=completed.get(path);
+   if(!options?.force&&cached&&Date.now()-cached.storedAt<=maxAge)return Promise.resolve(cached.value as ApiResult<T>);
+   const existing=inflight.get(path);if(existing)return existing;
+   const promise=request<T>(path,'GET').then(value=>{completed.set(path,{storedAt:Date.now(),value});return value;}).finally(()=>inflight.delete(path));inflight.set(path,promise);return promise;
+ },
+ post:<T=any>(path:string,payload?:unknown)=>request<T>(path,'POST',payload),
+ invalidate:(path?:string)=>{if(path)completed.delete(path);else completed.clear();}
+};
+END SOURCE FILE: eastern-axis/src/lib/api.ts
+
+BEGIN SOURCE FILE: eastern-axis/scripts/neon_api_audit.py
+#!/usr/bin/env python3
+"""Public, read-only Eastern Axis Neon API contract audit. No credentials needed."""
+from __future__ import annotations
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+API = Path(os.environ.get("EA_API_BASE_FILE","eastern-axis/public-api-origin.txt")).read_text().strip().rstrip("/")
+ORIGIN = "https://jbmeadows26.github.io"
+ROUTES = [
+  ("/api/_healthcheck", ("message", "service")),
+  ("/api/overview", ("countries", "cases", "sources")),
+  ("/api/intelligence", ("records", "sources")),
+  ("/api/world-signals", ("status", "events", "usgsStatus")),
+  ("/api/allied-sanctions/RU", ()),
+  ("/api/energy-supply/RU", ()),
+  ("/api/supply-macro", ()),
+  ("/api/supply-trade/RU/27", ()),
+  ("/api/supply-chain/RU", ()),
+  ("/api/global-systems/RU", ("indicators","covered","requested")),
+  ("/api/global-systems/WLD", ("indicators","covered","requested")),
+  ("/api/global-systems/US", ("indicators","covered","requested")),
+  ("/api/global-systems/CN", ("indicators","covered","requested")),
+  ("/api/global-systems/IR", ("indicators","covered","requested")),
+  ("/api/defense-intel", ()),
+  ("/api/source-monitor", ()),
+  ("/api/evidence-workbench", ()),
+  ("/api/factbook/countries", ("countries", "baseline")),
+  ("/api/factbook/compare?codes=RU,CN", ("rows",)),
+  ("/api/brief/RU", ("code", "metrics")),
+  ("/api/factbook/RU", ()),
+]
+assert API.startswith("https://") and API.endswith(".neon.tech"), "Invalid public backend URL"
+MIRROR = os.environ.get("EA_PUBLIC_FALLBACK_DIR")
+MIRROR_ROUTES = {"/api/overview", *("/api/global-systems/" + c for c in ("WLD","US","CN","RU","IR"))}
+mirror_payloads = {}
+report = {"api": API, "checkedAtUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()), "routes":[], "problems":[],
+          "clientResponseBytes":0,
+          "transferMeasurementNote":"HTTP response bytes read by this audit only; not Neon database-transfer attribution."}
+for route, keys in ROUTES:
+    item = {"route":route}
+    request = urllib.request.Request(API + route, headers={"Accept":"application/json","Origin":ORIGIN})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            item["code"] = response.status
+            item["cors"] = response.headers.get("access-control-allow-origin","")
+            raw = response.read(3_000_000)
+    except urllib.error.HTTPError as e:
+        item["code"] = e.code
+        item["cors"] = e.headers.get("access-control-allow-origin","")
+        raw = e.read(3000)
+    except Exception as e:
+        item["code"] = -1
+        item["transportError"] = type(e).__name__ + ": " + str(e)[:180]
+        raw = b""
+    try: payload=json.loads(raw)
+    except Exception: payload=None
+    item["responseBytes"]=len(raw)
+    report["clientResponseBytes"]+=len(raw)
+    item["keys"] = sorted(payload.keys())[:25] if isinstance(payload,dict) else []
+    if isinstance(payload,dict) and isinstance(payload.get("records"),list):
+        item["recordCount"]=len(payload["records"])
+    if isinstance(payload,dict):
+        for name in ("status","usgsStatus","nasaStatus","updatedAt","checkedAt"):
+            if isinstance(payload.get(name),(str,int,float,bool)):
+                item[name]=payload[name]
+    if item["code"] != 200:
+        report["problems"].append(f"{route}: HTTP {item['code']} {item.get('transportError','')}")
+    if item["cors"] != ORIGIN:
+        report["problems"].append(f"{route}: Pages origin not permitted")
+    for key in keys:
+        if key not in item["keys"]:
+            report["problems"].append(f"{route}: missing {key}")
+    # Country completeness is a release gate; 200 OK with 1/12 is still broken.
+    minima={"WLD":10,"US":10,"CN":8,"IR":7}
+    if route.startswith("/api/global-systems/") and isinstance(payload,dict):
+        country=route.rsplit("/",1)[-1]
+        indicators=payload.get("indicators")
+        if not isinstance(indicators,list) or len(indicators)!=12:
+            report["problems"].append(f"{route}: expected 12 defined indicators")
+        else:
+            supported=sum(1 for indicator in indicators
+                if isinstance(indicator,dict) and isinstance(indicator.get("value"),(int,float)))
+            item["supportedIndicators"]=supported
+            item["totalIndicators"]=len(indicators)
+            if country in minima and supported<minima[country]:
+                report["problems"].append(f"{route}: only {supported}/12 observed (minimum {minima[country]})")
+            for indicator in indicators:
+                if not isinstance(indicator,dict): continue
+                value=indicator.get("value")
+                if value is not None and (not indicator.get("year") or not indicator.get("sourceUrl")):
+                    report["problems"].append(f"{route}: undated or unsourced {indicator.get('code')}")
+    if MIRROR and route in MIRROR_ROUTES and item["code"] == 200 and isinstance(payload,dict):
+        mirror_payloads[route] = {"path": route, "capturedAt": report["checkedAtUtc"], "data": payload}
+    print(f"{route}: HTTP {item['code']} keys={item['keys'][:8]}",flush=True)
+    report["routes"].append(item)
+# Negative security checks: public Pages traffic must not trigger ingestion.
+for route, method, claimed_origin, expected in (
+    ("/api/cron/doj", "GET", ORIGIN, 401),
+    ("/_neon/cron/doj", "POST", ORIGIN, 401),
+    ("/api/_healthcheck", "GET", "https://untrusted.invalid", 403),
+    ("/api/does-not-exist", "GET", ORIGIN, 404),
+):
+    request=urllib.request.Request(API+route,method=method,
+        headers={"Accept":"application/json","Origin":claimed_origin,"Content-Type":"application/json"},
+        data=b"{}" if method=="POST" else None)
+    try:
+        with urllib.request.urlopen(request,timeout=20) as response:
+            status=response.status
+    except urllib.error.HTTPError as exc:
+        status=exc.code
+    except Exception as exc:
+        report["problems"].append(f"{route}: security check transport failed: {type(exc).__name__}")
+        continue
+    report["routes"].append({"route":route,"method":method,"httpStatus":status,"expected":expected,"securityCheck":True})
+    print(f"{route} ({method}): HTTP {status}, expected {expected}",flush=True)
+    if status!=expected:
+        report["problems"].append(f"{route} ({method}): expected {expected}, got {status}")
+
+os.makedirs("audit-output",exist_ok=True)
+Path("audit-output/eastern-axis-neon-api.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+if report["problems"]:
+    print("Problems (may include explicit upstream source outages):")
+    for problem in report["problems"]: print(" - " + problem)
+    sys.exit(1)
+if MIRROR:
+    if set(mirror_payloads) != MIRROR_ROUTES:
+        raise RuntimeError("Incomplete public fallback snapshot")
+    out = Path(MIRROR)
+    out.mkdir(parents=True, exist_ok=True)
+    for route, payload in mirror_payloads.items():
+        name = route.removeprefix("/api/").replace("/", "-") + ".json"
+        (out / name).write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+print("All public Neon API contracts passed.")
+END SOURCE FILE: eastern-axis/scripts/neon_api_audit.py
+
+BEGIN SOURCE FILE: scripts/neon_quota_monitor.py
+#!/usr/bin/env python3
+"""Derive a low-overhead, evidence-labelled Neon transfer budget snapshot.
+
+The script consumes Neon control-plane project metadata. It never estimates a
+successful reset from the calendar and never queries customer data.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+
+
+DEFAULT_THRESHOLDS = (70.0, 85.0, 95.0, 100.0)
+SERVICES = ["allied-sanctions", "energy-supply", "source-monitor"]
+
+
+def utc(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None or parsed.utcoffset() != timezone.utc.utcoffset(parsed):
+        raise ValueError("timestamp must identify UTC")
+    return parsed
+
+
+def thresholds(value: str | None) -> tuple[float, float, float, float]:
+    result = tuple(float(item) for item in (value.split(",") if value else DEFAULT_THRESHOLDS))
+    if len(result) != 4 or tuple(sorted(result)) != result or result[0] <= 0 or result[-1] != 100:
+        raise ValueError("thresholds must be four increasing percentages ending at 100")
+    return result
+
+
+def state(percent: float, levels: tuple[float, float, float, float]) -> str:
+    if percent >= levels[3]: return "exhausted"
+    if percent >= levels[2]: return "critical"
+    if percent >= levels[1]: return "elevated"
+    if percent >= levels[0]: return "advisory"
+    return "normal"
+
+
+def project_record(raw: dict) -> dict:
+    value = raw.get("project", raw)
+    if not isinstance(value, dict):
+        raise ValueError("project metadata must be an object")
+    return value
+
+
+def build(project: dict, observed_at: str, previous: dict | None = None,
+          levels: tuple[float, float, float, float] = DEFAULT_THRESHOLDS) -> dict:
+    observed = utc(observed_at)
+    used = project.get("data_transfer_bytes")
+    limit = project.get("settings", {}).get("quota", {}).get("data_transfer_bytes")
+    reset_at = project.get("quota_reset_at")
+    if not isinstance(used, int) or used < 0 or not isinstance(limit, int) or limit <= 0:
+        raise ValueError("project metadata lacks a valid transfer counter or quota")
+    utc(reset_at)
+    percent = used * 100 / limit
+    observations = []
+    reset_verified = False
+    if isinstance(previous, dict):
+        for item in previous.get("observations", []):
+            if isinstance(item, dict) and isinstance(item.get("observedAt"), str) and isinstance(item.get("usedBytes"), int):
+                observations.append({"observedAt": item["observedAt"], "usedBytes": item["usedBytes"]})
+        prior_reset = previous.get("quota", {}).get("reportedResetAt")
+        if observations and used < observations[-1]["usedBytes"] and isinstance(prior_reset, str) and observed >= utc(prior_reset):
+            reset_verified = True
+            observations = []
+    current = {"observedAt": observed_at, "usedBytes": used}
+    if not observations or observations[-1] != current:
+        observations.append(current)
+    observations = observations[-31:]
+    daily_growth = None
+    exhaustion = None
+    if len(observations) >= 2:
+        first, last = observations[0], observations[-1]
+        days = (utc(last["observedAt"]) - utc(first["observedAt"])).total_seconds() / 86400
+        if days > 0:
+            daily_growth = max(0.0, (last["usedBytes"] - first["usedBytes"]) / days)
+            if 0 < daily_growth and used < limit:
+                exhaustion = datetime.fromtimestamp(observed.timestamp() + (limit-used)/daily_growth*86400, timezone.utc).isoformat().replace("+00:00", "Z")
+    return {
+        "schema": "eastern-axis.infrastructure-health.v1",
+        "observedAt": observed_at,
+        "source": "Authenticated Neon control-plane project metadata; no customer database query.",
+        "project": {"id": project.get("id"), "name": project.get("name")},
+        "quota": {
+            "usedBytes": used, "limitBytes": limit, "remainingBytes": max(0, limit-used),
+            "percentUsed": round(percent, 3), "state": state(percent, levels),
+            "reportedResetAt": reset_at, "resetVerified": reset_verified,
+        },
+        "thresholds": {"advisory": levels[0], "elevated": levels[1], "critical": levels[2], "exhausted": levels[3]},
+        "growth": {"dailyBytes": round(daily_growth, 2) if daily_growth is not None else None,
+                   "expectedExhaustionAt": exhaustion,
+                   "basis": "Requires at least two control-plane observations; unavailable values are not zero."},
+        "availability": {"status": "unavailable" if used >= limit else "not-probed",
+                         "affectedServices": SERVICES if used >= limit else [],
+                         "reason": "Transfer quota exhausted" if used >= limit else "Endpoint availability requires a separate bounded probe."},
+        "observations": observations,
+        "limitations": [
+            "The free plan does not expose daily branch-consumption telemetry; per-query byte attribution is unavailable.",
+            "The reported reset timestamp is an expectation until a later control-plane observation confirms restored capacity.",
+        ],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--project-json", type=Path, required=True)
+    parser.add_argument("--previous", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--observed-at", required=True)
+    parser.add_argument("--thresholds")
+    args = parser.parse_args()
+    raw = json.loads(args.project_json.read_text())
+    previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else None
+    report = build(project_record(raw), args.observed_at, previous, thresholds(args.thresholds))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report["quota"], sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
+END SOURCE FILE: scripts/neon_quota_monitor.py
+
+BEGIN SOURCE FILE: scripts/neon_release_recovery.py
+#!/usr/bin/env python3
+"""Perform one bounded public availability probe before a release recovery."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import urllib.error
+import urllib.request
+
+
+ROUTES = ("/api/_healthcheck", "/api/allied-sanctions/RU", "/api/energy-supply/RU", "/api/source-monitor")
+
+
+def utc(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None or parsed.utcoffset() != timezone.utc.utcoffset(parsed):
+        raise ValueError("timestamp must identify UTC")
+    return parsed
+
+
+def probe(base: str, now: str, not_before: str, timeout: int = 20) -> dict:
+    current, earliest = utc(now), utc(not_before)
+    report = {"schema": "eastern-axis.release-recovery-probe.v1", "checkedAt": now,
+              "notBefore": not_before, "routes": [], "status": "blocked"}
+    if current < earliest:
+        report["reason"] = "Expected quota reset time has not passed; no service request was sent."
+        return report
+    for route in ROUTES:
+        request = urllib.request.Request(base.rstrip("/") + route, headers={"Accept": "application/json", "Origin": "https://jbmeadows26.github.io"})
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                raw = response.read(4096)
+                status = response.status
+        except urllib.error.HTTPError as exc:
+            status, raw = exc.code, exc.read(4096)
+        except Exception as exc:
+            report["routes"].append({"route": route, "status": -1, "error": type(exc).__name__})
+            continue
+        valid_json = False
+        try: valid_json = isinstance(json.loads(raw), dict)
+        except Exception: pass
+        report["routes"].append({"route": route, "status": status, "validJsonObject": valid_json, "bytesRead": len(raw)})
+    report["status"] = "recovered" if len(report["routes"]) == len(ROUTES) and all(item["status"] == 200 and item["validJsonObject"] for item in report["routes"]) else "unavailable"
+    report["reason"] = "All bounded recovery probes passed." if report["status"] == "recovered" else "At least one required public service remains unavailable; deployment was not requested."
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base", required=True)
+    parser.add_argument("--now", required=True)
+    parser.add_argument("--not-before", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    result = probe(args.base, args.now, args.not_before)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + "\n")
+    print(result["status"], result["reason"])
+    raise SystemExit(0 if result["status"] == "recovered" else 3)
+
+
+if __name__ == "__main__":
+    main()
+END SOURCE FILE: scripts/neon_release_recovery.py
+
+BEGIN SOURCE FILE: site/development-control/infrastructure-health.json
+{
+  "schema": "eastern-axis.infrastructure-health.v1",
+  "observedAt": "2026-11-28T18:20:29Z",
+  "source": "Authenticated Neon control-plane project metadata; no customer database query.",
+  "project": {
+    "id": "long-moon-55587048",
+    "name": "Eastern Axis Intelligence"
+  },
+  "quota": {
+    "usedBytes": 3034107856,
+    "limitBytes": 3000000000,
+    "remainingBytes": 0,
+    "percentUsed": 101.137,
+    "state": "exhausted",
+    "reportedResetAt": "2026-12-01T00:00:00Z",
+    "resetVerified": false
+  },
+  "thresholds": {
+    "advisory": 70.0,
+    "elevated": 85.0,
+    "critical": 95.0,
+    "exhausted": 100.0
+  },
+  "growth": {
+    "dailyBytes": null,
+    "expectedExhaustionAt": null,
+    "basis": "Requires at least two control-plane observations; unavailable values are not zero."
+  },
+  "availability": {
+    "status": "unavailable",
+    "affectedServices": [
+      "allied-sanctions",
+      "energy-supply",
+      "source-monitor"
+    ],
+    "reason": "Transfer quota exhausted"
+  },
+  "measurements": {
+    "deploymentAuditClientResponseBytes": 144496,
+    "measurementScope": "One complete public API audit on 2026-11-28; HTTP response bytes read by the audit, not Neon database-transfer attribution.",
+    "largestObservedResponses": [
+      {"path": "/api/overview", "bytes": 61518},
+      {"path": "/api/factbook/countries", "bytes": 19407},
+      {"path": "/api/defense-intel", "bytes": 16582},
+      {"path": "/api/world-signals", "bytes": 8116},
+      {"path": "/api/factbook/RU", "bytes": 7120}
+    ],
+    "inspectedDatabaseRowBound": {
+      "before": 740,
+      "after": 328,
+      "reductionPercent": 55.7,
+      "status": "source-level bound; post-reset byte measurement pending"
+    }
+  },
+  "observations": [
+    {
+      "observedAt": "2026-11-28T18:20:29Z",
+      "usedBytes": 3034107856
+    }
+  ],
+  "limitations": [
+    "The free plan does not expose daily branch-consumption telemetry; per-query byte attribution is unavailable.",
+    "The reported reset timestamp is an expectation until a later control-plane observation confirms restored capacity."
+  ]
+}
+END SOURCE FILE: site/development-control/infrastructure-health.json
+
+BEGIN SOURCE FILE: site/development-control/evidence/neon-api-quota-01be7249.json
+{
+  "schema": "eastern-axis.external-service-diagnostic.v1",
+  "observedAt": "2026-11-28T07:27:31Z",
+  "repositoryCommit": "01be7249b19ff5fdcc9395362e48da6815a07b0a",
+  "service": {
+    "provider": "Neon",
+    "projectId": "long-moon-55587048",
+    "projectName": "Eastern Axis Intelligence",
+    "branchId": "br-icy-recipe-bbq0sogp",
+    "functionSlug": "eapublicapi",
+    "activeDeployment": 3,
+    "activeDeploymentCreatedAt": "2026-11-18T07:00:54.333125Z"
+  },
+  "quota": {
+    "publicNetworkTransferBytesUsed": 3034107856,
+    "publicNetworkTransferBytesLimit": 3000000000,
+    "resetAt": "2026-12-01T00:00:00Z"
+  },
+  "failedChecks": [
+    {
+      "path": "/api/allied-sanctions/RU",
+      "publicStatus": 503,
+      "upstreamClassification": "NeonDbError HTTP 402 quota exceeded"
+    },
+    {
+      "path": "/api/energy-supply/RU",
+      "publicStatus": 503,
+      "upstreamClassification": "NeonDbError HTTP 402 quota exceeded"
+    },
+    {
+      "path": "/api/source-monitor",
+      "publicStatus": 503,
+      "upstreamClassification": "NeonDbError HTTP 402 quota exceeded"
+    }
+  ],
+  "evidenceSources": [
+    "Neon project metadata and branch consumption returned by the authenticated Neon management API.",
+    "Neon function application logs for eapublicapi between 2026-11-28T07:21:00Z and 2026-11-28T07:27:31Z.",
+    "GitHub Pages audit run https://github.com/jbmeadows26/Power-Atlas/actions/runs/46121166573."
+  ],
+  "policy": "The deployment gate remains failed. This diagnostic does not convert unavailable data to a successful response and does not authorize paid infrastructure."
+}
+END SOURCE FILE: site/development-control/evidence/neon-api-quota-01be7249.json
+
+BEGIN SOURCE FILE: governance/eastern-axis/NEON-TRANSFER-BUDGET.md
+# Eastern Axis Neon transfer budget
+
+Observed 2026-11-28 against project `long-moon-55587048`: 3,034,107,856 bytes used against a 3,000,000,000-byte public-transfer quota. The provider reports a reset at 2026-12-01T00:00:00Z; that timestamp is not proof that reset occurred.
+
+## Measured findings
+
+- The free plan's daily branch-consumption endpoint returned HTTP 403 (`v3 paid plan required`). Query-level byte attribution and a defensible daily growth series are therefore unavailable. Missing telemetry is not recorded as zero.
+- One complete live deployment API audit read 144,496 response bytes. Largest responses were `/api/overview` (61,518), `/api/factbook/countries` (19,407), `/api/defense-intel` (16,582), `/api/world-signals` (8,116), and `/api/factbook/RU` (7,120). These are client HTTP bytes, not Neon database-transfer attribution.
+- Nine distinct scheduled collectors are configured. Each has one daily schedule; no duplicate trigger name or path was observed.
+- Source inspection found synchronized five-minute consumers of `/api/intelligence` and `/api/world-signals`, an immediate retry of every 5xx response, and database reads that retrieved up to 740 JSON records before application filtering across the intelligence, evidence, and source-monitor endpoints.
+- The deployment audit's measured 144,496 bytes is too small to explain 3 GB by itself. It remains an acceptance cost and is now executed only after a bounded recovery probe.
+
+## Corrections
+
+- Successful browser GETs are reused for 60 seconds and concurrent requests remain deduplicated. Explicit 503 and 429 states are not immediately repeated; one retry remains for transport, 502, and 504 gateway failures.
+- Warm Neon function instances cache only successful GET responses for 60 seconds, or 300 seconds for bounded factbook and defense catalogs. Responses have content-addressed ETags. Failures are never cached as successes.
+- JSONB filtering, ordering, and limiting now occur in PostgreSQL before response transfer. The inspected maximum row set across one call to each affected endpoint is reduced from 740 to 328 records (55.7%). This is a source-level bound; byte reduction must be measured after quota recovery.
+- The public API audit records response bytes and clearly separates client payload size from provider database-transfer accounting.
+- Existing versioned GitHub Pages intelligence artifacts and validated release mirrors remain the preferred delivery path for public snapshots. A mirror retains its capture time and cannot be represented as live.
+
+## Operating budget
+
+The 3 GB monthly allowance is governed to a 70% operational budget: 2.1 GB per reset period, leaving 900 MB headroom. For a 30-day period, the average operating target is at most 70 MB/day. Advisory, elevated, critical, and exhausted thresholds are 70%, 85%, 95%, and 100% respectively.
+
+Automated release recovery requires a fresh authenticated control-plane reading below 70%, successful bounded probes, and the complete existing public API audit before it may dispatch the fully gated Pages workflow. It never assumes that the calendar reset occurred.
+
+## Remaining measurement limits
+
+Actual per-query, per-collector, and daily transfer reductions cannot be claimed until capacity returns and at least two control-plane observations are recorded. Upstream publisher downloads and browser response bytes are tracked separately because neither is automatically equivalent to Neon database transfer.
+END SOURCE FILE: governance/eastern-axis/NEON-TRANSFER-BUDGET.md
+
+BEGIN SOURCE FILE: tests/test_neon_quota_monitor.py
+import unittest
+
+from scripts.neon_quota_monitor import build, thresholds
+
+
+PROJECT = {
+    "id": "project-test", "name": "Test",
+    "data_transfer_bytes": 850,
+    "settings": {"quota": {"data_transfer_bytes": 1000}},
+    "quota_reset_at": "2026-12-01T00:00:00Z",
+}
+
+
+class QuotaMonitorTests(unittest.TestCase):
+    def test_thresholds_and_remaining_capacity_are_exact(self):
+        report = build(PROJECT, "2026-11-28T00:00:00Z")
+        self.assertEqual(report["quota"]["state"], "elevated")
+        self.assertEqual(report["quota"]["remainingBytes"], 150)
+        self.assertFalse(report["quota"]["resetVerified"])
+
+    def test_growth_requires_observations_and_never_uses_missing_as_zero(self):
+        first = build({**PROJECT, "data_transfer_bytes": 700}, "2026-11-27T00:00:00Z")
+        second = build(PROJECT, "2026-11-28T00:00:00Z", first)
+        self.assertEqual(second["growth"]["dailyBytes"], 150)
+        self.assertEqual(second["growth"]["expectedExhaustionAt"], "2026-11-29T00:00:00Z")
+
+    def test_exhaustion_is_unavailable_not_a_successful_reset(self):
+        report = build({**PROJECT, "data_transfer_bytes": 1001}, "2026-12-01T01:00:00Z")
+        self.assertEqual(report["quota"]["state"], "exhausted")
+        self.assertEqual(report["availability"]["status"], "unavailable")
+        self.assertFalse(report["quota"]["resetVerified"])
+
+    def test_counter_drop_after_reported_time_verifies_new_period_without_cross_reset_growth(self):
+        exhausted = build({**PROJECT, "data_transfer_bytes": 1001}, "2026-11-28T00:00:00Z")
+        recovered = build({**PROJECT, "data_transfer_bytes": 12}, "2026-12-01T00:10:00Z", exhausted)
+        self.assertTrue(recovered["quota"]["resetVerified"])
+        self.assertEqual(recovered["observations"], [{"observedAt": "2026-12-01T00:10:00Z", "usedBytes": 12}])
+        self.assertIsNone(recovered["growth"]["dailyBytes"])
+
+    def test_malformed_threshold_policy_is_rejected(self):
+        for value in ("85,70,95,100", "70,85,95", "70,85,95,99"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                thresholds(value)
+END SOURCE FILE: tests/test_neon_quota_monitor.py
+
+BEGIN SOURCE FILE: tests/test_neon_release_recovery.py
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from scripts.neon_release_recovery import probe
+
+
+class RecoveryProbeTests(unittest.TestCase):
+    def test_no_request_occurs_before_expected_reset(self):
+        with patch("urllib.request.urlopen") as request:
+            report = probe("https://example.neon.tech", "2026-11-30T23:59:59Z", "2026-12-01T00:00:00Z")
+        request.assert_not_called()
+        self.assertEqual(report["status"], "blocked")
+
+    def test_reset_time_alone_never_establishes_recovery(self):
+        failure = HTTPError("https://example.neon.tech", 503, "unavailable", {}, None)
+        failure.read = lambda _limit: b'{"error":"unavailable"}'
+        with patch("urllib.request.urlopen", side_effect=failure):
+            report = probe("https://example.neon.tech", "2026-12-01T00:00:01Z", "2026-12-01T00:00:00Z")
+        self.assertEqual(report["status"], "unavailable")
+        self.assertTrue(all(item["status"] == 503 for item in report["routes"]))
+END SOURCE FILE: tests/test_neon_release_recovery.py
+
+BEGIN SOURCE FILE: tests/test_neon_transfer_efficiency.py
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TransferEfficiencyTests(unittest.TestCase):
+    def test_public_client_reuses_completed_gets_and_does_not_retry_503(self):
+        source = (ROOT / "eastern-axis/src/lib/api.ts").read_text()
+        self.assertIn("const completed=new Map", source)
+        self.assertIn("![502,504].includes(error.status)", source)
+        self.assertIn("completed.set(path", source)
+
+    def test_neon_adapter_has_bounded_success_only_cache(self):
+        source = (ROOT / "eastern-axis/server/neon-function.ts").read_text()
+        self.assertIn("request.method==='GET'&&result.status===200", source)
+        self.assertIn("while(publicGetCache.size>128)", source)
+        self.assertIn("'Cache-Control':`public, max-age=", source)
+        self.assertIn("headers.set('Cache-Control','no-store')", source)
+
+    def test_database_reads_are_filtered_and_bounded_before_transfer(self):
+        runtime = (ROOT / "eastern-axis/backend/runtime-sdk.ts").read_text()
+        self.assertIn("payload->>", runtime)
+        self.assertIn("SAFE_JSON_FIELD", runtime)
+        expectations = {
+            "eastern-axis/backend/collector.ts": "limit:60,where:",
+            "eastern-axis/backend/evidence.ts": "limit:120,where:",
+            "eastern-axis/backend/militaryMonitor.ts": "limit:48,where:",
+        }
+        for path, phrase in expectations.items():
+            with self.subTest(path=path):
+                self.assertIn(phrase, (ROOT / path).read_text())
+
+    def test_recovery_requires_control_plane_headroom_and_preserves_attempts(self):
+        workflow = (ROOT / ".github/workflows/eastern-axis-release-recovery.yml").read_text()
+        self.assertIn("NEON_API_KEY is required for actual capacity verification", workflow)
+        self.assertIn("q['percentUsed'] >= 70", workflow)
+        self.assertIn("retention-days: 30", workflow)
+        self.assertNotIn("continue-on-error", workflow)
+END SOURCE FILE: tests/test_neon_transfer_efficiency.py
+
+END OF PACKAGE

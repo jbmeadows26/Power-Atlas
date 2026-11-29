@@ -188,7 +188,7 @@ export async function checkOfficialReportChanges() {
 export async function readOfficialReportChanges() {
   const [health, stored] = await Promise.all([
     db.get<FeedHealth>('mil_watch_health', FEEDS.map(f => f.id), {consistent: true}),
-    db.list<WatchRecord>('mil_watch_records', {limit:120})
+    db.list<WatchRecord>('mil_watch_records', {limit:48,where:{sourceId:FEEDS.map(feed=>feed.id),reviewState:'unreviewed'},orderBy:['changedAt']})
   ]);
   const records = stored.items
     .filter(x => x.reviewState === 'unreviewed' && FEEDS.some(f => f.id === x.sourceId))
