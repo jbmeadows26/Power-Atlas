@@ -7,6 +7,7 @@ const assert=require('node:assert/strict');
  await page.locator('nav a[href="#profile"]').click();await page.locator('#business-type').selectOption('importer');
  await page.getByLabel('Business document',{exact:true}).setInputFiles({name:'isolated-fixture.txt',mimeType:'text/plain',buffer:Buffer.from('Supplier: QA_PRIVATE_DOC_6357\nCountry: US\nTotal: 12345')});
  await page.getByRole('button',{name:'Approve as new dependency'}).waitFor();
+ await page.getByLabel('Review supplier line 1',{exact:true}).selectOption('approved');
  await page.getByLabel('Confirmed product group').selectOption('fuel');
  await page.getByRole('button',{name:'Approve as new dependency'}).click();
  assert.equal(await page.locator('[data-field=name]').inputValue(),'QA_PRIVATE_DOC_6357');
