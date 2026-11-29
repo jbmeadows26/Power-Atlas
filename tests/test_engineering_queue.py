@@ -53,3 +53,15 @@ class EngineeringQueue(unittest.TestCase):
         with patch.dict(os.environ,{"OPENROUTER_API_KEY":"test"},clear=True),patch.object(q.gateway,"discover",return_value=[]),patch.object(q,"source_prompt",return_value=("prompt",[])),patch.object(q.gateway,"chat") as chat:
             self.assertEqual(q.run(manifest(TASK),".",hosted=True)[0]["status"],"deferred")
             chat.assert_not_called()
+
+    def test_multiple_families_and_no_substitution(self):
+        tasks=[TASK,{**TASK,"id":"QWEN-01","family":"qwen","owns":["tests/qwen.py"]},{**TASK,"id":"GEMINI-01","family":"google","model":"google/not-available:free","owns":["tests/google.py"]}]
+        rows=[{"id":"deepseek/test:free","context_length":1000},{"id":"qwen/coder:free","context_length":2000},{"id":"google/other:free","context_length":1000}]
+        with patch.dict(os.environ,{"OPENROUTER_API_KEY":"test"},clear=True),patch.object(q.gateway,"discover",return_value=rows),patch.object(q,"source_prompt",return_value=("prompt",[])),patch.object(q.gateway,"chat",side_effect=lambda url,model,*args:{"model":model,"text":'{"files":[],"tests":[],"limitations":["missing context"]}'}):
+            result=q.run(manifest(*tasks),".",hosted=True)
+        self.assertEqual([x["model"] for x in result],["deepseek/test:free","qwen/coder:free",None])
+        self.assertEqual(result[2]["status"],"deferred")
+    def test_paid_or_conflicting_selection_rejected(self):
+        for task in [{**TASK,"family":"unknown"},{**TASK,"model":"deepseek/paid"},{**TASK,"model":"qwen/coder:free"}]:
+            with self.assertRaises(ValueError):
+                q.validate(manifest(task))

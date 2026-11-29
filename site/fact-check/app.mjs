@@ -1,9 +1,13 @@
-import {catalog,run,MAX_MODELS} from "./engine.mjs";
+import {discoverProviders,run,MAX_MODELS} from "./engine.mjs";
 const $=id=>document.getElementById(id);
 let available=[], report=null, original=null, busy=false;
 const text=(tag,value,cls)=>{const el=document.createElement(tag);el.textContent=String(value??"Unavailable");if(cls)el.className=cls;return el;};
 const mode=()=>document.querySelector("input[name=mode]:checked").value;
 const selected=()=>Array.from($("models").querySelectorAll("input:checked"),x=>x.value);
+const session=()=>({groq:{key:$("groq-key").value.trim(),confirmed:$("groq-free").checked},gemini:{key:$("gemini-key").value.trim(),confirmed:$("gemini-free").checked}});
+const providerSummary=states=>Object.entries(states).map(([p,s])=>p+": "+s).join(" · ");
+function filter(){const q=$("model-filter").value.toLowerCase();for(const l of $("models").children)l.hidden=!l.textContent.toLowerCase().includes(q);}
+$("model-filter").addEventListener("input",filter);
 function updateReviewer(){
  const prior=$("reviewer").value;$("reviewer").replaceChildren();
  for(const id of selected()){const o=text("option",id);o.value=id;$("reviewer").append(o);}
@@ -19,13 +23,13 @@ $("load").addEventListener("click",async()=>{
  if(busy)return;
  $("load").disabled=true;$("catalog-status").textContent="Discovering eligible models…";
  try{
-   available=await catalog();$("models").replaceChildren();
+   const found=await discoverProviders(session());available=found.models;$("models").replaceChildren();
    for(const m of available){
      const l=text("label","");const cb=document.createElement("input");cb.type="checkbox";cb.value=m.id;
-     cb.addEventListener("change",()=>{if(selected().length>MAX_MODELS){cb.checked=false;$("progress").textContent="Maximum four models.";}updateReviewer();});
-     l.append(cb,document.createTextNode(" "+m.name+" ("+m.id+")"));$("models").append(l);
+     cb.addEventListener("change",()=>{if(selected().length>MAX_MODELS){cb.checked=false;$("progress").textContent="Maximum six models.";}updateReviewer();});
+     l.append(cb,document.createTextNode(" "+m.provider+" · "+m.name+" ("+m.id+")"));$("models").append(l);
    }
-   $("catalog-status").textContent=available.length+" free text models currently listed; availability not guaranteed.";
+   $("catalog-status").textContent=available.length+" eligible text model candidates. "+providerSummary(found.states)+". Availability not guaranteed.";filter();
    updateReviewer();
  }catch{ $("catalog-status").textContent="Catalog unavailable. No models inferred or substituted.";available=[];$("models").replaceChildren();updateReviewer();}
  finally{$("load").disabled=false;}
@@ -66,12 +70,13 @@ $("search").addEventListener("click",async()=>{
  const p=$("prompt").value, m=mode();
  try{
    // Refresh prices immediately before hosted dispatch.
-   available=await catalog();
-   report=await run({prompt:p,models:selected(),mode:m,available,key:$("key").value.trim(),consent:$("consent").checked,query:$("query").value,reviewer:$("reviewer").value,original:m==="fact-check"&&original?.prompt===p?original:null},fetch,s=>$("progress").textContent=s);
+   const active=session(),found=await discoverProviders(active);available=found.models;
+   $("catalog-status").textContent=providerSummary(found.states);
+   report=await run({session:active,prompt:p,models:selected(),mode:m,available,key:$("key").value.trim(),consent:$("consent").checked,query:$("query").value,reviewer:$("reviewer").value,original:m==="fact-check"&&original?.prompt===p?original:null},fetch,s=>$("progress").textContent=s);
    if(m==="answer"){const first=report.answers.find(a=>a.status==="answered");original=first?{prompt:p,model:first.requestedModel,answer:first.answer}:null;}
    render(report);$("progress").textContent="Complete. Review evidence limitations and all raw answers.";
  }catch(e){$("progress").textContent=e.message||"Search unavailable";}
- finally{busy=false;controls.forEach(x=>x.disabled=false);$("key").value="";$("consent").checked=false;$("export").disabled=!report;}
+ finally{busy=false;controls.forEach(x=>x.disabled=false);for(const id of ["key","groq-key","gemini-key"])$(id).value="";for(const id of ["consent","groq-free","gemini-free"])$(id).checked=false;$("export").disabled=!report;}
 });
 $("export").addEventListener("click",()=>{
  if(!report)return;

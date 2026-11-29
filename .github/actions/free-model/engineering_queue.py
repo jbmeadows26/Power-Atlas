@@ -10,6 +10,7 @@ import subprocess
 import gateway
 
 MAX_TASKS = 8
+MODEL_FAMILIES = ("deepseek", "qwen", "mistralai", "openai", "google", "meta-llama", "moonshotai", "z-ai", "nvidia")
 MAX_SOURCE_BYTES = 12000
 MAX_OUTPUT_TOKENS = 4096
 ALLOWED_PREFIXES = ("eastern-axis/backend/", "eastern-axis/tests/",
@@ -45,6 +46,11 @@ def validate(manifest):
         if not isinstance(ident, str) or not re.fullmatch(r"[A-Z0-9-]{1,40}", ident) or ident in ids:
             raise ValueError("invalid or repeated assignment")
         ids.add(ident)
+        if task.get("family", "deepseek") not in MODEL_FAMILIES:
+            raise ValueError("unsupported model family")
+        exact = task.get("model")
+        if exact is not None and (not isinstance(exact, str) or not re.fullmatch(r"[a-z0-9_.-]+/[a-zA-Z0-9_.-]+:free", exact) or exact.split("/")[0] != task.get("family", "deepseek")):
+            raise ValueError("exact free model must match the declared family")
         if not isinstance(goal, str) or not 1 <= len(goal) <= 1500:
             raise ValueError("invalid goal")
         for key in ("sources", "owns"):
@@ -107,9 +113,9 @@ def dispatch(task, base, repo, model, key, hosted):
              "model":None,"testsExecuted":False,"authority":"Codex final review"}
     try:
         prompt, evidence=source_prompt(task,base,repo)
-        receipt.update(sources=evidence,promptSha256=digest(prompt.encode()))
+        receipt.update(sources=evidence,promptSha256=digest(prompt.encode()),requestedFamily=task.get("family","deepseek"),requestedExactModel=task.get("model"))
         if not hosted or not key or not model:
-            receipt["reason"]="no explicitly authorized free DeepSeek route"
+            receipt["reason"]="no explicitly authorized free route for selected model family"
             return receipt
         # Exact discovered model only; no generic router or paid fallback.
         receipt.update(provider="openrouter",requestedModel=model)
@@ -129,16 +135,19 @@ def run(manifest, repo, hosted=False, workers=2):
     if not 1<=workers<=2:
         raise ValueError("worker budget exceeded")
     key=os.getenv("OPENROUTER_API_KEY") if hosted else None
-    model=None
+    candidates=[]
     if key:
         try:
-            candidates=[r for r in gateway.discover() if r["id"].startswith("deepseek/")]
-            if candidates:
-                model=gateway.ranked(candidates,"coding")[0]
+            candidates=gateway.discover()
         except Exception:
             pass
+    def choose(task):
+        family=task.get("family","deepseek")
+        exact=task.get("model")
+        eligible=[r for r in candidates if r["id"].startswith(family+"/") and r["id"].endswith(":free") and (exact is None or r["id"]==exact)]
+        return gateway.ranked(eligible,"coding")[0] if eligible else None
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        futures=[pool.submit(dispatch,t,manifest["base"],repo,model,key,hosted) for t in manifest["tasks"]]
+        futures=[pool.submit(dispatch,t,manifest["base"],repo,choose(t),key,hosted) for t in manifest["tasks"]]
         return [f.result() for f in futures]
 
 def main():
