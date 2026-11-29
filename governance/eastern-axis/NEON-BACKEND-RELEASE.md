@@ -12,9 +12,13 @@ workflow.
 default `package` mode has no cloud credentials and cannot deploy. `inspect`
 and `deploy` use the `neon-production` GitHub environment and its
 `NEON_API_KEY` secret. The environment should require an authorized reviewer.
-The API key needs only access to read the named project/branch/function and to
-create a deployment for that function; it does not belong in repository
-variables, artifacts, logs, or chat.
+Use a **project-scoped organization API key** for project
+`long-moon-55587048`, not a personal or organization-wide key. Neon documents
+that project-scoped keys have Editor access only to the selected project and
+cannot delete the project or manage access. The workflow further limits its
+calls to reading that project/function and creating one function deployment.
+The key does not belong in repository variables, artifacts, logs, or chat.
+See <https://neon.com/docs/manage/api-keys>.
 
 A deploy must name a full commit already contained in `origin/main` and the
 currently active Neon deployment ID. The latter is a compare-and-swap guard:
