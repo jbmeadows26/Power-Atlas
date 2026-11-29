@@ -13,6 +13,7 @@ API = Path(os.environ.get("EA_API_BASE_FILE","eastern-axis/public-api-origin.txt
 ORIGIN = "https://jbmeadows26.github.io"
 ROUTES = [
   ("/api/_healthcheck", ("message", "service")),
+  ("/api/_runtime-identity", ("schema", "sourceCommit", "scope")),
   ("/api/overview", ("countries", "cases", "sources")),
   ("/api/intelligence", ("records", "sources")),
   ("/api/world-signals", ("status", "events", "usgsStatus")),
@@ -71,6 +72,12 @@ for route, keys in ROUTES:
     for key in keys:
         if key not in item["keys"]:
             report["problems"].append(f"{route}: missing {key}")
+    if route == "/api/_runtime-identity" and isinstance(payload,dict):
+        if payload.get("schema") != "eastern-axis.neon-runtime-identity.v1":
+            report["problems"].append(f"{route}: invalid identity schema")
+        source_commit = payload.get("sourceCommit")
+        if not isinstance(source_commit,str) or len(source_commit) != 40 or any(c not in "0123456789abcdef" for c in source_commit):
+            report["problems"].append(f"{route}: invalid source commit")
     # Country completeness is a release gate; 200 OK with 1/12 is still broken.
     minima={"WLD":10,"US":10,"CN":8,"IR":7}
     if route.startswith("/api/global-systems/") and isinstance(payload,dict):

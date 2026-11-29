@@ -1,5 +1,7 @@
 import { handler as application, invokeScheduledJob } from '../backend/index';
 
+declare const __EA_BACKEND_SOURCE_COMMIT__: string;
+
 /**
  * Public cross-origin adapter for Neon Functions.
  * Neon injects DATABASE_URL; the existing database adapter expects EA_DATABASE_URL.
@@ -35,6 +37,14 @@ export default {
       return Response.json({ error: 'Method not allowed' }, { status: 405, headers: cors });
     }
     const url = new URL(request.url);
+    if (url.pathname === '/api/_runtime-identity') {
+      if (request.method !== 'GET') return Response.json({error:'Method not allowed'},{status:405,headers:cors});
+      return Response.json({
+        schema: 'eastern-axis.neon-runtime-identity.v1',
+        sourceCommit: __EA_BACKEND_SOURCE_COMMIT__,
+        scope: 'Compiled backend source identity only; endpoint functionality and production acceptance require separate verification.',
+      }, { status: 200, headers: { ...cors, 'Cache-Control': 'no-store' } });
+    }
     // Neon removes any client-supplied X-Neon-* headers at the edge.
     // Only a real Neon Function Trigger may enter this private scheduler route.
     if (url.pathname.startsWith('/_neon/cron/')) {
