@@ -203,8 +203,12 @@ jobs:
           python eastern-axis/scripts/neon_api_audit.py
           echo '{"event":"runtime-and-api-verified"}' >> audit-output/backend-release-events.jsonl
       - name: Record project-wide transfer counter after verification
-        if: inputs.mode == 'deploy'
+        if: always() && inputs.mode == 'deploy'
         run: |
+          # No second control-plane request when deployment was suppressed before
+          # the provider call. A failed deployment or API audit still gets an
+          # after-counter so unsuccessful attempts remain measurable.
+          test -s audit-output/deployment.json || exit 0
           observed_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           curl --fail --silent --show-error --max-time 20 \
             -H "Authorization: Bearer $NEON_API_KEY" \

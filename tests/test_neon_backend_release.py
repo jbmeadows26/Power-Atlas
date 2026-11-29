@@ -33,6 +33,7 @@ class NeonBackendReleaseTests(unittest.TestCase):
         self.assertIn("environment: neon-production", workflow)
         self.assertIn("git merge-base --is-ancestor HEAD origin/main", workflow)
         self.assertIn("Active deployment changed or was not explicitly confirmed", workflow)
+        self.assertIn("if: always() && inputs.mode == 'deploy'", workflow)
         self.assertIn("pages", (ROOT / "governance/eastern-axis/NEON-BACKEND-RELEASE.md").read_text().lower())
         self.assertNotIn("audit-output/project-before.json", workflow)
         self.assertNotIn("audit-output/project-after.json", workflow)
