@@ -43,6 +43,13 @@ class FoundationEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.build("vault", "b" * 40, evidence["artifact"], "2026-11-29T12:00:00")
 
+    def test_workflows_use_pull_request_head_not_synthetic_merge_sha(self):
+        for name in ("business-intelligence-ci.yml", "private-vault-ci.yml"):
+            workflow = (ROOT / ".github/workflows" / name).read_text()
+            self.assertIn("github.event.pull_request.head.sha || github.sha", workflow)
+            self.assertIn('--commit "$EVIDENCE_SHA"', workflow)
+            self.assertNotIn('--commit "$GITHUB_SHA"', workflow)
+
 
 if __name__ == "__main__":
     unittest.main()

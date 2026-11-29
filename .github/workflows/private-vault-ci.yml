@@ -42,11 +42,12 @@ jobs:
       - name: Record bounded exact-head CI evidence
         env:
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVIDENCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           python3 -m unittest discover -s tests -p test_foundation_ci_evidence.py -v
           python3 scripts/build_foundation_ci_evidence.py \
             --profile vault \
-            --commit "$GITHUB_SHA" \
+            --commit "$EVIDENCE_SHA" \
             --run-url "$RUN_URL" \
             --executed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             --output audit-output/vault-foundation-ci-evidence.json
