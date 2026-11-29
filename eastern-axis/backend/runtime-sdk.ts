@@ -1,4 +1,4 @@
-import { neon } from '@neondatabase/serverless';
+import { databaseProvider } from './database-provider';
 
 type Scope = { params: Record<string,string>; query: Record<string,string>; body: any; headers: Record<string,string|undefined> };
 type RequestScope = { method: string; path: string; query?: Record<string,string>; body?: any; headers?: Record<string,string|undefined> };
@@ -44,13 +44,9 @@ export function router(routes: Record<string, Route[]>) {
 
 type RecordEntry = { id: string; record?: any; [key: string]: any };
 let dbInitialization: Promise<void> | null = null;
-function connection() {
-  const url = process.env.EA_DATABASE_URL;
-  if (!url) throw new Error('EA_DATABASE_URL is not configured');
-  return neon(url);
-}
-async function ready() {
-  if (!dbInitialization) dbInitialization = connection().query(
+async function ready(connection: ReturnType<typeof databaseProvider>) {
+  if (connection.provider !== 'neon') return;
+  if (!dbInitialization) dbInitialization = connection.query(
     'CREATE TABLE IF NOT EXISTS eastern_axis_v2_records (collection text NOT NULL, id text NOT NULL, payload jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (collection, id))'
   ).then(() => undefined).catch(e => { dbInitialization = null; throw e; });
   await dbInitialization;
@@ -58,28 +54,31 @@ async function ready() {
 export const db = {
   async get<T>(collection: string, ids: string[], _options?: unknown): Promise<Array<T|null>> {
     if (!ids.length) return [];
-    await ready();
-    const rows = await connection().query(
+    const connection = databaseProvider(collection, 'read');
+    await ready(connection);
+    const rows = await connection.query(
       'SELECT id,payload FROM eastern_axis_v2_records WHERE collection=$1 AND id = ANY($2::text[])', [collection, ids]
     );
     const byId = new Map(rows.map((row: any) => [String(row.id), row.payload]));
     return ids.map(id => (byId.get(String(id)) as T) ?? null);
   },
   async list<T>(collection: string, opts?: { limit?: number }): Promise<{ items: T[] }> {
-    await ready();
+    const connection = databaseProvider(collection, 'read');
+    await ready(connection);
     const limit = Math.min(1000, Math.max(1, Number(opts?.limit || 100)));
-    const rows = await connection().query(
+    const rows = await connection.query(
       'SELECT payload FROM eastern_axis_v2_records WHERE collection=$1 ORDER BY created_at DESC LIMIT $2', [collection, limit]
     );
     return { items: rows.map((row: any) => row.payload as T) };
   },
   tx: {
     async add(collection: string, records: RecordEntry[]): Promise<boolean[]> {
-      await ready();
+      const connection = databaseProvider(collection, 'write');
+      await ready(connection);
       const results: boolean[] = [];
       for (const item of records) {
         if (!item.id) { results.push(false); continue; }
-        const rows = await connection().query(
+        const rows = await connection.query(
           'INSERT INTO eastern_axis_v2_records (collection,id,payload) VALUES ($1,$2,$3::jsonb) ON CONFLICT DO NOTHING RETURNING id',
           [collection, String(item.id), JSON.stringify(item)]
         );
@@ -88,12 +87,13 @@ export const db = {
       return results;
     },
     async update(collection: string, records: RecordEntry[]): Promise<boolean[]> {
-      await ready();
+      const connection = databaseProvider(collection, 'write');
+      await ready(connection);
       const results: boolean[] = [];
       for (const item of records) {
         if (!item.id) { results.push(false); continue; }
         const payload = item.record ?? item;
-        const rows = await connection().query(
+        const rows = await connection.query(
           'INSERT INTO eastern_axis_v2_records (collection,id,payload) VALUES ($1,$2,$3::jsonb) ON CONFLICT(collection,id) DO UPDATE SET payload=EXCLUDED.payload,updated_at=now() RETURNING id',
           [collection, String(item.id), JSON.stringify(payload)]
         );
