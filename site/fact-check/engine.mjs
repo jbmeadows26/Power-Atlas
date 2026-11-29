@@ -5,7 +5,7 @@ export const MAX_MODELS = 6;
 export const GROQ = "https://api.groq.com/openai/v1";
 export const GEMINI = "https://generativelanguage.googleapis.com/v1beta";
 // Reviewed exact text IDs, not a general authorization to invoke every listed model.
-export const DIRECT_MODELS = Object.freeze({groq:Object.freeze(["openai/gpt-oss-120b","openai/gpt-oss-20b","qwen/qwen3.8-27b"]),gemini:Object.freeze(["gemini-3.8-flash","gemini-3.5-flash-lite"])});
+export const DIRECT_MODELS = Object.freeze({groq:Object.freeze(["openai/gpt-oss-120b","openai/gpt-oss-20b","qwen/qwen3.8-27b"]),gemini:Object.freeze(["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite"])});
 export function route(id) {
   if(typeof id!=="string") return null;
   for(const p of ["groq","gemini"]) if(id.startsWith(p+"::") && DIRECT_MODELS[p].includes(id.slice(p.length+2))) return {provider:p,model:id.slice(p.length+2)};
