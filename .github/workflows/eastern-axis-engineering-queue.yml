@@ -1,0 +1,75 @@
+name: Eastern Axis engineering queue
+on:
+  pull_request:
+    paths:
+      - '.github/actions/free-model/**'
+      - '.github/workflows/eastern-axis-engineering-queue.yml'
+      - 'tests/test_engineering_queue.py'
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Reviewed task manifest under governance/eastern-axis/engineering-queue/
+        required: true
+        type: string
+      hosted:
+        description: Authorize sending reviewed public source to an explicitly free DeepSeek route
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: eastern-axis-engineering-queue-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p test_engineering_queue.py -v
+      - run: python3 -m unittest discover -s tests -p test_free_model_gateway.py -v
+  dispatch:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate reviewed manifest and ancestry
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          name = os.environ["MANIFEST"]
+          if not re.fullmatch(r"governance/eastern-axis/engineering-queue/[A-Za-z0-9_-]+\.json",name):
+              raise SystemExit("invalid manifest location")
+          path = Path(name)
+          if not path.is_file() or path.is_symlink() or path.stat().st_size > 32000:
+              raise SystemExit("invalid manifest")
+          subprocess.run(["git","ls-files","--error-unmatch",name],check=True)
+          base = json.loads(path.read_text())["base"]
+          if not re.fullmatch(r"[0-9a-f]{40}",base):
+              raise SystemExit("invalid baseline")
+          subprocess.run(["git","merge-base","--is-ancestor",base,"HEAD"],check=True)
+          PY
+      - name: Dispatch reviewed public engineering tasks
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          HOSTED: ${{ inputs.hosted }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          args=(--manifest "$MANIFEST" --output "$RUNNER_TEMP/engineering-handoff.json")
+          if [[ "$HOSTED" == true ]]; then args+=(--allow-hosted); fi
+          python3 .github/actions/free-model/engineering_queue.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eastern-axis-engineering-handoff-${{ github.run_id }}
+          path: ${{ runner.temp }}/engineering-handoff.json
+          if-no-files-found: error
+          retention-days: 7
