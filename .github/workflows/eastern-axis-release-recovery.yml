@@ -75,9 +75,13 @@ jobs:
               echo '{"event":"control-plane-failure","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
               exit 1
             }
+          previous=()
+          if [ -s site/development-control/infrastructure-health.json ]; then
+            previous=(--previous site/development-control/infrastructure-health.json)
+          fi
           python scripts/neon_quota_monitor.py \
             --project-json "$RUNNER_TEMP/neon-project.json" \
-            --previous site/development-control/infrastructure-health.json \
+            "${previous[@]}" \
             --output audit-output/infrastructure-health.json \
             --expected-project-id "$NEON_PROJECT_ID" \
             --observed-at "$request_started"

@@ -50,8 +50,12 @@ jobs:
             fi
           done
           if [ ! -s previous-monitor/infrastructure-health.json ]; then
-            cp site/development-control/infrastructure-health.json previous-monitor/infrastructure-health.json
-            echo '{"event":"historical-artifact-unavailable","fallback":"repository-snapshot"}' >> audit-output/monitor-events.jsonl
+            if [ -s site/development-control/infrastructure-health.json ]; then
+              cp site/development-control/infrastructure-health.json previous-monitor/infrastructure-health.json
+              echo '{"event":"historical-artifact-unavailable","fallback":"repository-snapshot"}' >> audit-output/monitor-events.jsonl
+            else
+              echo '{"event":"historical-artifact-unavailable","fallback":"new-observation-period"}' >> audit-output/monitor-events.jsonl
+            fi
           fi
       - name: Read one expected control-plane project record
         id: capture
@@ -75,9 +79,13 @@ jobs:
         env:
           OBSERVED_AT: ${{ steps.capture.outputs.observed_at }}
         run: |
+          previous=()
+          if [ -s previous-monitor/infrastructure-health.json ]; then
+            previous=(--previous previous-monitor/infrastructure-health.json)
+          fi
           python scripts/neon_quota_monitor.py \
             --project-json "$RUNNER_TEMP/neon-project.json" \
-            --previous previous-monitor/infrastructure-health.json \
+            "${previous[@]}" \
             --output audit-output/infrastructure-health.json \
             --expected-project-id "$NEON_PROJECT_ID" \
             --observed-at "$OBSERVED_AT"
