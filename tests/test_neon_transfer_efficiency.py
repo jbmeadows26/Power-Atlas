@@ -35,6 +35,19 @@ class TransferEfficiencyTests(unittest.TestCase):
     def test_recovery_requires_control_plane_headroom_and_preserves_attempts(self):
         workflow = (ROOT / ".github/workflows/eastern-axis-release-recovery.yml").read_text()
         self.assertIn("NEON_API_KEY is required for actual capacity verification", workflow)
-        self.assertIn("q['percentUsed'] >= 70", workflow)
+        self.assertIn("quota['percentUsed'] >= report['thresholds']['advisory']", workflow)
+        self.assertIn('pages_release_identity.py verify --commit "$GITHUB_SHA"', workflow)
+        self.assertIn("steps.gate.outputs.eligible == 'true'", workflow)
+        self.assertIn('gh run list --workflow "$RELEASE_WORKFLOW"', workflow)
+        self.assertIn('if-no-files-found: error', workflow)
         self.assertIn("retention-days: 30", workflow)
         self.assertNotIn("continue-on-error", workflow)
+
+    def test_monitor_reuses_prior_artifact_without_uploading_raw_project_metadata(self):
+        workflow = (ROOT / ".github/workflows/eastern-axis-infrastructure-monitor.yml").read_text()
+        self.assertIn("Restore the latest valid scheduled observation artifact", workflow)
+        self.assertIn("previous-monitor/infrastructure-health.json", workflow)
+        self.assertIn('--expected-project-id "$NEON_PROJECT_ID"', workflow)
+        self.assertIn('-o "$RUNNER_TEMP/neon-project.json"', workflow)
+        self.assertNotIn("audit-output/neon-project.json", workflow)
+        self.assertIn("if-no-files-found: error", workflow)

@@ -12,7 +12,7 @@ concurrency:
 jobs:
   recover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
       NEON_PROJECT_ID: long-moon-55587048
@@ -21,53 +21,146 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Stop when the latest main release is already deployed
-        id: release
+      - name: Initialize sanitized recovery evidence
         run: |
           mkdir -p audit-output
-          deployed="$(curl --fail --silent --show-error --max-time 20 https://jbmeadows26.github.io/Power-Atlas/release-identity.json | python -c 'import json,sys; print(json.load(sys.stdin).get("commit", ""))' || true)"
-          echo "deployed=$deployed" >> "$GITHUB_OUTPUT"
-          if [ "$deployed" = "$GITHUB_SHA" ]; then echo 'needed=false' >> "$GITHUB_OUTPUT"; else echo 'needed=true' >> "$GITHUB_OUTPUT"; fi
-      - name: Verify actual quota headroom from the control plane
-        if: steps.release.outputs.needed == 'true'
+          printf '{"event":"recovery-started","commit":"%s","runId":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > audit-output/recovery-events.jsonl
+      - name: Mechanically assess current published identity
+        id: identity
         run: |
-          test -n "$NEON_API_KEY" || { echo 'NEON_API_KEY is required for actual capacity verification; no deployment requested.'; exit 1; }
+          set +e
+          python scripts/pages_release_identity.py verify --commit "$GITHUB_SHA" > audit-output/current-release-identity.json 2> audit-output/current-release-identity-error.txt
+          verified=$?
+          set -e
+          if [ "$verified" -eq 0 ]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+            echo '{"event":"published-assets-current","assetIntegrity":"verified","productionFunctionality":"unverified-by-this-step"}' >> audit-output/recovery-events.jsonl
+            rm -f audit-output/current-release-identity-error.txt
+          else
+            echo 'current=false' >> "$GITHUB_OUTPUT"
+            echo '{"event":"published-assets-not-current","assetIntegrity":"unavailable","productionFunctionality":"unverified"}' >> audit-output/recovery-events.jsonl
+          fi
+      - name: Confirm the reset eligibility window without inferring recovery
+        run: |
+          if ! python - "$NOT_BEFORE" <<'PY'
+          from datetime import datetime, timezone
+          import sys
+          expected=datetime.fromisoformat(sys.argv[1].replace('Z','+00:00'))
+          raise SystemExit(0 if datetime.now(timezone.utc) >= expected else 1)
+          PY
+          then
+            echo '{"event":"pre-reset-suppression","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+            echo 'Expected reset window has not opened; no provider or service request was sent.' >&2
+            exit 1
+          fi
+      - name: Verify actual quota headroom from the expected control-plane project
+        id: quota
+        run: |
+          test -n "$NEON_API_KEY" || {
+            echo '{"event":"missing-credentials","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+            echo 'NEON_API_KEY is required for actual capacity verification; no deployment requested.' >&2
+            exit 1
+          }
+          request_started="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           curl --fail --silent --show-error --max-time 20 \
             -H "Authorization: Bearer $NEON_API_KEY" \
             "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID" \
-            -o audit-output/neon-project.json
+            -o "$RUNNER_TEMP/neon-project.json" || {
+              echo '{"event":"control-plane-failure","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+              exit 1
+            }
           python scripts/neon_quota_monitor.py \
-            --project-json audit-output/neon-project.json \
+            --project-json "$RUNNER_TEMP/neon-project.json" \
             --previous site/development-control/infrastructure-health.json \
             --output audit-output/infrastructure-health.json \
-            --observed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            --expected-project-id "$NEON_PROJECT_ID" \
+            --observed-at "$request_started"
           python - <<'PY'
           import json
-          q=json.load(open('audit-output/infrastructure-health.json'))['quota']
-          if q['percentUsed'] >= 70: raise SystemExit('Insufficient transfer headroom for a full release: '+str(q['percentUsed'])+'% used')
+          from pathlib import Path
+          report=json.loads(Path('audit-output/infrastructure-health.json').read_text())
+          quota=report['quota']
+          if quota['percentUsed'] >= report['thresholds']['advisory']:
+              Path('audit-output/recovery-events.jsonl').open('a').write('{"event":"insufficient-headroom","dispatch":"suppressed"}\n')
+              raise SystemExit('Insufficient transfer headroom for a full release: '+str(quota['percentUsed'])+'% used')
+          Path('audit-output/recovery-events.jsonl').open('a').write('{"event":"quota-headroom-verified","project":"'+report['project']['id']+'"}\n')
           PY
-      - name: Execute one bounded recovery probe
-        if: steps.release.outputs.needed == 'true'
+          rm -f "$RUNNER_TEMP/neon-project.json"
+      - name: Execute one bounded endpoint-contract probe
         run: |
           python scripts/neon_release_recovery.py --base "$API_BASE" \
             --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --not-before "$NOT_BEFORE" \
-            --output audit-output/recovery-probe.json
+            --timeout 12 --overall-timeout 45 --output audit-output/recovery-probe.json || {
+              status="$(python -c 'import json;print(json.load(open("audit-output/recovery-probe.json"))["status"])' 2>/dev/null || echo unavailable)"
+              if [ "$status" = blocked ]; then
+                echo '{"event":"pre-reset-suppression","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+              else
+                echo '{"event":"endpoint-probe-failure","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+              fi
+              exit 1
+            }
+          echo '{"event":"endpoint-probe-passed"}' >> audit-output/recovery-events.jsonl
       - name: Run the complete public API acceptance audit once
-        if: steps.release.outputs.needed == 'true'
         env:
           EA_PUBLIC_FALLBACK_DIR: ${{ runner.temp }}/api-fallback
-        run: python eastern-axis/scripts/neon_api_audit.py
-      - name: Request the existing fully gated Pages release
-        if: steps.release.outputs.needed == 'true'
-        run: gh workflow run deploy-pages.yml --ref main
-      - name: Preserve unsuccessful and successful recovery attempts
+        run: |
+          python eastern-axis/scripts/neon_api_audit.py || {
+            echo '{"event":"full-audit-failure","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+            exit 1
+          }
+          echo '{"event":"full-audit-passed"}' >> audit-output/recovery-events.jsonl
+      - name: Select an idempotent release action
+        id: gate
+        env:
+          CURRENT_RELEASE: ${{ steps.identity.outputs.current }}
+        run: |
+          workflow=deploy-pages.yml
+          action=deploy
+          if [ "$CURRENT_RELEASE" = true ]; then workflow=business-production-acceptance.yml; action=verify-production; fi
+          gh run list --workflow "$workflow" --limit 100 --json databaseId,status,headSha,event,url > audit-output/active-release-runs.json
+          active="$(python - <<'PY'
+          import json
+          active={'queued','in_progress','requested','waiting','pending'}
+          print(sum(run.get('status') in active for run in json.load(open('audit-output/active-release-runs.json'))))
+          PY
+          )"
+          if [ "$active" != 0 ]; then
+            echo 'eligible=false' >> "$GITHUB_OUTPUT"
+            echo "workflow=$workflow" >> "$GITHUB_OUTPUT"
+            echo '{"event":"active-deployment-suppression","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+          else
+            echo 'eligible=true' >> "$GITHUB_OUTPUT"
+            echo "workflow=$workflow" >> "$GITHUB_OUTPUT"
+            printf '{"event":"dispatch-eligible","action":"%s"}\n' "$action" >> audit-output/recovery-events.jsonl
+          fi
+      - name: Recheck eligibility and request the existing gated workflow
+        if: steps.gate.outputs.eligible == 'true'
+        env:
+          RELEASE_WORKFLOW: ${{ steps.gate.outputs.workflow }}
+        run: |
+          remote_head="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$remote_head" != "$GITHUB_SHA" ]; then
+            echo '{"event":"source-head-changed","phase":"immediate-pre-dispatch","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+            exit 0
+          fi
+          active="$(gh run list --workflow "$RELEASE_WORKFLOW" --limit 100 --json status --jq '[.[] | select(.status != "completed")] | length')"
+          if [ "$active" != 0 ]; then
+            echo '{"event":"active-deployment-suppression","phase":"immediate-pre-dispatch","dispatch":"suppressed"}' >> audit-output/recovery-events.jsonl
+            exit 0
+          fi
+          gh workflow run "$RELEASE_WORKFLOW" --ref main
+          printf '{"event":"successful-dispatch","workflow":"%s"}\n' "$RELEASE_WORKFLOW" >> audit-output/recovery-events.jsonl
+      - name: Preserve every unsuccessful and successful recovery attempt
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eastern-axis-release-recovery-${{ github.run_id }}
           path: audit-output/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30

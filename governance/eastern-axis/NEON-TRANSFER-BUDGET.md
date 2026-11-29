@@ -22,7 +22,11 @@ Observed 2026-11-28 against project `long-moon-55587048`: 3,034,107,856 bytes us
 
 The 3 GB monthly allowance is governed to a 70% operational budget: 2.1 GB per reset period, leaving 900 MB headroom. For a 30-day period, the average operating target is at most 70 MB/day. Advisory, elevated, critical, and exhausted thresholds are 70%, 85%, 95%, and 100% respectively.
 
-Automated release recovery requires a fresh authenticated control-plane reading below 70%, successful bounded probes, and the complete existing public API audit before it may dispatch the fully gated Pages workflow. It never assumes that the calendar reset occurred.
+Automated release recovery requires a fresh authenticated control-plane reading for the expected project below 70%, successful bounded endpoint-contract probes, and the complete existing public API audit before it may dispatch the fully gated Pages workflow. It never assumes that the calendar reset occurred. A matching public manifest SHA is not production acceptance: the recovery process invokes the content-addressed asset verifier and records production functionality as a separate state.
+
+Scheduled observations are partitioned by project ID, transfer limit and provider-reported quota period. Growth is never calculated across those boundaries. Counter corrections, confirmed counter-drop resets, duplicate observations, measured zero growth and unavailable growth have separate states. Closed periods remain in a bounded 12-period ledger while the active window retains at most 31 observations.
+
+The monitor retrieves the prior scheduled artifact before reading the provider and uploads only the derived health report and sanitized event record. Raw control-plane project configuration stays in runner temporary storage and is deleted after derivation. The repository Actions secret `NEON_API_KEY` is an activation dependency; inability to inspect or use that secret with the workflow token leaves authenticated monitoring and recovery unavailable rather than inferred.
 
 ## Remaining measurement limits
 
