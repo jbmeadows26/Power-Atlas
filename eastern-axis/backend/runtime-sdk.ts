@@ -34,7 +34,7 @@ export function router(routes: Record<string, Route[]>) {
         for (const handler of route.handlers) response = await handler(context);
         return response;
       } catch (e) {
-        console.error('Eastern Axis API handler failed', request.method, request.path, e);
+        console.error('Eastern Axis API handler failed', request.method, request.path);
         return error('Source temporarily unavailable', 503);
       }
     }

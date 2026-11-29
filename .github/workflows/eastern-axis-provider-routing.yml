@@ -1,0 +1,25 @@
+name: Eastern Axis provider routing
+on:
+  pull_request:
+    paths:
+      - 'eastern-axis/backend/**'
+      - 'eastern-axis/supabase/**'
+      - 'eastern-axis/tests/**'
+      - 'eastern-axis/package*.json'
+      - '.github/workflows/eastern-axis-provider-routing.yml'
+permissions:
+  contents: read
+jobs:
+  provider-contracts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eastern-axis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/provider-routing.test.mjs tests/public-analysis.test.mjs tests/transfer-budget.test.mjs
+      - run: node scripts/build-api.mjs && node scripts/build-neon.mjs
