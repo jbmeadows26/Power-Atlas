@@ -10,6 +10,8 @@ on:
       - 'tests/private-model-policy-browser.cjs'
       - 'site/private-workspace/device-policy.mjs'
       - 'site/private-workspace/adaptive-ui.mjs'
+      - 'scripts/build_foundation_ci_evidence.py'
+      - 'tests/test_foundation_ci_evidence.py'
       - '.github/workflows/private-vault-ci.yml'
   workflow_dispatch:
 permissions:
@@ -37,3 +39,21 @@ jobs:
           node tests/private-vault-browser.cjs
           node tests/private-vault-personal-browser.cjs
           node tests/private-model-policy-browser.cjs
+      - name: Record bounded exact-head CI evidence
+        env:
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 -m unittest discover -s tests -p test_foundation_ci_evidence.py -v
+          python3 scripts/build_foundation_ci_evidence.py \
+            --profile vault \
+            --commit "$GITHUB_SHA" \
+            --run-url "$RUN_URL" \
+            --executed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --output audit-output/vault-foundation-ci-evidence.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-vault-foundation-evidence
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 7

@@ -14,6 +14,8 @@ on:
       - 'tests/test_business_public_analyst.py'
       - 'tests/test_business_hts_reference.py'
       - 'tests/test_business_ofac_reference.py'
+      - 'scripts/build_foundation_ci_evidence.py'
+      - 'tests/test_foundation_ci_evidence.py'
       - '.github/workflows/business-intelligence-ci.yml'
       - '.github/workflows/business-public-analyst.yml'
   workflow_dispatch:
@@ -60,10 +62,21 @@ jobs:
           node tests/business-decision-draft-browser.cjs
           node tests/business-command-browser.cjs
           node tests/business-public-case-browser.cjs
+      - name: Record bounded exact-head CI evidence
+        env:
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 -m unittest discover -s tests -p test_foundation_ci_evidence.py -v
+          python3 scripts/build_foundation_ci_evidence.py \
+            --profile business \
+            --commit "$GITHUB_SHA" \
+            --run-url "$RUN_URL" \
+            --executed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --output audit-output/business-foundation-ci-evidence.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: business-intelligence-ui-qa
           path: audit-output/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 7
