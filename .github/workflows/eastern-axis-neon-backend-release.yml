@@ -1,0 +1,232 @@
+name: Eastern Axis guarded Neon backend release
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full commit SHA already contained in main
+        required: true
+        type: string
+      mode:
+        description: Package only, inspect production, or deploy
+        required: true
+        default: package
+        type: choice
+        options: [package, inspect, deploy]
+      expected_active_deployment_id:
+        description: Required for deploy; obtain from a prior inspect run
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eastern-axis-neon-production
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require an exact source commit contained in main
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ inputs.source_sha }}"
+          printf '%s' "${{ inputs.source_sha }}" | grep -Eq '^[0-9a-f]{40}$'
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor HEAD origin/main
+          test -z "$(git status --porcelain)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: eastern-axis/package-lock.json
+      - name: Install locked backend dependencies and run source tests
+        working-directory: eastern-axis
+        run: |
+          npm ci --no-audit --no-fund
+          node --experimental-strip-types --test tests/domainAnalysts.test.mjs
+          node --experimental-strip-types --test tests/multilateralSources.test.mjs
+          node --experimental-strip-types --test tests/supplyContext.test.mjs
+          node --experimental-strip-types --test tests/socialSources.test.mjs
+      - name: Build content-addressed backend bundle
+        working-directory: eastern-axis
+        env:
+          EA_BACKEND_SOURCE_COMMIT: ${{ inputs.source_sha }}
+        run: |
+          node scripts/build-neon.mjs
+          python - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+          m=json.loads(Path('neon-release/release-manifest.json').read_text())
+          b=Path('neon-release/index.mjs').read_bytes()
+          assert m['schema']=='eastern-axis.neon-backend-release.v1'
+          assert re.fullmatch(r'[0-9a-f]{40}',m['sourceCommit'])
+          assert m['bundle']=={'path':'index.mjs','bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+          PY
+      - name: Upload immutable release candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-neon-candidate-${{ inputs.source_sha }}
+          path: |
+            eastern-axis/neon-release/index.mjs
+            eastern-axis/neon-release/release-manifest.json
+          if-no-files-found: error
+          retention-days: 30
+
+  production:
+    if: inputs.mode != 'package'
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: neon-production
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: long-moon-55587048
+      NEON_BRANCH_ID: br-icy-recipe-bbq0sogp
+      NEON_FUNCTION: eapublicapi
+      API_BASE: https://br-icy-recipe-bbq0sogp-eapublicapi.compute.c-15.us-east-1.aws.neon.tech
+      EXPECTED_ACTIVE: ${{ inputs.expected_active_deployment_id }}
+      RELEASE_MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: eastern-axis-neon-candidate-${{ inputs.source_sha }}
+          path: eastern-axis/neon-release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tools/neon-release/package-lock.json
+      - name: Initialize sanitized deployment evidence
+        run: |
+          mkdir -p audit-output
+          printf '{"event":"backend-release-started","sourceCommit":"%s","mode":"%s","runId":"%s"}\n' \
+            "${{ inputs.source_sha }}" "$RELEASE_MODE" "$GITHUB_RUN_ID" > audit-output/backend-release-events.jsonl
+          npm ci --prefix tools/neon-release --ignore-scripts --no-audit --no-fund
+          test -n "$NEON_API_KEY"
+      - name: Verify exact candidate and authenticated quota headroom
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          m=json.loads(Path('eastern-axis/neon-release/release-manifest.json').read_text())
+          b=Path('eastern-axis/neon-release/index.mjs').read_bytes()
+          assert m['sourceCommit']=='${{ inputs.source_sha }}'
+          assert m['bundle']['sha256']==hashlib.sha256(b).hexdigest()
+          PY
+          observed_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID" -o "$RUNNER_TEMP/project-before.json"
+          OBSERVED_AT="$observed_at" python - <<'PY'
+          import json,os
+          from pathlib import Path
+          raw=json.loads(Path(os.environ['RUNNER_TEMP']+'/project-before.json').read_text())
+          p=raw.get('project',raw); expected=os.environ['NEON_PROJECT_ID']
+          used=p.get('data_transfer_bytes'); limit=p.get('settings',{}).get('quota',{}).get('data_transfer_bytes')
+          assert p.get('id')==expected and type(used) is int and used>=0 and type(limit) is int and limit>0
+          report={'schema':'eastern-axis.neon-transfer-observation.v1','observedAt':os.environ['OBSERVED_AT'],
+            'projectId':expected,'usedBytes':used,'limitBytes':limit,'percentUsed':round(used*100/limit,3),
+            'reportedResetAt':p.get('quota_reset_at'),'scope':'Project-wide control-plane counter; not per-release attribution.'}
+          Path('audit-output/quota-before.json').write_text(json.dumps(report,indent=2)+'\n')
+          if os.environ['RELEASE_MODE']=='deploy' and report['percentUsed']>=70:
+            raise SystemExit('Insufficient authenticated transfer headroom')
+          PY
+          rm -f "$RUNNER_TEMP/project-before.json"
+      - name: Inspect current runtime and enforce compare-and-swap guard
+        run: |
+          cli=tools/neon-release/node_modules/.bin/neon
+          "$cli" functions get "$NEON_FUNCTION" --project-id "$NEON_PROJECT_ID" --branch "$NEON_BRANCH_ID" --output json > "$RUNNER_TEMP/function-before.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          f=json.loads(Path(os.environ['RUNNER_TEMP']+'/function-before.json').read_text()); a=f.get('active_deployment') or {}
+          safe={'schema':'eastern-axis.neon-function-state.v1','function':os.environ['NEON_FUNCTION'],
+            'invocationUrl':f.get('invocation_url'),'activeDeployment':{'id':a.get('id'),'status':a.get('status'),
+            'createdAt':a.get('created_at'),'updatedAt':a.get('updated_at'),'environmentNames':a.get('environment',[])}}
+          Path('audit-output/function-before.json').write_text(json.dumps(safe,indent=2)+'\n')
+          if os.environ['RELEASE_MODE']=='deploy':
+            expected=os.environ.get('EXPECTED_ACTIVE','')
+            if not expected or str(a.get('id'))!=expected: raise SystemExit('Active deployment changed or was not explicitly confirmed')
+          PY
+          rm -f "$RUNNER_TEMP/function-before.json"
+      - name: Deploy exact prebuilt candidate
+        if: inputs.mode == 'deploy'
+        run: |
+          cli=tools/neon-release/node_modules/.bin/neon
+          set +e
+          "$cli" functions deploy "$NEON_FUNCTION" --project-id "$NEON_PROJECT_ID" --branch "$NEON_BRANCH_ID" \
+            --runtime nodejs24 --src eastern-axis/neon-release/index.mjs --no-bundle --wait --output json \
+            > "$RUNNER_TEMP/deployment.json"
+          result=$?
+          set -e
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP']+'/deployment.json')
+          d=json.loads(p.read_text()) if p.exists() and p.stat().st_size else {}
+          safe={k:d.get(k) for k in ('id','status','created_at','updated_at','invocation_url','error')}
+          Path('audit-output/deployment.json').write_text(json.dumps(safe,indent=2)+'\n')
+          PY
+          rm -f "$RUNNER_TEMP/deployment.json"
+          test "$result" -eq 0
+          echo '{"event":"provider-deployment-completed"}' >> audit-output/backend-release-events.jsonl
+      - name: Verify runtime identity and complete API contract
+        if: inputs.mode == 'deploy'
+        env:
+          EA_API_BASE_FILE: eastern-axis/public-api-origin.txt
+        run: |
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error --max-time 15 -H 'Origin: https://jbmeadows26.github.io' \
+              "$API_BASE/api/_runtime-identity" -o "$RUNNER_TEMP/runtime.json" && \
+              SOURCE_SHA="${{ inputs.source_sha }}" python - <<'PY'
+          import json,os
+          d=json.load(open(os.environ['RUNNER_TEMP']+'/runtime.json'))
+          assert d.get('schema')=='eastern-axis.neon-runtime-identity.v1' and d.get('sourceCommit')==os.environ['SOURCE_SHA']
+          PY
+            then break; fi
+            test "$attempt" -lt 12 || exit 1
+            sleep 5
+          done
+          cp "$RUNNER_TEMP/runtime.json" audit-output/runtime-identity.json
+          python eastern-axis/scripts/neon_api_audit.py
+          echo '{"event":"runtime-and-api-verified"}' >> audit-output/backend-release-events.jsonl
+      - name: Record project-wide transfer counter after verification
+        if: inputs.mode == 'deploy'
+        run: |
+          observed_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID" -o "$RUNNER_TEMP/project-after.json"
+          OBSERVED_AT="$observed_at" python - <<'PY'
+          import json,os
+          from pathlib import Path
+          before=json.loads(Path('audit-output/quota-before.json').read_text())
+          raw=json.loads(Path(os.environ['RUNNER_TEMP']+'/project-after.json').read_text()); p=raw.get('project',raw)
+          used=p.get('data_transfer_bytes'); limit=p.get('settings',{}).get('quota',{}).get('data_transfer_bytes')
+          assert p.get('id')==before['projectId'] and type(used) is int and type(limit) is int
+          out={'schema':before['schema'],'observedAt':os.environ['OBSERVED_AT'],'projectId':before['projectId'],
+            'usedBytes':used,'limitBytes':limit,'deltaSinceBeforeBytes':used-before['usedBytes'],
+            'scope':'Project-wide counter change during release; includes concurrent activity and is not per-query attribution.'}
+          Path('audit-output/quota-after.json').write_text(json.dumps(out,indent=2)+'\n')
+          PY
+          rm -f "$RUNNER_TEMP/project-after.json"
+      - name: Preserve every inspection and release attempt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-neon-release-${{ github.run_id }}
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 30
