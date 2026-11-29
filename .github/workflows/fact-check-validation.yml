@@ -1,0 +1,22 @@
+name: Free Model Gateway fact-check validation
+on:
+  pull_request:
+    paths:
+      - 'site/fact-check/**'
+      - 'tests/fact-check.test.mjs'
+      - '.github/workflows/fact-check-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check site/fact-check/engine.mjs
+      - run: node --check site/fact-check/app.mjs
+      - run: node --test tests/fact-check.test.mjs

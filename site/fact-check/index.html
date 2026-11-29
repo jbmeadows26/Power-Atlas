@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://openrouter.ai https://en.wikipedia.org; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fact Check | Eastern Axis</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><a href="../">Eastern Axis</a><span>Free Model Gateway / Fact Check</span></header>
+<h1>Ask independently. Compare transparently.</h1><p>Send the same prompt to selected models, then examine their answers against separately retrieved evidence. Agreement is not proof.</p>
+<section aria-labelledby="setup"><h2 id="setup">Your question</h2><label for="prompt">Prompt</label><textarea id="prompt" maxlength="3000" rows="5" placeholder="What would you like to investigate?"></textarea>
+<fieldset><legend>Mode</legend><label><input type="radio" name="mode" value="answer" checked> Ask models</label><label><input type="radio" name="mode" value="fact-check"> Fact check</label></fieldset>
+<label for="key">Your OpenRouter session key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Use your own free-only key"><p class="note">Not stored, exported or sent to Eastern Axis. Requests go directly to OpenRouter. Use an account with no paid spending enabled. Never enter private or sensitive material.</p>
+<div class="row"><button id="load" type="button">Load free models</button><span id="catalog-status" role="status">Catalog not loaded.</span></div>
+<fieldset><legend>Choose models (up to four)</legend><div id="models" class="models"></div></fieldset>
+<div id="review-settings" hidden><label for="query">Independent source search terms</label><input id="query" maxlength="250" placeholder="Topic or concise factual question"><label for="reviewer">Comparison model (after independent answers)</label><select id="reviewer"></select><p class="note">Pilot evidence search uses Wikipedia excerpts. These are limited secondary sources, not comprehensive independent verification. Missing or insufficient evidence stays unverified.</p></div>
+<label class="consent"><input id="consent" type="checkbox"> I authorize sending my non-sensitive prompt to my selected hosted models and, in fact-check mode, search terms to Wikipedia and answers/excerpts to the comparison model. I confirm my account is free-only.</label>
+<div class="row"><button id="search" type="button">Search</button><button id="export" type="button" disabled>Export all results (JSON)</button></div><p id="progress" role="status" aria-live="polite"></p></section>
+<section id="results" aria-label="Results" hidden></section>
+<footer>Experimental feature · Evidence and model assessments are distinct · No automatic paid fallback</footer>
+<script type="module" src="app.mjs"></script></main></body></html>
