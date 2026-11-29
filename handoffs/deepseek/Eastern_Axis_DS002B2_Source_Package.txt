@@ -1,0 +1,365 @@
+EASTERN AXIS — DS-002B.2 DEEPSEEK SOURCE PACKAGE
+TITLE: Backend API efficiency and data integrity
+BASELINE COMMIT: 9266fb36f12a26dfbdb17b6f11925d450aae81ec
+
+ASSIGNMENT
+Review the bounded Neon query adapter and public-function cache for transfer, freshness, provenance, cache isolation, conditional-response, pagination and failure-mode defects. Propose focused patches and executable tests. Do not deploy, change infrastructure plans, weaken API acceptance, or claim measured Neon byte savings.
+
+FILE OWNERSHIP EXCLUSIONS
+Own only the supplied runtime query adapter, public Neon function cache and transfer-efficiency regression test. Exclude quota credentials, Pages deployment, Digital Twin, acceptance states and paid infrastructure.
+
+REQUIRED HANDOFF
+Return numbered findings with severity and exact source locations; accepted, modified, rejected or deferred observations; proposed unified diffs; corrected or new executable tests; expected behavior; unresolved evidence needs; and every command actually executed. Do not claim repository writes, test execution, CI, merge, deployment or production verification unless performed. Codex retains final engineering, integration, testing and release authority.
+
+SOURCE INTEGRITY MANIFEST
+[
+  {
+    "path": "eastern-axis/backend/runtime-sdk.ts",
+    "bytes": 6726,
+    "gitBlobSha1": "2325a6248f48d31d6294a647ee6faee7ce9240e8",
+    "sha256": "dc78ab3d7f39122ca249c28114775198270d850b198d113b34b27145ed2051c3"
+  },
+  {
+    "path": "eastern-axis/server/neon-function.ts",
+    "bytes": 7097,
+    "gitBlobSha1": "5681965723d0b08a4c06e11a696265bd97e4538e",
+    "sha256": "741bc01a7b74a31786910f011a0e86a5f4f5486dc2520a92bce68bb7ee604502"
+  },
+  {
+    "path": "tests/test_neon_transfer_efficiency.py",
+    "bytes": 2947,
+    "gitBlobSha1": "9cd759d41244903c3623274460a745300c7487b4",
+    "sha256": "466a8e5fbdc5b6531bccd4b1627f18d4d1ca4905c2cb0eceedb7a14c947f1968"
+  }
+]
+
+BEGIN SOURCE FILE: eastern-axis/backend/runtime-sdk.ts
+import { neon } from '@neondatabase/serverless';
+
+type Scope = { params: Record<string,string>; query: Record<string,string>; body: any; headers: Record<string,string|undefined> };
+type RequestScope = { method: string; path: string; query?: Record<string,string>; body?: any; headers?: Record<string,string|undefined> };
+type Route = (ctx: Scope) => Promise<Response> | Response;
+const asJson = (data: unknown, status: number) => new Response(JSON.stringify(data), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
+});
+export const json = (data: unknown) => asJson(data, 200);
+export const error = (message: string, status = 500) => asJson({ error: message }, status);
+
+export function router(routes: Record<string, Route[]>) {
+  const mapped = Object.entries(routes).map(([route, handlers]) => {
+    const first = route.indexOf(' ');
+    const method = route.slice(0, first);
+    const path = route.slice(first + 1);
+    const names: string[] = [];
+    const matcher = new RegExp('^' + path.split('/').map(segment => {
+      if (segment.startsWith(':')) { names.push(segment.slice(1)); return '([^/]+)'; }
+      return segment;
+    }).join('/') + '/?$');
+    return { method, matcher, names, handlers };
+  });
+  return async (request: RequestScope): Promise<Response> => {
+    for (const route of mapped) {
+      if (route.method !== request.method.toUpperCase()) continue;
+      const match = route.matcher.exec(request.path);
+      if (!match) continue;
+      const params: Record<string,string> = {};
+      route.names.forEach((name, index) => { params[name] = decodeURIComponent(match[index + 1]); });
+      const context: Scope = { params, query: request.query || {}, body: request.body, headers: request.headers || {} };
+      try {
+        let response: Response = error('Endpoint handler returned no response', 500);
+        for (const handler of route.handlers) response = await handler(context);
+        return response;
+      } catch (e) {
+        console.error('Eastern Axis API handler failed', request.method, request.path, e);
+        return error('Source temporarily unavailable', 503);
+      }
+    }
+    return error('Not found', 404);
+  };
+}
+
+type RecordEntry = { id: string; record?: any; [key: string]: any };
+type ListOptions = { limit?: number; where?: Record<string,string|string[]>; orderBy?: string[] };
+const SAFE_JSON_FIELD = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
+let dbInitialization: Promise<void> | null = null;
+function connection() {
+  const url = process.env.EA_DATABASE_URL;
+  if (!url) throw new Error('EA_DATABASE_URL is not configured');
+  return neon(url);
+}
+async function ready() {
+  if (!dbInitialization) dbInitialization = connection().query(
+    'CREATE TABLE IF NOT EXISTS eastern_axis_v2_records (collection text NOT NULL, id text NOT NULL, payload jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (collection, id))'
+  ).then(() => undefined).catch(e => { dbInitialization = null; throw e; });
+  await dbInitialization;
+}
+export const db = {
+  async get<T>(collection: string, ids: string[], _options?: unknown): Promise<Array<T|null>> {
+    if (!ids.length) return [];
+    await ready();
+    const rows = await connection().query(
+      'SELECT id,payload FROM eastern_axis_v2_records WHERE collection=$1 AND id = ANY($2::text[])', [collection, ids]
+    );
+    const byId = new Map(rows.map((row: any) => [String(row.id), row.payload]));
+    return ids.map(id => (byId.get(String(id)) as T) ?? null);
+  },
+  async list<T>(collection: string, opts?: ListOptions): Promise<{ items: T[] }> {
+    await ready();
+    const limit = Math.min(1000, Math.max(1, Number(opts?.limit || 100)));
+    const params:any[]=[collection];
+    const clauses=['collection=$1'];
+    for(const [field,raw] of Object.entries(opts?.where||{})){
+      if(!SAFE_JSON_FIELD.test(field))throw new Error('Unsafe JSON filter field');
+      const values=(Array.isArray(raw)?raw:[raw]).filter(value=>typeof value==='string'&&value.length<=200);
+      if(!values.length)throw new Error('Empty JSON filter');
+      params.push(field,values);
+      clauses.push(`payload->>$${params.length-1} = ANY($${params.length}::text[])`);
+    }
+    const orderFields=(opts?.orderBy||[]).slice(0,3);
+    if(orderFields.some(field=>!SAFE_JSON_FIELD.test(field)))throw new Error('Unsafe JSON order field');
+    const order=orderFields.length
+      ? `COALESCE(${orderFields.map(field=>{params.push(field);return `NULLIF(payload->>$${params.length},'')`;}).join(',')},'') DESC, created_at DESC`
+      : 'created_at DESC';
+    params.push(limit);
+    const rows = await connection().query(
+      `SELECT payload FROM eastern_axis_v2_records WHERE ${clauses.join(' AND ')} ORDER BY ${order} LIMIT $${params.length}`, params
+    );
+    return { items: rows.map((row: any) => row.payload as T) };
+  },
+  tx: {
+    async add(collection: string, records: RecordEntry[]): Promise<boolean[]> {
+      await ready();
+      const results: boolean[] = [];
+      for (const item of records) {
+        if (!item.id) { results.push(false); continue; }
+        const rows = await connection().query(
+          'INSERT INTO eastern_axis_v2_records (collection,id,payload) VALUES ($1,$2,$3::jsonb) ON CONFLICT DO NOTHING RETURNING id',
+          [collection, String(item.id), JSON.stringify(item)]
+        );
+        results.push(rows.length > 0);
+      }
+      return results;
+    },
+    async update(collection: string, records: RecordEntry[]): Promise<boolean[]> {
+      await ready();
+      const results: boolean[] = [];
+      for (const item of records) {
+        if (!item.id) { results.push(false); continue; }
+        const payload = item.record ?? item;
+        const rows = await connection().query(
+          'INSERT INTO eastern_axis_v2_records (collection,id,payload) VALUES ($1,$2,$3::jsonb) ON CONFLICT(collection,id) DO UPDATE SET payload=EXCLUDED.payload,updated_at=now() RETURNING id',
+          [collection, String(item.id), JSON.stringify(payload)]
+        );
+        results.push(rows.length > 0);
+      }
+      return results;
+    }
+  }
+};
+
+// No fake evidence archiving: WARC capture must be wired to durable object storage.
+export const storage = { async write(items: unknown[]): Promise<boolean[]> {
+  console.warn('WARC object storage not configured; archive state remains false');
+  return items.map(() => false);
+} };
+// AI synthesis deliberately unavailable until an independent, reviewed provider is configured.
+export const ai = { async generate(_input: unknown): Promise<{ text: string }> {
+  throw new Error('AI analysis provider is not configured; no generated analysis is returned');
+} };
+END SOURCE FILE: eastern-axis/backend/runtime-sdk.ts
+
+BEGIN SOURCE FILE: eastern-axis/server/neon-function.ts
+import { handler as application, invokeScheduledJob } from '../backend/index';
+import { createHash } from 'node:crypto';
+
+/**
+ * Public cross-origin adapter for Neon Functions.
+ * Neon injects DATABASE_URL; the existing database adapter expects EA_DATABASE_URL.
+ * This is a compatibility step. Next optimization should replace HTTP-per-query
+ * connections with a pooled pg client, as recommended for long-lived Neon Functions.
+ */
+const defaultAllowedOrigins = ['https://jbmeadows26.github.io'];
+type CachedResponse={body:string;contentType:string;etag:string;storedAt:number;expiresAt:number;ttlSeconds:number};
+const publicGetCache=new Map<string,CachedResponse>();
+const cacheSeconds=(path:string)=>path.startsWith('/api/factbook/')||path==='/api/defense-intel'?300:60;
+const responseHeaders=(cors:Record<string,string>,entry:CachedResponse)=>({
+  ...cors,'Content-Type':entry.contentType,'ETag':entry.etag,
+  'Cache-Control':`public, max-age=${entry.ttlSeconds}, must-revalidate`,
+  'Age':String(Math.max(0,Math.floor((Date.now()-entry.storedAt)/1000)))
+});
+function retain(key:string,entry:CachedResponse){
+  publicGetCache.set(key,entry);
+  while(publicGetCache.size>128)publicGetCache.delete(publicGetCache.keys().next().value as string);
+}
+
+function allowedOrigin(request: Request): string | null {
+  const origin = request.headers.get('origin');
+  if (!origin) return null;
+  const allowed = new Set([
+    ...defaultAllowedOrigins,
+    ...(process.env.EA_ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean),
+  ]);
+  return allowed.has(origin) ? origin : null;
+}
+
+export default {
+  async fetch(request: Request): Promise<Response> {
+    const origin = request.headers.get('origin');
+    const allowed = allowedOrigin(request);
+    if (origin && !allowed) return Response.json({ error: 'Origin not allowed' }, { status: 403 });
+    const cors: Record<string, string> = {
+      'Vary': 'Origin',
+      ...(allowed ? { 'Access-Control-Allow-Origin': allowed } : {}),
+      'Access-Control-Allow-Headers': 'content-type, authorization',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Cache-Control': 'no-store',
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    if (!['GET', 'POST'].includes(request.method)) {
+      return Response.json({ error: 'Method not allowed' }, { status: 405, headers: cors });
+    }
+    const url = new URL(request.url);
+    // Neon removes any client-supplied X-Neon-* headers at the edge.
+    // Only a real Neon Function Trigger may enter this private scheduler route.
+    if (url.pathname.startsWith('/_neon/cron/')) {
+      const job = url.pathname.slice('/_neon/cron/'.length);
+      const allowed = ['doj','fara','cisa','ofac','uk','canada','energy','military','worldbank'];
+      if (!allowed.includes(job)) return Response.json({error:'Not found'},{status:404,headers:cors});
+      if (request.method !== 'POST') return Response.json({error:'Method not allowed'},{status:405,headers:cors});
+      const attestedId = request.headers.get('x-neon-trigger-invocation-id');
+      if (!attestedId) return Response.json({error:'Unauthorized'},{status:401,headers:cors});
+      let payload: any;
+      try { payload = await request.json(); }
+      catch { return Response.json({error:'Invalid scheduled payload'},{status:400,headers:cors}); }
+      if (payload?.version !== 1 || payload?.invocation_id !== attestedId ||
+          payload?.trigger?.type !== 'schedule' || payload?.trigger?.name !== 'ea-collect-' + job ||
+          !Number.isFinite(Date.parse(payload?.data?.scheduled_at || ''))) {
+        return Response.json({error:'Invalid scheduled trigger'},{status:403,headers:cors});
+      }
+      if (!process.env.EA_DATABASE_URL && process.env.DATABASE_URL) {
+        process.env.EA_DATABASE_URL = process.env.DATABASE_URL;
+      }
+      try {
+        await invokeScheduledJob(job);
+        console.log('Neon scheduled collection completed',job,payload.invocation_id);
+        return Response.json({ok:true,job,invocationId:payload.invocation_id,
+          note:'Check persisted source health; invocation is not evidence that every upstream feed succeeded.'},
+          {status:200,headers:cors});
+      } catch (error) {
+        console.error('Neon collection trigger failed',job,payload.invocation_id,error);
+        return Response.json({error:'Scheduled collection failed',job},{status:503,headers:{...cors,'Retry-After':'120'}});
+      }
+    }
+    if (!url.pathname.startsWith('/api/')) {
+      return Response.json({ error: 'Not found' }, { status: 404, headers: cors });
+    }
+    if (!process.env.EA_DATABASE_URL && process.env.DATABASE_URL) {
+      process.env.EA_DATABASE_URL = process.env.DATABASE_URL;
+    }
+    const cacheKey=url.pathname+url.search;
+    if(request.method==='GET'){
+      const cached=publicGetCache.get(cacheKey);
+      if(cached&&cached.expiresAt>Date.now()){
+        const headers=responseHeaders(cors,cached);
+        if(request.headers.get('if-none-match')===cached.etag)return new Response(null,{status:304,headers});
+        return new Response(cached.body,{status:200,headers});
+      }
+      if(cached)publicGetCache.delete(cacheKey);
+    }
+    let body: unknown;
+    if (request.method === 'POST') {
+      if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
+        return Response.json({ error: 'JSON required' }, { status: 415, headers: cors });
+      }
+      try {
+        const text = await request.text();
+        if (text.length > 65536) return Response.json({ error: 'Request too large' }, { status: 413, headers: cors });
+        body = JSON.parse(text || '{}');
+      } catch {
+        return Response.json({ error: 'Invalid JSON' }, { status: 400, headers: cors });
+      }
+    }
+    try {
+      const result = await application({
+        method: request.method,
+        path: url.pathname,
+        query: Object.fromEntries(url.searchParams.entries()),
+        body,
+        headers: Object.fromEntries(request.headers.entries()),
+      });
+      const headers = new Headers(result.headers);
+      for (const [k, v] of Object.entries(cors)) headers.set(k, v);
+      if(request.method==='GET'&&result.status===200){
+        const responseBody=await result.text();
+        const ttlSeconds=cacheSeconds(url.pathname);
+        const entry:CachedResponse={body:responseBody,contentType:headers.get('content-type')||'application/json; charset=utf-8',
+          etag:'"'+createHash('sha256').update(responseBody).digest('hex')+'"',storedAt:Date.now(),expiresAt:Date.now()+ttlSeconds*1000,ttlSeconds};
+        retain(cacheKey,entry);
+        return new Response(responseBody,{status:200,headers:responseHeaders(cors,entry)});
+      }
+      headers.set('Cache-Control','no-store');
+      return new Response(result.body, { status: result.status, headers });
+    } catch (error) {
+      console.error('Eastern Axis Neon adapter failed', error);
+      return Response.json({ error: 'Intelligence service temporarily unavailable' }, { status: 503, headers: cors });
+    }
+  },
+};
+END SOURCE FILE: eastern-axis/server/neon-function.ts
+
+BEGIN SOURCE FILE: tests/test_neon_transfer_efficiency.py
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TransferEfficiencyTests(unittest.TestCase):
+    def test_public_client_reuses_completed_gets_and_does_not_retry_503(self):
+        source = (ROOT / "eastern-axis/src/lib/api.ts").read_text()
+        self.assertIn("const completed=new Map", source)
+        self.assertIn("![502,504].includes(error.status)", source)
+        self.assertIn("completed.set(path", source)
+
+    def test_neon_adapter_has_bounded_success_only_cache(self):
+        source = (ROOT / "eastern-axis/server/neon-function.ts").read_text()
+        self.assertIn("request.method==='GET'&&result.status===200", source)
+        self.assertIn("while(publicGetCache.size>128)", source)
+        self.assertIn("'Cache-Control':`public, max-age=", source)
+        self.assertIn("headers.set('Cache-Control','no-store')", source)
+
+    def test_database_reads_are_filtered_and_bounded_before_transfer(self):
+        runtime = (ROOT / "eastern-axis/backend/runtime-sdk.ts").read_text()
+        self.assertIn("payload->>", runtime)
+        self.assertIn("SAFE_JSON_FIELD", runtime)
+        expectations = {
+            "eastern-axis/backend/collector.ts": "limit:60,where:",
+            "eastern-axis/backend/evidence.ts": "limit:120,where:",
+            "eastern-axis/backend/militaryMonitor.ts": "limit:48,where:",
+        }
+        for path, phrase in expectations.items():
+            with self.subTest(path=path):
+                self.assertIn(phrase, (ROOT / path).read_text())
+
+    def test_recovery_requires_control_plane_headroom_and_preserves_attempts(self):
+        workflow = (ROOT / ".github/workflows/eastern-axis-release-recovery.yml").read_text()
+        self.assertIn("NEON_API_KEY is required for actual capacity verification", workflow)
+        self.assertIn("quota['percentUsed'] >= report['thresholds']['advisory']", workflow)
+        self.assertIn('pages_release_identity.py verify --commit "$GITHUB_SHA"', workflow)
+        self.assertIn("steps.gate.outputs.eligible == 'true'", workflow)
+        self.assertIn('gh run list --workflow "$RELEASE_WORKFLOW"', workflow)
+        self.assertIn('if-no-files-found: error', workflow)
+        self.assertIn("retention-days: 30", workflow)
+        self.assertNotIn("continue-on-error", workflow)
+
+    def test_monitor_reuses_prior_artifact_without_uploading_raw_project_metadata(self):
+        workflow = (ROOT / ".github/workflows/eastern-axis-infrastructure-monitor.yml").read_text()
+        self.assertIn("Restore the latest valid scheduled observation artifact", workflow)
+        self.assertIn("previous-monitor/infrastructure-health.json", workflow)
+        self.assertIn('--expected-project-id "$NEON_PROJECT_ID"', workflow)
+        self.assertIn('-o "$RUNNER_TEMP/neon-project.json"', workflow)
+        self.assertNotIn("audit-output/neon-project.json", workflow)
+        self.assertIn("if-no-files-found: error", workflow)
+END SOURCE FILE: tests/test_neon_transfer_efficiency.py
+END OF PACKAGE
