@@ -1,6 +1,7 @@
--- Applied to dedicated project eastern-axis (zutdlkprgxjehwcnivjc).
+-- Applied to dedicated project eastern-axis (wsykmzqhxqrbhezyqcur).
 -- Migration: initialize_isolated_public_intelligence.
--- Do not execute against personal-intelligence or Neon.
+-- Approved organization: vdmqvwlemndhhkajdffz (GitHub-linked).
+-- Do not execute against personal-intelligence, TradesBench, Neon, or the superseded Apple-linked project.
 -- This is the exact applied DDL, retained for reproducibility.
 CREATE SCHEMA ea_public_intel;
 REVOKE ALL ON SCHEMA ea_public_intel FROM PUBLIC, anon, authenticated, service_role;
