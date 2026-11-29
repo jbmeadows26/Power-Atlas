@@ -24,14 +24,13 @@ jobs:
         run: |
           node --check site/fact-check/engine.mjs
           node --check site/fact-check/app.mjs
-          node --check site/fact-check/catalog-app.mjs
-          node --test tests/fact-check.test.mjs tests/model-catalog.test.mjs
+          node --test tests/fact-check.test.mjs
       - name: Verify packaged release and prepare exact static site
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib, shutil
           root = pathlib.Path("site/fact-check")
-          expected = {"index.html", "style.css", "engine.mjs", "app.mjs", "catalog.html", "model-catalog.mjs", "catalog-app.mjs"}
+          expected = {"index.html", "style.css", "engine.mjs", "app.mjs"}
           assert {p.name for p in root.iterdir()} == expected
           manifest = json.loads(pathlib.Path("upstream-release.json").read_text())
           assert set(manifest["assets"]) == expected
@@ -89,7 +88,7 @@ jobs:
             sleep 5
           done
           cmp upstream-release.json actual/upstream-release.json
-          for f in index.html style.css engine.mjs app.mjs catalog.html model-catalog.mjs catalog-app.mjs; do
+          for f in index.html style.css engine.mjs app.mjs; do
             curl -fsS --max-time 15 "$BASE/$f?release=$GITHUB_SHA" -o "actual/$f"
             cmp "site/fact-check/$f" "actual/$f"
           done

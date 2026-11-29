@@ -7,7 +7,7 @@ import pathlib
 import subprocess
 import zipfile
 
-ASSETS = ("index.html", "style.css", "engine.mjs", "app.mjs", "catalog.html", "model-catalog.mjs", "catalog-app.mjs")
+ASSETS = ("index.html", "style.css", "engine.mjs", "app.mjs")
 def build(ref, output):
     commit = subprocess.check_output(["git", "rev-parse", "--verify", ref + "^{commit}"], text=True).strip()
     def read(path):
@@ -19,7 +19,6 @@ def build(ref, output):
         raise ValueError("Expected exactly one existing upstream navigation link")
     files["site/fact-check/index.html"] = html.replace(old, b'<a href="https://jbmeadows26.github.io/Power-Atlas/">Eastern Axis</a>', 1)
     files["tests/fact-check.test.mjs"] = read("tests/fact-check.test.mjs")
-    files["tests/model-catalog.test.mjs"] = read("tests/model-catalog.test.mjs")
     files[".github/workflows/publish-pages.yml"] = read("templates/free-model-gateway/publish-pages.yml")
     files["README.md"] = read("templates/free-model-gateway/README.md")
     manifest = {
