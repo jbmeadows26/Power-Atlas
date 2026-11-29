@@ -1,0 +1,106 @@
+name: Eastern Axis infrastructure quota monitor
+on:
+  pull_request:
+    paths:
+      - 'scripts/neon_quota_monitor.py'
+      - 'scripts/neon_release_recovery.py'
+      - 'tests/test_neon_*.py'
+      - '.github/workflows/eastern-axis-infrastructure-monitor.yml'
+      - '.github/workflows/eastern-axis-release-recovery.yml'
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ea-infrastructure-quota-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: long-moon-55587048
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Initialize sanitized monitoring evidence
+        run: |
+          mkdir -p audit-output previous-monitor
+          printf '{"event":"monitor-started","runId":"%s"}\n' "$GITHUB_RUN_ID" > audit-output/monitor-events.jsonl
+      - name: Verify quota and recovery policy
+        run: python -m unittest discover -s tests -p 'test_neon_*.py' -v
+      - name: Restore the latest valid scheduled observation artifact
+        if: github.event_name != 'pull_request'
+        run: |
+          for run in $(gh run list --workflow eastern-axis-infrastructure-monitor.yml --status success --limit 20 --json databaseId --jq '.[].databaseId'); do
+            [ "$run" = "$GITHUB_RUN_ID" ] && continue
+            rm -rf "previous-monitor/run-$run"
+            mkdir -p "previous-monitor/run-$run"
+            if gh run download "$run" -n "eastern-axis-infrastructure-monitor-$run" -D "previous-monitor/run-$run" >/dev/null 2>&1; then
+              candidate="$(find "previous-monitor/run-$run" -type f -name infrastructure-health.json -print -quit)"
+              if [ -n "$candidate" ]; then cp "$candidate" previous-monitor/infrastructure-health.json; break; fi
+            fi
+          done
+          if [ ! -s previous-monitor/infrastructure-health.json ]; then
+            if [ -s site/development-control/infrastructure-health.json ]; then
+              cp site/development-control/infrastructure-health.json previous-monitor/infrastructure-health.json
+              echo '{"event":"historical-artifact-unavailable","fallback":"repository-snapshot"}' >> audit-output/monitor-events.jsonl
+            else
+              echo '{"event":"historical-artifact-unavailable","fallback":"new-observation-period"}' >> audit-output/monitor-events.jsonl
+            fi
+          fi
+      - name: Read one expected control-plane project record
+        id: capture
+        run: |
+          if [ -z "$NEON_API_KEY" ]; then
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            echo '{"event":"missing-credentials","observation":"unavailable"}' >> audit-output/monitor-events.jsonl
+            exit 0
+          fi
+          echo 'configured=true' >> "$GITHUB_OUTPUT"
+          echo "observed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $NEON_API_KEY" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID" \
+            -o "$RUNNER_TEMP/neon-project.json" || {
+              echo '{"event":"control-plane-failure","observation":"unavailable"}' >> audit-output/monitor-events.jsonl
+              exit 1
+            }
+      - name: Calculate quota state and growth
+        if: steps.capture.outputs.configured == 'true'
+        env:
+          OBSERVED_AT: ${{ steps.capture.outputs.observed_at }}
+        run: |
+          previous=()
+          if [ -s previous-monitor/infrastructure-health.json ]; then
+            previous=(--previous previous-monitor/infrastructure-health.json)
+          fi
+          python scripts/neon_quota_monitor.py \
+            --project-json "$RUNNER_TEMP/neon-project.json" \
+            "${previous[@]}" \
+            --output audit-output/infrastructure-health.json \
+            --expected-project-id "$NEON_PROJECT_ID" \
+            --observed-at "$OBSERVED_AT"
+          rm -f "$RUNNER_TEMP/neon-project.json"
+          echo '{"event":"quota-observation-recorded"}' >> audit-output/monitor-events.jsonl
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open('audit-output/infrastructure-health.json'));q=d['quota']
+          print(f"## Neon transfer budget\n\nState: **{q['state']}** · {q['percentUsed']}% · {q['remainingBytes']} bytes remaining · reported reset {q['reportedResetAt']}")
+          PY
+      - name: Preserve every monitoring attempt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eastern-axis-infrastructure-monitor-${{ github.run_id }}
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 30
