@@ -12,7 +12,19 @@ spec.loader.exec_module(module)
 
 class ProvisionTests(unittest.TestCase):
     def responses(self):
-        return [{'id': module.PROJECT, 'status': 'ACTIVE_HEALTHY'}, [], [{'database_type': 'PRIMARY', 'pool_mode': 'transaction', 'connection_string': 'postgresql://postgres.' + module.PROJECT + ':placeholder@aws-0-us-east-1.pooler.supabase.com:6543/postgres'}]]
+        return [{'id': module.PROJECT, 'organization_id': module.ORGANIZATION,
+                 'region': module.REGION, 'status': 'ACTIVE_HEALTHY'}, [],
+                [{'database_type': 'PRIMARY', 'pool_mode': 'transaction',
+                  'connection_string': 'postgresql://postgres.' + module.PROJECT + ':placeholder@aws-0-us-east-1.pooler.supabase.com:6543/postgres'}]]
+
+    def test_wrong_organization_is_rejected_before_secret_access(self):
+        project = {'id': module.PROJECT, 'organization_id': 'wrong',
+                   'region': module.REGION, 'status': 'ACTIVE_HEALTHY'}
+        with patch.dict('os.environ', {'SUPABASE_ACCESS_TOKEN': 'test-token'}), \
+             patch('sys.argv', ['provision']), patch.object(module, 'api', return_value=project) as api:
+            with self.assertRaises(RuntimeError):
+                module.main()
+            self.assertEqual(api.call_count, 1)
 
     def test_missing_token_changes_nothing(self):
         with patch.dict('os.environ', {}, clear=True), patch('sys.argv', ['provision']), patch.object(module, 'api') as api:

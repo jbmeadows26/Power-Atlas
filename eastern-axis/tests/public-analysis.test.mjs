@@ -19,3 +19,13 @@ test('rejects unknown routes and writes before database access',async()=>{
  assert.equal((await handle(new Request('https://example.test/analysis/private.json'))).status,404);
  assert.equal((await handle(new Request(req(),{method:'POST'}))).status,405);assert.equal(calls,0);
 });
+test('controlled artifact fallback requires commit identity and acceptable vintage',async()=>{
+ const dated={payload:{...payload,sourceCommit:'a'.repeat(40)}};
+ const now=()=>Date.parse('2026-11-29T00:00:00Z');
+ const ok=await createHandler(async()=>null,async()=>dated,now)(req());
+ assert.equal(ok.status,200);assert.equal(ok.headers.get('x-ea-source'),'verified-git-artifact');assert.equal(ok.headers.get('x-ea-freshness'),'dated-fallback');
+ const stale=await createHandler(async()=>null,async()=>({payload:{...dated.payload,observedAt:'2026-10-01T00:00:00Z'}}),now)(req());
+ assert.equal(stale.status,503);
+ const unpinned=await createHandler(async()=>null,async()=>({payload}),now)(req());
+ assert.equal(unpinned.status,503);
+});

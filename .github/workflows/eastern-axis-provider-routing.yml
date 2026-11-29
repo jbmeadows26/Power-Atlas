@@ -3,7 +3,9 @@ on:
   pull_request:
     paths:
       - 'eastern-axis/backend/**'
+      - 'eastern-axis/config/**'
       - 'eastern-axis/scripts/provision-snapshot-reader.py'
+      - 'eastern-axis/scripts/sync-public-analysis.mjs'
       - 'eastern-axis/supabase/**'
       - 'eastern-axis/tests/**'
       - 'eastern-axis/package*.json'
@@ -23,5 +25,5 @@ jobs:
           node-version: '24'
       - run: python -m unittest discover -s tests -p test_provision_snapshot_reader.py
       - run: npm ci --ignore-scripts
-      - run: node --test tests/provider-routing.test.mjs tests/public-analysis.test.mjs tests/transfer-budget.test.mjs
+      - run: node --test tests/provider-routing.test.mjs tests/public-provider-policy.test.mjs tests/public-analysis.test.mjs tests/transfer-budget.test.mjs
       - run: node scripts/build-api.mjs && node scripts/build-neon.mjs

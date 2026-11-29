@@ -1,6 +1,10 @@
 # Provider implementation evidence — 2026-11-29
 
-PR #276 implements and stages a public artifact replica workload. Production acceptance remains unchanged. This is not a complete Neon migration.
+PR #276 implements a provider-independent public artifact replica workload. Production acceptance remains unchanged. This is not a complete Neon migration.
+
+The sole approved target is project `wsykmzqhxqrbhezyqcur`, organization `vdmqvwlemndhhkajdffz`, region `us-east-1`, schema `ea_public_intel`. Project `zutdlkprgxjehwcnivjc` and its Apple-linked organization are excluded from every future deployment, migration, runtime and budget operation. The historical evidence below is retained only to avoid erasing unsuccessful or superseded execution history; it is not approved-target evidence.
+
+Approved-target preflight on 2026-11-29 confirmed ACTIVE_HEALTHY, PostgreSQL 17.12, RLS and zero rows. The least-privilege reader and writer roles and two workload-scoped policies were then applied. Reader has SELECT only; writer has SELECT/INSERT only; neither can UPDATE/DELETE, bypass RLS, create roles/databases, or use an unapproved collection. Their passwords remain unset, the security advisor reports no findings, no reconstruction rows were copied, and no runtime was deployed. Organization consumption telemetry remains unavailable, so bounded synchronization refuses to run and cutover remains withheld.
 
 ## Collection review completed
 
@@ -10,13 +14,13 @@ Existing consumers use the same three static analysis paths; the staged endpoint
 
 ## Applied and measured
 
-- Dedicated project `zutdlkprgxjehwcnivjc`, organization `ggjgnetbipliudakfpcm`: ACTIVE_HEALTHY, Free plan, PostgreSQL 17.12.
+- Historical excluded-target execution: project `zutdlkprgxjehwcnivjc`. It cannot establish readiness for the approved target.
 - Bounded reconstruction: 3 rows, 149,273 original source bytes; SQL request 168,842 bytes. All three database-side SHA-256 checks passed; original observation timestamps equal stored created/updated timestamps. Content-derived stable IDs prevent duplicate copies. Original Git commit and path remain in each payload.
 - Table size before/after: 24,576 / 106,496 bytes. Database size before/after: 11,220,659 / 11,327,155 bytes. These are storage measurements, not provider-billed egress.
 - `ea_snapshot_reader`: SELECT only. `ea_snapshot_writer`: SELECT/INSERT only; neither can UPDATE/DELETE. Passwords remain unset. Both have connection and statement-time limits, no BYPASSRLS, no role/database creation rights.
 - RLS allows only the reviewed collection; insert policy enforces approved artifact names, stable identity, source byte cap, checksum and original timestamps. anon/authenticated/service_role have no schema or table access. Security advisor returned no findings after identity setup.
 - Database role assertions passed: reader sees 3 rows; reader DELETE rejected; writer unapproved collection and bad checksum inserts rejected. Temporary test memberships were revoked; no test rows persisted.
-- Staging function `ea-public-analysis-staging`, version 2, ACTIVE, JWT verification enabled. Deployment ID `cbb505e0-0235-4af3-ba36-985d59647f8c`; bundle SHA-256 `7e69ae677834bc51fa57336d0efe48bc1a5a6aaee398aadf247abf5181acd07f`.
+- Historical excluded-target staging function `ea-public-analysis-staging`, version 2. This deployment is preserved as evidence but is not eligible for traffic or acceptance.
 - Live unauthenticated request: 401. Authorized gateway request: 503 with `x-ea-provider: supabase`; expected because reader secret is absent. This proves deployed fail-closed behavior, not successful live database serving.
 - All 42 local *.test.mjs tests passed, including eight routing, endpoint-contract, outage, checksum and budget tests. API and Neon bundles built. CI added for these checks. The 29 acceptance-registry unit tests also passed; the acceptance validator reports no independently verified current release context, so this is not a production pass. No mandatory release gate was removed or promoted.
 
@@ -36,7 +40,7 @@ After independently verified Neon recovery, run #275's approved read-only invent
 
 ## Concrete remaining blockers
 
-1. Securely provision `EA_PUBLIC_INTEL_READER_URL` with a password for `ea_snapshot_reader` in the dedicated project's Edge Function secrets. No secret-management tool is exposed, no Supabase token exists in the workspace, and browser initialization failed (`the gaas-browser node_repl sandbox cannot be disabled`). Do not put credentials in chat or use the admin/service role as a shortcut. The deployment intentionally returns 503 until this is resolved.
+1. Securely provision distinct `EA_PUBLIC_INTEL_READER_URL` and `EA_PUBLIC_INTEL_WRITER_URL` secrets for the approved target only. Do not put credentials in chat or use the admin/service role as a shortcut. Reader and writer passwords are intentionally unset.
 2. Obtain current shared organization egress/usage telemetry and serialize workload reservations before scheduling transfers or enabling public traffic.
 3. Run successful live read, identity, endpoint-byte reconciliation and outage/recovery acceptance after secret provisioning. Staging deployment alone is not acceptance. Preserve all existing mandatory release gates before production routing.
 4. Neon recovery remains required only for source inventory and live workload migration, not for the artifact reconstruction completed here.

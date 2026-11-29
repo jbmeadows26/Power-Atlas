@@ -1,0 +1,41 @@
+name: Eastern Axis bounded Supabase snapshot sync
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: eastern-axis-supabase-snapshot-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    environment: eastern-axis-supabase-staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: eastern-axis
+    env:
+      EA_PUBLIC_INTEL_WRITER_URL: ${{ secrets.EA_PUBLIC_INTEL_WRITER_URL }}
+      EA_SUPABASE_CAPACITY_JSON: ${{ secrets.EA_SUPABASE_CAPACITY_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: eastern-axis/package-lock.json}
+      - run: npm ci --ignore-scripts
+      - name: Validate bounded organization telemetry
+        run: |
+          test -n "$EA_PUBLIC_INTEL_WRITER_URL" && test -n "$EA_SUPABASE_CAPACITY_JSON"
+          mkdir -p audit-output
+          printf '%s' "$EA_SUPABASE_CAPACITY_JSON" > audit-output/capacity-input.json
+      - name: Append and reconcile approved public artifacts
+        run: node scripts/sync-public-analysis.mjs audit-output/capacity-input.json audit-output/supabase-sync-receipt.json
+      - name: Remove capacity input before artifact upload
+        if: always()
+        run: find audit-output -maxdepth 1 -name capacity-input.json -delete
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eastern-axis-supabase-sync-${{ github.run_id }}
+          path: eastern-axis/audit-output/supabase-sync-receipt.json
+          if-no-files-found: error
+          retention-days: 30
