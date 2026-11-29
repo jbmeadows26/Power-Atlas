@@ -4,6 +4,7 @@ on:
     paths:
       - 'site/fact-check/**'
       - 'tests/fact-check.test.mjs'
+      - 'tests/model-catalog.test.mjs'
       - 'scripts/build_standalone_gateway.py'
       - 'templates/free-model-gateway/**'
       - '.github/workflows/standalone-gateway-package.yml'
@@ -29,11 +30,12 @@ jobs:
           cd "$RUNNER_TEMP/standalone"
           node --check site/fact-check/engine.mjs
           node --check site/fact-check/app.mjs
-          node --test tests/fact-check.test.mjs
+          node --check site/fact-check/catalog-app.mjs
+          node --test tests/fact-check.test.mjs tests/model-catalog.test.mjs
           python3 - <<'PY'
           import hashlib,json,pathlib
           m=json.loads(pathlib.Path("upstream-release.json").read_text())
-          assert set(m["assets"]) == {"index.html","style.css","engine.mjs","app.mjs"}
+          assert set(m["assets"]) == {"index.html","style.css","engine.mjs","app.mjs","catalog.html","model-catalog.mjs","catalog-app.mjs"}
           for name, digest in m["assets"].items():
               assert hashlib.sha256((pathlib.Path("site/fact-check")/name).read_bytes()).hexdigest()==digest
           assert pathlib.Path(".github/workflows/publish-pages.yml").is_file()
