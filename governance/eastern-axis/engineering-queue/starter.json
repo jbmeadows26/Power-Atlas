@@ -1,0 +1,27 @@
+{
+  "schema": "ea.engineering-queue.v1",
+  "base": "9b289f40055d53cc777f412d3fa968064284e9e2",
+  "tasks": [
+    {
+      "id": "DS-GW-001",
+      "goal": "Review the existing energy-supply implementation and write an independent focused regression test file for missing, stale, or malformed observations, using only behavior demonstrated in supplied source. State any unavailable dependencies; no runtime changes.",
+      "sources": [
+        "eastern-axis/backend/energySupply.ts"
+      ],
+      "owns": [
+        "eastern-axis/tests/energySupplyEngineering.test.mjs"
+      ]
+    },
+    {
+      "id": "DS-GW-002",
+      "goal": "Review social-source collection handling and propose additional focused regression tests for source failure and missing coverage, retaining existing tests and explicitly stating missing context.",
+      "sources": [
+        "eastern-axis/backend/socialSources.ts",
+        "eastern-axis/tests/socialSources.test.mjs"
+      ],
+      "owns": [
+        "eastern-axis/tests/socialSourcesEngineering.test.mjs"
+      ]
+    }
+  ]
+}
