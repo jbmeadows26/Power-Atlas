@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "handoffs" / "deepseek"
 MAIN_BASELINE = "9bb71221e2be57336d5a92d3ca5a75a178484712"
-INFRA_BASELINE = "9266fb36f12a26dfbdb17b6f11925d450aae81ec"
+INFRA_BASELINE = "837b81c2a355a2edb8df21969d840cfbc6931428"
 
 PACKAGES = {
     "Eastern_Axis_DS002B2_Source_Package.txt": {
