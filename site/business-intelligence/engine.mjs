@@ -17,6 +17,17 @@ export const currency=n=>new Intl.NumberFormat("en-US",{style:"currency",currenc
 export const pct=n=>(n>0?"+":"")+n.toFixed(1)+"%";
 const number=n=>typeof n==="number"&&Number.isFinite(n);
 const text=s=>typeof s==="string"&&s.trim()&&s.length<=500;
+const boundedText=(value,max)=>{if(typeof value!=="string"||!value.trim()||value.length>max)throw Error("Invalid derivation metadata.");return value;};
+const derivationId=value=>{const id=boundedText(value,100);if(!/^[A-Za-z0-9:-]{1,100}$/.test(id))throw Error("Invalid derivation identifier.");return id;};
+export function validateDerivation(value,dependency){
+ if(value==null)return null;if(!value||typeof value!=="object"||Array.isArray(value))throw Error("Invalid derivation metadata.");
+ const rootEntityId=derivationId(value.rootEntityId),rootEntityType=boundedText(value.rootEntityType,40),rootEntityOrigin=boundedText(value.rootEntityOrigin,40);if(!['supplier','customer','product','sku','material','contract','inventory','logistics','facility','financial','workforce','technology','objective'].includes(rootEntityType)||!['declared','approved-document','legacy-approved-document','legacy-declared'].includes(rootEntityOrigin)||!dependency.twinPath.includes(rootEntityId))throw Error("Invalid derivation metadata.");
+ const mapping=value.supportedExposureMapping;if(!mapping||typeof mapping!=="object"||Array.isArray(mapping)||typeof mapping.country!=="string"||typeof mapping.product!=="string"||typeof mapping.corridor!=="string"||mapping.country!==dependency.country||mapping.product!==dependency.product||mapping.corridor!==dependency.corridor)throw Error("Derivation mapping does not match the dependency.");
+ if(!Array.isArray(value.relationshipIds)||value.relationshipIds.length>1000||new Set(value.relationshipIds).size!==value.relationshipIds.length)throw Error("Invalid derivation relationships.");const relationshipIds=value.relationshipIds.map(derivationId);
+ if(!Array.isArray(value.informationGaps)||value.informationGaps.length>20)throw Error("Invalid derivation gaps.");const informationGaps=value.informationGaps.map(g=>boundedText(g,500));
+ if(!Array.isArray(value.approvedFacts)||value.approvedFacts.length>100)throw Error("Invalid approved derivation facts.");const approvedFacts=value.approvedFacts.map(source=>{if(!source||typeof source!=="object"||Array.isArray(source)||!Array.isArray(source.facts)||source.facts.length>100||!(source.documentHash===null||typeof source.documentHash==='string'&&/^[a-f0-9]{64}$/.test(source.documentHash))||!Number.isFinite(Date.parse(source.approvedAt)))throw Error("Invalid approved derivation facts.");const entityId=derivationId(source.entityId);if(!dependency.twinPath.includes(entityId))throw Error("Approved derivation facts are outside the dependency path.");return {entityId,filename:boundedText(source.filename,160),approvedAt:new Date(source.approvedAt).toISOString(),documentHash:source.documentHash,facts:source.facts.map(f=>{if(!f||typeof f!=="object"||Array.isArray(f)||!Number.isInteger(f.line)||f.line<1)throw Error("Invalid approved derivation fact.");const fact={field:boundedText(f.field,40),value:boundedText(f.value,300),line:f.line};if(f.location!==undefined){if(!f.location||typeof f.location!=="object"||Array.isArray(f.location)||JSON.stringify(f.location).length>1000)throw Error("Invalid approved derivation fact location.");fact.location=JSON.parse(JSON.stringify(f.location));}return fact;})};});
+ return {rootEntityId,rootEntityType,rootEntityOrigin,supportedExposureMapping:{country:mapping.country,product:mapping.product,corridor:mapping.corridor},relationshipIds,approvedFacts,informationGaps};
+}
 export function safeURL(s){try{const u=new URL(s);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null;}catch{return null;}}
 export function observation(s,now=Date.now(),maxDays=90){
  if(typeof s!=="string"||!/^\d{4}-\d{2}(?:-\d{2})?(?:T.*Z)?$/.test(s))return "undated";
@@ -42,13 +53,13 @@ export function validateProfile(p){
   if(d.monthlyCost!==null&&(!number(d.monthlyCost)||d.monthlyCost<0||d.monthlyCost>1e10))throw Error("Invalid monthly cost.");
   const id=d.id==null?String(i+1):String(d.id);if(!/^[A-Za-z0-9:-]{1,100}$/.test(id))throw Error("Invalid dependency ID.");
   const twinPath=d.twinPath??[];if(!Array.isArray(twinPath)||twinPath.length>500||twinPath.some(id=>typeof id!=="string"||!/^[A-Za-z0-9:-]{1,100}$/.test(id)))throw Error("Invalid relationship path.");
-  return {id,twinPath,provenance:validateProvenance(d.provenance),name,country,product:d.product||"",corridor:d.corridor||"",monthlyCost:d.monthlyCost};
+  const dependency={id,twinPath,provenance:validateProvenance(d.provenance),name,country,product:d.product||"",corridor:d.corridor||"",monthlyCost:d.monthlyCost};return {...dependency,derivation:validateDerivation(d.derivation,dependency)};
  });
  if(new Set(dependencies.map(d=>d.id)).size!==dependencies.length)throw Error("Duplicate dependency IDs.");
  const topic=p.marketTopic||"";if(topic&&!marketTopics.includes(topic))throw Error("Unknown market topic.");
  return {type:p.type,dependencies,marketTopic:topic,financing:p.financing===true,usDemand:p.usDemand===true};
 }
-function finding(domain,dep,title,status,detail,action,items){return {domain,dependencyId:dep?.id||null,dependency:dep?.name||null,relationshipPath:dep?.twinPath||[],title,status,detail,action,evidence:items.filter(Boolean)};}
+function finding(domain,dep,title,status,detail,action,items){return {domain,dependencyId:dep?.id||null,dependency:dep?.name||null,relationshipPath:dep?.twinPath||[],derivation:dep?.derivation||null,title,status,detail,action,evidence:items.filter(Boolean)};}
 export function analyze(data,profile,now=Date.now()){
  const p=validateProfile(profile),out=[],gaps=[];
  data=Object.fromEntries(Object.entries(data||{}).filter(([k,v])=>validFeed(k,v)));
@@ -120,11 +131,11 @@ export function enrichFinding(f,now=Date.now()){
  const elevated=['Cost pressure watch','Upstream elevated watch','Cross-source watch','Input-cost watch','Inventory watch','Transit watch'].includes(f.status);
  const kind=f.domain==='Opportunity'?'opportunity':elevated?'risk':'context';
  const gapsByDomain={Finance:['Floating-rate balance and loan spread','Reference-rate repricing dates and hedging terms'],Demand:['Company orders, cancellations and sales pipeline','Customer and geographic revenue exposure'],Geopolitics:['Actual supplier site and shipment routes','Continuity arrangements and applicable legal restrictions'],Logistics:['Shipment-specific route and current carrier ETA','Inventory cover and contractual delivery deadlines'],'Market structure':['Actual supplier alternatives and contract terms','Company purchasing exposure and switching constraints']};
- const informationGaps=gapsByDomain[f.domain]||['Current supplier quote and contractual pass-through','Affected quantity, inventory cover and delivery commitments','Alternative supplier availability and switching constraints'];
+ const informationGaps=[...new Set([...(f.derivation?.informationGaps||[]),...(gapsByDomain[f.domain]||['Current supplier quote and contractual pass-through','Affected quantity, inventory cover and delivery commitments','Alternative supplier availability and switching constraints'])])];
  const options=[{action:f.action,basis:f.evidence.map(e=>e.url),cost:null,benefit:null,tradeOff:'Requires supplier or internal verification; no saving or avoided loss is established.'},{action:'Retain current arrangements while collecting the missing business inputs.',basis:f.evidence.map(e=>e.url),cost:null,benefit:null,tradeOff:'Avoids an unsupported change but leaves the documented exposure unresolved.'}];
  return {...f,kind,classification:'Analytical assessment',priority:kind==='risk'?2:kind==='opportunity'?1:0,
   whatChanged:f.title,implication:f.detail,
-  relationshipBasis:f.relationshipPath?.length?'Declared dependency path; no external verification of private relationships.':f.dependency?'Customer-declared dependency match.':'Explicitly enabled business context.',
+  relationshipBasis:f.derivation?'Root '+f.derivation.rootEntityId+' ('+f.derivation.rootEntityType+', '+f.derivation.rootEntityOrigin+'); '+f.derivation.relationshipIds.length+' recorded depends-on relationship'+(f.derivation.relationshipIds.length===1?'':'s')+'. Customer declarations and approved local facts are not external verification.':f.relationshipPath?.length?'Declared dependency path; no external verification of private relationships.':f.dependency?'Customer-declared dependency match.':'Explicitly enabled business context.',
   observationFreshness:f.evidence.map(e=>({url:e.url,observationDate:e.date,state:historical?'historical':observation(e.date,now)})),
   sourceReliability:'Attributable published source; source authority does not establish customer impact.',
   informationCredibility:'Public observation retained; customer relevance is a deterministic assessment, not corroborated company impact.',

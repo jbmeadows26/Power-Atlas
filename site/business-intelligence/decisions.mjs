@@ -1,11 +1,12 @@
 // Local-only decision journal. No networking, model calls or automatic persistence.
+import {validateDerivation} from './engine.mjs';
 const text=(v,max=2000)=>{if(typeof v!=="string"||!v.trim()||v.length>max)throw Error("Provide a valid bounded text value.");return v.trim();};
 const date=v=>{if(typeof v!=="string"||!Number.isFinite(Date.parse(v)))throw Error("Invalid record date.");return new Date(v).toISOString();};
 function snapshot(f){
  if(!f||!Array.isArray(f.evidence)||!f.evidence.length||f.evidence.length>20)throw Error("A decision requires supporting evidence.");
  const dependencyId=f.dependencyId==null?null:text(f.dependencyId,100);
  const relationshipPath=f.relationshipPath??[];if(!Array.isArray(relationshipPath)||relationshipPath.length>500)throw Error("Invalid finding path.");
- return {dependencyId,relationshipPath:relationshipPath.map(id=>text(id,100)),domain:text(f.domain,100),dependency:f.dependency===null?null:text(f.dependency,200),title:text(f.title,500),status:text(f.status,200),detail:text(f.detail,5000),action:text(f.action,2000),evidence:f.evidence.map(e=>{const url=new URL(text(e.url,2000));if(url.protocol!=="https:"||url.username||url.password)throw Error("Invalid evidence URL.");return {label:text(e.label,500),source:text(e.source,500),date:text(e.date,200),url:url.href};})};
+ const derivation=f.derivation==null?null:validateDerivation(f.derivation,{...f.derivation.supportedExposureMapping,twinPath:relationshipPath});return {dependencyId,relationshipPath:relationshipPath.map(id=>text(id,100)),...(derivation?{derivation}:{}),domain:text(f.domain,100),dependency:f.dependency===null?null:text(f.dependency,200),title:text(f.title,500),status:text(f.status,200),detail:text(f.detail,5000),action:text(f.action,2000),evidence:f.evidence.map(e=>{const url=new URL(text(e.url,2000));if(url.protocol!=="https:"||url.username||url.password)throw Error("Invalid evidence URL.");return {label:text(e.label,500),source:text(e.source,500),date:text(e.date,200),url:url.href};})};
 }
 export const decisionStates=["considered","accepted","rejected","deferred","acted"];
 export function createDecision({finding,option,status="considered",decidedAt=new Date().toISOString()}){
