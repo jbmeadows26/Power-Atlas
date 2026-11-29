@@ -1,0 +1,46 @@
+name: Build standalone Free Model Gateway package
+on:
+  pull_request:
+    paths:
+      - 'site/fact-check/**'
+      - 'tests/fact-check.test.mjs'
+      - 'scripts/build_standalone_gateway.py'
+      - 'templates/free-model-gateway/**'
+      - '.github/workflows/standalone-gateway-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Package and independently validate standalone source
+        run: |
+          python3 scripts/build_standalone_gateway.py --output "$RUNNER_TEMP/free-model-gateway.zip"
+          mkdir "$RUNNER_TEMP/standalone"
+          unzip -q "$RUNNER_TEMP/free-model-gateway.zip" -d "$RUNNER_TEMP/standalone"
+          cd "$RUNNER_TEMP/standalone"
+          node --check site/fact-check/engine.mjs
+          node --check site/fact-check/app.mjs
+          node --test tests/fact-check.test.mjs
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          m=json.loads(pathlib.Path("upstream-release.json").read_text())
+          assert set(m["assets"]) == {"index.html","style.css","engine.mjs","app.mjs"}
+          for name, digest in m["assets"].items():
+              assert hashlib.sha256((pathlib.Path("site/fact-check")/name).read_bytes()).hexdigest()==digest
+          assert pathlib.Path(".github/workflows/publish-pages.yml").is_file()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: free-model-gateway-standalone
+          path: ${{ runner.temp }}/free-model-gateway.zip
+          if-no-files-found: error
+          retention-days: 30
