@@ -20,7 +20,7 @@ Status: dedicated target provisioned and schema verified; workload migration and
 8. Monitor actual provider usage, stale data and source health. Shared Supabase organization egress is not additive per project. Proposed protection thresholds 50/70/85/95%; calibrate after measurement. Keep Prisma deferred until justified.
 
 ## Blockers
-- Organization selection and project creation complete; quoted incremental project cost $0/month.
+- GitHub-linked organization selection and project creation complete; organization vdmqvwlemndhhkajdffz; quoted incremental project cost $0/month.
 - Source quota recovery and verified read authorization; no source inventory run yet. Neon control-plane measured 3,937,633,408 / 3,000,000,000 transfer bytes; period ends 2026-12-01T00:00:00Z.
 - Backend deploy credentials/runtime and approved GitHub secret configuration.
 - No cross-provider data copied; production cutover remains gated on reconciliation and tests.
@@ -29,7 +29,10 @@ Status: dedicated target provisioned and schema verified; workload migration and
 Review this preflight and target proposal alongside PR #269. Produce a tested migration and rollback plan, implementation and production verification evidence before promoting acceptance. DeepSeek preliminary review is desired, not claimed completed.
 
 ## Provisioning evidence — 2026-11-29
-- Dedicated Supabase project: zutdlkprgxjehwcnivjc, us-east-1, ACTIVE_HEALTHY, PostgreSQL 17.12.0.002.
+- Dedicated Supabase project: wsykmzqhxqrbhezyqcur, us-east-1, ACTIVE_HEALTHY, PostgreSQL 17.12.0.002.
 - Migration initialize_isolated_public_intelligence applied successfully. SQL verification confirmed RLS enabled, anon/authenticated schema and table read denied, service_role table read denied, zero rows.
 - Security advisor: one INFO (RLS enabled without policies), intentional deny-by-default staging; performance advisor: one INFO (unused new index). No other findings returned by these two advisor calls.
 - No application credential has been created or copied; no public API exposure, source transfer, or production routing change.
+
+## Target supersession — 2026-11-29
+The sole approved offload target is the GitHub-linked project wsykmzqhxqrbhezyqcur, organization vdmqvwlemndhhkajdffz. The earlier Apple-relay project zutdlkprgxjehwcnivjc is excluded from deployment and remains untouched. TradesBench and personal-intelligence are excluded. All future credential provisioning and identity checks must target the new project explicitly. No data was copied from the superseded target.
