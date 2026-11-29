@@ -1,0 +1,36 @@
+{
+  "project": "zutdlkprgxjehwcnivjc",
+  "disposition": "historical-excluded-target",
+  "eligibleForRuntime": false,
+  "approvedReplacementProject": "wsykmzqhxqrbhezyqcur",
+  "deployment": {
+    "id": "cbb505e0-0235-4af3-ba36-985d59647f8c",
+    "slug": "ea-public-analysis-staging",
+    "name": "ea-public-analysis-staging",
+    "status": "ACTIVE",
+    "version": 2,
+    "created_at": 1795934799020,
+    "updated_at": 1795935105332,
+    "verify_jwt": true,
+    "import_map": false,
+    "entrypoint_path": "file:///tmp/user_fn_zutdlkprgxjehwcnivjc_cbb505e0-0235-4af3-ba36-985d59647f8c_2/source/index.ts",
+    "ezbr_sha256": "7e69ae677834bc51fa57336d0efe48bc1a5a6aaee398aadf247abf5181acd07f"
+  },
+  "probes": [
+    {
+      "test": "no_auth",
+      "status": 401,
+      "bytes": 79,
+      "provider": null,
+      "body": "{\"code\":\"UNAUTHORIZED_NO_AUTH_HEADER\",\"message\":\"Missing authorization header\"}"
+    },
+    {
+      "test": "jwt",
+      "status": 503,
+      "bytes": 42,
+      "provider": "supabase",
+      "body": "{\"error\":\"Source temporarily unavailable\"}"
+    }
+  ],
+  "productionAccepted": false
+}
