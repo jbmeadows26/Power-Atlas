@@ -1,0 +1,141 @@
+EASTERN AXIS — DS-003.2 DEEPSEEK SOURCE PACKAGE
+TITLE: Document approval transitions and encrypted persistence
+BASELINE COMMIT: 9bb71221e2be57336d5a92d3ca5a75a178484712
+
+ASSIGNMENT
+Review the complete Digital Twin implementation with emphasis on document provenance validation, explicit local approval authority, legacy preservation, stale revision rejection, withdrawal, audit history and encrypted round-trip compatibility. Propose minimal patches and tests; never promote unreviewed facts or erase historical evidence.
+
+FILE OWNERSHIP EXCLUSIONS
+Own only the supplied Digital Twin module and vault regression contract. Exclude public API infrastructure, shared acceptance states, billing and cloud document processing.
+
+REQUIRED HANDOFF
+Return numbered findings with severity and exact source locations; accepted, modified, rejected or deferred observations; proposed unified diffs; corrected or new executable tests; expected behavior; unresolved evidence needs; and every command actually executed. Do not claim repository writes, test execution, CI, merge, deployment or production verification unless performed. Codex retains final engineering, integration, testing and release authority.
+
+SOURCE INTEGRITY MANIFEST
+[
+  {
+    "path": "site/business-intelligence/twin.mjs",
+    "bytes": 19925,
+    "gitBlobSha1": "8c9c042372aae82a44e4a38f88581f357f583dd5",
+    "sha256": "62d7ac39ca91517736c07f40523a923aa60cfd3497aaf7f802c8ffeffdc5750e"
+  },
+  {
+    "path": "tests/private-vault.test.mjs",
+    "bytes": 1253,
+    "gitBlobSha1": "fced51bd06d77ed40f2b5c00904f52094bbb3086",
+    "sha256": "2948e8ec3999921298f29f4517539ae05660b967cd8f0bf36d9606c6743b5c53"
+  }
+]
+
+BEGIN SOURCE FILE: site/business-intelligence/twin.mjs
+import {products,corridors} from "./engine.mjs";
+import {validateProvenance} from "./documents.mjs";
+// Local relational records. Relationships are declared, never inferred identities.
+export const entityTypes=['dependency','supplier','customer','product','sku','material','contract','inventory','logistics','facility','financial','workforce','technology','objective'];
+const stamp=v=>{if(v==null)return null;if(typeof v!=='string'||!Number.isFinite(Date.parse(v)))throw Error('Invalid change timestamp.');return v;};
+const fields=['quantity','reorderPoint','unitPrice','monthlyCost','currency','unit','renewalDate','deliveryDate','obligation','carrier','port','location'];
+function attributes(v={}){if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid business attributes.');const out={};for(const [k,x] of Object.entries(v)){if(!fields.includes(k))throw Error('Unsupported business field.');if(['quantity','reorderPoint','unitPrice','monthlyCost'].includes(k)){if(x!==null&&(typeof x!=='number'||!Number.isFinite(x)||x<0||x>1e12))throw Error('Invalid quantity or cost.');}else if(typeof x!=='string'||x.length>1000)throw Error('Invalid business field.');if(k==='currency'&&x&&!/^[A-Z]{3}$/.test(x))throw Error('Use a three-letter currency.');if(['renewalDate','deliveryDate'].includes(k)&&x&&(!/^\d{4}-\d{2}-\d{2}$/.test(x)||!Number.isFinite(Date.parse(x))||new Date(x).toISOString().slice(0,10)!==x))throw Error('Invalid business date.');out[k]=x;}return out;}
+function snapshot(v){if(!v||typeof v!=='object'||JSON.stringify(v).length>60000)throw Error('Invalid historical snapshot.');return JSON.parse(JSON.stringify(v));}
+const bounded=(v,n)=>typeof v==='string'&&v.length>0&&v.length<=n;
+const documentProvenance=v=>validateProvenance(v);
+const approvedProvenance=v=>{const p=documentProvenance(v);if(p.approvalAuthority!=='customer-local-document-review'||!(p.reviewedFacts||[]).some(f=>f.state==='approved'))throw Error('Document facts lack explicit local approval.');return p;};
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function approvalRecord(v){const hash=x=>x===null||typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),valid={"initial-approval":v?.previousDocumentHash===null&&v?.nextDocumentHash!==null,"legacy-approval-upgrade":v?.previousDocumentHash!==null&&v?.previousDocumentHash===v?.nextDocumentHash,reapproval:v?.previousDocumentHash!==null&&v?.nextDocumentHash!==null&&v?.previousDocumentHash!==v?.nextDocumentHash,withdrawal:v?.previousDocumentHash!==null&&v?.nextDocumentHash===null};if(!v||v.authority!=='customer-local-document-review'||!hash(v.previousDocumentHash)||!hash(v.nextDocumentHash)||valid[v.transition]!==true||!bounded(v.reason,500))throw Error('Invalid document approval transition.');return {authority:v.authority,transition:v.transition,previousDocumentHash:v.previousDocumentHash,nextDocumentHash:v.nextDocumentHash,reason:v.reason};}
+export function emptyTwin(){return {version:2,entities:[],relationships:[],history:[]};}
+export function validateTwin(t){
+ if(!t||![1,2].includes(t.version)||!Array.isArray(t.entities)||!Array.isArray(t.relationships)||!Array.isArray(t.history)||t.entities.length>500||t.relationships.length>1000||t.history.length>2000)throw Error('Invalid or unsupported Digital Twin schema.');
+ const ids=new Set();
+ const entities=t.entities.map(e=>{if(!e||!bounded(e.id,100)||ids.has(e.id)||!entityTypes.includes(e.type)||!bounded(e.name,160)||!['declared','approved-document','legacy-approved-document','legacy-declared'].includes(e.origin))throw Error('Invalid Digital Twin entity.');if(e.archived!==undefined&&typeof e.archived!=='boolean')throw Error('Invalid archive state.');if(e.lastChangeOrigin!==undefined&&!['declared-correction','declared','approved-document','legacy-approved-document','legacy-declared'].includes(e.lastChangeOrigin))throw Error('Invalid change origin.');ids.add(e.id);const exposure=e.exposure??{country:'',product:'',corridor:''};if(!exposure||typeof exposure.country!=='string'||(exposure.country&&!/^[A-Z]{2}$/.test(exposure.country))||typeof exposure.product!=='string'||(exposure.product&&!Object.hasOwn(products,exposure.product))||typeof exposure.corridor!=='string'||(exposure.corridor&&!corridors.includes(exposure.corridor)))throw Error('Invalid entity exposure mapping.');if(e.provenance!==null&&(typeof e.provenance!=='object'||Array.isArray(e.provenance)||JSON.stringify(e.provenance).length>50000))throw Error('Invalid entity provenance.');let origin=e.origin,provenance=e.provenance?snapshot(e.provenance):null;if(origin==='approved-document'){try{provenance=approvedProvenance(provenance);}catch{if(provenance?.approvalAuthority!==undefined)throw Error('Invalid approved document provenance.');origin='legacy-approved-document';}}return {id:e.id,type:e.type,name:e.name,origin,lastChangeOrigin:e.lastChangeOrigin==='declared-correction'?'declared-correction':origin,archived:e.archived===true,updatedAt:stamp(e.updatedAt),attributes:attributes(e.attributes),provenance,exposure:{country:exposure.country,product:exposure.product,corridor:exposure.corridor}};});
+ const links=new Set();const relationships=t.relationships.map(r=>{if(!r||!bounded(r.id,100)||links.has(r.id)||!ids.has(r.from)||!ids.has(r.to)||r.from===r.to||!bounded(r.relation,80))throw Error('Invalid or dangling Digital Twin relationship.');links.add(r.id);return {id:r.id,from:r.from,to:r.to,relation:r.relation};});
+ const history=t.history.map(h=>{if(!h||!['migration','entity-created','relationship-created','entity-updated','entity-archived','entity-restored','entity-removed','relationship-removed','document-approved','document-reapproved','document-approval-withdrawn'].includes(h.action)||!bounded(h.id,100)||!bounded(h.at,40)||!Number.isFinite(Date.parse(h.at)))throw Error('Invalid Digital Twin history.');return {action:h.action,id:h.id,at:h.at,...(h.before?{before:snapshot(h.before)}:{}),...(h.after?{after:snapshot(h.after)}:{}),...(h.approval?{approval:approvalRecord(h.approval)}:{})};});
+ return {version:2,entities,relationships,history};
+}
+export function migrateTwin(profile,now=new Date().toISOString()){
+ if(profile.twin!==undefined)return validateTwin(profile.twin);
+ const t=emptyTwin();for(const d of profile.dependencies||[]){let origin=d.provenance?'legacy-approved-document':'legacy-declared',provenance=d.provenance??null;if(provenance)try{const candidate=approvedProvenance(provenance);provenance=candidate;origin='approved-document';}catch{}t.entities.push({id:'dependency:'+d.id,type:'dependency',name:d.name,origin,provenance});}
+ if(t.entities.length)t.history.push({action:'migration',id:'legacy-dependencies',at:now});return validateTwin(t);
+}
+export function addEntity(t,entity,now=new Date().toISOString()){const next=validateTwin(t);next.entities.push({...entity,updatedAt:stamp(now)});next.history.push({action:'entity-created',id:entity.id,at:now});return validateTwin(next);}
+export function addRelationship(t,relationship,now=new Date().toISOString()){const next=validateTwin(t);next.relationships.push(relationship);next.history.push({action:'relationship-created',id:relationship.id,at:now});return validateTwin(next);}
+export function includeDependencies(t,dependencies,now=new Date().toISOString()){
+ let next=validateTwin(t);const live=new Set(dependencies.map(d=>'dependency:'+d.id));
+ for(const e of next.entities.filter(e=>e.type==='dependency'&&!live.has(e.id))){for(const r of next.relationships.filter(r=>r.from===e.id||r.to===e.id))next=removeRelationship(next,r.id,now);next.entities=next.entities.filter(x=>x.id!==e.id);next.history.push({action:'entity-removed',id:e.id,at:now,before:e});}
+ for(const d of dependencies){const id='dependency:'+d.id,index=next.entities.findIndex(e=>e.id===id),before=index<0?null:next.entities[index];let incoming=null,authorized=false;if(d.provenance!=null){if(before?.origin==='legacy-approved-document'&&same(before.provenance,d.provenance))incoming=before.provenance;else{const normalized=documentProvenance(d.provenance);try{incoming=approvedProvenance(normalized);authorized=true;}catch{incoming=snapshot(d.provenance);}}}if(index<0){next=addEntity(next,{id,type:'dependency',name:d.name,origin:incoming?(authorized?'approved-document':'legacy-approved-document'):'declared',provenance:incoming},now);continue;}if(incoming&&!same(before.provenance,incoming))throw Error('Document provenance conflict: use explicit local re-approval; routine synchronization cannot replace approved evidence.');const provenance=before.provenance??incoming,origin=before.origin==='legacy-approved-document'?'legacy-approved-document':provenance?'approved-document':before.origin==='legacy-declared'?'legacy-declared':'declared';if(before.name!==d.name||before.origin!==origin||!same(before.provenance,provenance)){next.entities[index]={...before,name:d.name,origin,provenance,lastChangeOrigin:before.name!==d.name?'declared-correction':before.lastChangeOrigin,updatedAt:now};next.history.push({action:'entity-updated',id,at:now,before,after:snapshot(next.entities[index])});}}
+ return validateTwin(next);
+}
+export function approveDependencyEvidence(t,id,provenance,{authority,expectedDocumentHash=null,reason},now=new Date().toISOString()){
+ const next=validateTwin(t),entity=next.entities.find(e=>e.id===id);if(!entity||entity.type!=='dependency'||!['declared','legacy-declared','legacy-approved-document'].includes(entity.origin))throw Error('Only an unverified dependency can receive initial approval.');if(authority!=='customer-local-document-review')throw Error('Explicit local approval of reviewed document facts is required.');const candidate=documentProvenance(provenance),incoming=approvedProvenance({...candidate,approvalAuthority:authority});if(!incoming.documentHash)throw Error('Explicit local approval requires a document hash.');const legacy=entity.origin==='legacy-approved-document';if(legacy&&(!entity.provenance?.documentHash||expectedDocumentHash!==entity.provenance.documentHash||incoming.documentHash!==entity.provenance.documentHash))throw Error('The legacy approval candidate does not match the current document bytes.');if(!legacy&&entity.provenance)throw Error('Only a dependency without document evidence can receive initial approval.');const before=snapshot(entity),previousDocumentHash=legacy?entity.provenance.documentHash:null,transition=legacy?'legacy-approval-upgrade':'initial-approval';entity.provenance=incoming;entity.origin='approved-document';entity.lastChangeOrigin='approved-document';entity.updatedAt=stamp(now);next.history.push({action:'document-approved',id,at:now,before,after:snapshot(entity),approval:{authority,transition,previousDocumentHash,nextDocumentHash:incoming.documentHash,reason}});return validateTwin(next);
+}
+export function reapproveDependency(t,id,provenance,{authority,expectedDocumentHash,reason},now=new Date().toISOString()){
+ const next=validateTwin(t),entity=next.entities.find(e=>e.id===id);if(!entity||entity.type!=='dependency'||entity.origin!=='approved-document'||!entity.provenance)throw Error('Only an approved dependency can receive a document revision.');
+ if(authority!=='customer-local-document-review')throw Error('Explicit local document approval is required.');const current=approvedProvenance(entity.provenance),incoming=approvedProvenance({...documentProvenance(provenance),approvalAuthority:authority});if(!current.documentHash||expectedDocumentHash!==current.documentHash)throw Error('The approved document revision is stale or does not identify the current evidence.');if(!incoming.documentHash||incoming.documentHash===current.documentHash)throw Error('A document revision must have different verified bytes.');if(Date.parse(incoming.approvedAt)<=Date.parse(current.approvedAt))throw Error('A stale document revision cannot replace newer approved evidence.');
+ const before=snapshot(entity);entity.provenance=incoming;entity.origin='approved-document';entity.lastChangeOrigin='approved-document';entity.updatedAt=stamp(now);const approval=approvalRecord({authority,transition:'reapproval',previousDocumentHash:current.documentHash,nextDocumentHash:incoming.documentHash,reason});next.history.push({action:'document-reapproved',id,at:now,before,after:snapshot(entity),approval});return validateTwin(next);
+}
+export function withdrawDependencyApproval(t,id,{authority,expectedDocumentHash,reason},now=new Date().toISOString()){
+ const next=validateTwin(t),entity=next.entities.find(e=>e.id===id);if(!entity||entity.type!=='dependency'||entity.origin!=='approved-document'||!entity.provenance)throw Error('Only an approved dependency can be withdrawn.');const current=approvedProvenance(entity.provenance);if(authority!=='customer-local-document-review'||!current.documentHash||expectedDocumentHash!==current.documentHash||!bounded(reason,500))throw Error('Explicit current document approval is required for withdrawal.');const before=snapshot(entity);entity.provenance=null;entity.origin='declared';entity.lastChangeOrigin='declared-correction';entity.updatedAt=stamp(now);next.history.push({action:'document-approval-withdrawn',id,at:now,before,after:snapshot(entity),approval:{authority,transition:'withdrawal',previousDocumentHash:current.documentHash,nextDocumentHash:null,reason}});return validateTwin(next);
+}
+// Only explicit depends-on paths participate; free-text relationships remain descriptive.
+export function exposureProjection(t){
+ const all=validateTwin(t),active=new Set(all.entities.filter(e=>!e.archived).map(e=>e.id)),twin={...all,entities:all.entities.filter(e=>active.has(e.id)),relationships:all.relationships.filter(r=>active.has(r.from)&&active.has(r.to))},dependencies=[],gaps=[];
+ for(const root of twin.entities.filter(e=>e.type!=='dependency')){
+  const reached=new Set(),visit=id=>{if(reached.has(id))return;reached.add(id);for(const r of twin.relationships.filter(r=>r.from===id&&r.relation==='depends-on'))visit(r.to);};visit(root.id);
+  const nodes=twin.entities.filter(e=>reached.has(e.id)),values=key=>[...new Set(nodes.map(e=>e.exposure?.[key]).filter(Boolean))];
+  const countries=values('country'),products=values('product'),corridors=values('corridor');
+  if([countries,products,corridors].some(v=>v.length>1)){gaps.push(root.name+': multiple exposure values on dependency paths; mapping withheld.');continue;}
+  if(!countries.length&&!products.length&&!corridors.length){gaps.push(root.name+': no supported country, product or corridor mapping.');continue;}
+  const edges=twin.relationships.filter(r=>r.relation==='depends-on'&&reached.has(r.from)&&reached.has(r.to));
+  const approvedFacts=nodes.filter(e=>e.origin==='approved-document'&&e.provenance).map(e=>{const p=documentProvenance(e.provenance);return {entityId:e.id,filename:p.filename,approvedAt:p.approvedAt,documentHash:p.documentHash??null,facts:(p.reviewedFacts||[]).filter(f=>f.state==='approved').map(f=>({field:f.field,value:f.value,line:f.line,...(f.location?{location:f.location}: {})}))};});
+  const mapping={country:countries[0]||'',product:products[0]||'',corridor:corridors[0]||''},informationGaps=Object.entries(mapping).filter(([,value])=>!value).map(([key])=>key+' exposure mapping unavailable');if(!approvedFacts.length)informationGaps.push('No approved document facts are attached to this customer-declared path.');
+  dependencies.push({id:'twin:'+root.id,name:root.name,...mapping,monthlyCost:null,provenance:null,twinPath:[...reached],derivation:{rootEntityId:root.id,rootEntityType:root.type,rootEntityOrigin:root.origin,supportedExposureMapping:mapping,relationshipIds:edges.map(r=>r.id),approvedFacts,informationGaps}});
+ }
+ return {dependencies,gaps};
+}
+
+export function updateEntity(t,id,patch,now=new Date().toISOString()){
+ const next=validateTwin(t),index=next.entities.findIndex(e=>e.id===id);if(index<0)throw Error('Entity no longer exists.');
+ if(Object.keys(patch).some(k=>!['name','exposure','attributes'].includes(k)))throw Error('Identity, origin and source provenance cannot be overwritten.');
+ const before=next.entities[index];if(before.type==='dependency')throw Error('Edit the original dependency form, not its graph mirror.');next.entities[index]={...before,...patch,lastChangeOrigin:'declared-correction',updatedAt:stamp(now)};next.history.push({action:'entity-updated',id,at:now,before,after:snapshot(next.entities[index])});return validateTwin(next);
+}
+export function archiveEntity(t,id,archived=true,now=new Date().toISOString()){
+ const next=validateTwin(t),e=next.entities.find(e=>e.id===id);if(!e)throw Error('Entity no longer exists.');if(e.type==='dependency')throw Error('Manage this record through the original dependency form.');next.history.push({action:archived?'entity-archived':'entity-restored',id,at:now,before:snapshot(e)});e.archived=archived;e.updatedAt=stamp(now);return validateTwin(next);
+}
+export function removeEntity(t,id,now=new Date().toISOString()){
+ const next=validateTwin(t),e=next.entities.find(e=>e.id===id);if(!e)throw Error('Entity no longer exists.');if(e.type==='dependency')throw Error('Remove the original dependency form record first.');if(next.relationships.some(r=>r.from===id||r.to===id))throw Error('Remove linked relationships before removing this entity.');next.entities=next.entities.filter(e=>e.id!==id);next.history.push({action:'entity-removed',id,at:now,before:e});return validateTwin(next);
+}
+export function removeRelationship(t,id,now=new Date().toISOString()){
+ const next=validateTwin(t),r=next.relationships.find(r=>r.id===id);if(!r)throw Error('Relationship no longer exists.');next.relationships=next.relationships.filter(r=>r.id!==id);next.history.push({action:'relationship-removed',id,at:now,before:r});return validateTwin(next);
+}
+export function twinGaps(t){return validateTwin(t).entities.filter(e=>!e.archived).flatMap(e=>{const out=[];if(!Object.values(e.exposure).some(Boolean))out.push(e.name+': no supported exposure mapping');if(e.type==='inventory'&&e.attributes.quantity==null)out.push(e.name+': inventory quantity unavailable');if(e.type==='contract'&&!e.attributes.renewalDate)out.push(e.name+': renewal date unavailable');return out;});}
+
+export function twinCompleteness(t){const active=validateTwin(t).entities.filter(e=>!e.archived);const relevant={inventory:['quantity','unit','reorderPoint'],contract:['renewalDate','obligation'],supplier:['location'],facility:['location'],financial:['monthlyCost','currency'],logistics:['carrier','port']};let known=0,applicable=0;for(const e of active)for(const field of relevant[e.type]||[]){applicable++;if(e.attributes[field]!==undefined&&e.attributes[field]!==null&&e.attributes[field]!=='')known++;}return {known,applicable,ratio:applicable?known/applicable:null};}
+
+// A projection's IDs are a reachable set, not an ordered chain. Describe only
+// actual active dependency edges; rendering their iteration order as A→B→C
+// would invent links when the graph branches or contains a cycle.
+export function describeExposureRelationships(t,reachableIds){
+ const twin=validateTwin(t);
+ if(!Array.isArray(reachableIds)||reachableIds.length>500||reachableIds.some(id=>!bounded(id,100)))throw Error('Invalid exposure relationship IDs.');
+ const requested=new Set(reachableIds),active=new Map(twin.entities.filter(e=>!e.archived).map(e=>[e.id,e]));
+ const nodes=[...requested].filter(id=>active.has(id)).map(id=>{const e=active.get(id);return {id:e.id,name:e.name,type:e.type};});
+ const edges=twin.relationships.filter(r=>r.relation==='depends-on'&&requested.has(r.from)&&requested.has(r.to)&&active.has(r.from)&&active.has(r.to)).map(r=>({id:r.id,from:r.from,fromName:active.get(r.from).name,to:r.to,toName:active.get(r.to).name,relation:r.relation,label:active.get(r.from).name+' depends on '+active.get(r.to).name}));
+ return {nodes,edges,unavailableIds:[...requested].filter(id=>!active.has(id)),basis:'Customer-declared active dependency relationships; edges are not an ordered chain.'};
+}
+END SOURCE FILE: site/business-intelligence/twin.mjs
+
+BEGIN SOURCE FILE: tests/private-vault.test.mjs
+import {test} from "node:test";import assert from "node:assert/strict";
+import {seal,unseal,parseBackup} from "../site/private-workspace/vault-core.mjs";
+const password="QA passphrase for tests only",payload={dependencies:[{name:"QA confidential supplier",cost:12345}]};
+test("authenticated portable envelope contains no plaintext and round trips",async()=>{
+ const a=await seal("business",payload,password),b=await seal("business",payload,password);
+ assert.notEqual(a.salt,b.salt);assert.notEqual(a.iv,b.iv);assert.notEqual(a.ciphertext,b.ciphertext);
+ assert.ok(!JSON.stringify(a).includes("QA confidential supplier"));assert.ok(!JSON.stringify(a).includes(password));
+ assert.deepEqual(await unseal("business",parseBackup("business",JSON.stringify(a)),password),payload);
+ await assert.rejects(unseal("business",a,"wrong passphrase for tests"),/Could not unlock/);
+ await assert.rejects(unseal("personal",a,password),/wrong workspace/);
+ const bad={...a,ciphertext:(a.ciphertext[0]==="A"?"B":"A")+a.ciphertext.slice(1)};await assert.rejects(unseal("business",bad,password),/Could not unlock/);
+ assert.throws(()=>parseBackup("business",JSON.stringify({...a,iterations:1})));
+ await assert.rejects(seal("business",payload,"short"),/passphrase/);
+});
+END SOURCE FILE: tests/private-vault.test.mjs
+END OF PACKAGE
