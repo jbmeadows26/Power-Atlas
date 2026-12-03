@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T03:29:57Z",
+  "generatedAt": "2026-12-03T06:59:34Z",
   "sourceCheckedAt": "2026-12-02T03:29:26Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-02T03:29:51Z",
+    "checkedAt": "2026-12-03T06:59:33Z",
     "directProducts": 1,
     "sectorRatios": [
       {
@@ -56,7 +56,7 @@
       {
         "id": "eia-wpsr-table5",
         "status": "ok",
-        "period": "2026-11-20",
+        "period": "2026-11-27",
         "url": "https://www.eia.gov/petroleum/supply/weekly/"
       },
       {
@@ -92,11 +92,12 @@
     "portwatch": "observed",
     "status": "partial",
     "model": "qwen2.5:1.5b",
-    "reviewed": 2,
+    "reviewed": 1,
     "eligibleForModel": 3,
     "screened": 14,
     "errors": [
-      "sugar: ValueError"
+      "sugar: ValueError",
+      "fertilizer: ValueError"
     ],
     "note": "No AI rationale is used as standalone evidence or eligibility for Command Center."
   },
@@ -109,7 +110,7 @@
     "inventoryFeeds": 5,
     "dataGaps": 2,
     "commandEligible": 0,
-    "modelReviewed": 2
+    "modelReviewed": 1
   },
   "forecasts": [
     {
@@ -184,17 +185,17 @@
           "title": "U.S. total motor gasoline stocks",
           "publisher": "EIA Weekly Petroleum Status Report, Table 5",
           "url": "https://www.eia.gov/petroleum/supply/weekly/",
-          "period": "2026-11-20",
-          "changePct": 0.8,
-          "changeYearPct": 3.7,
-          "value": 217.682,
+          "period": "2026-11-27",
+          "changePct": 0.5,
+          "changeYearPct": 2.1,
+          "value": 218.82,
           "unit": "million barrels",
           "scope": "United States; wholesale motor gasoline inventories"
         }
       ],
       "modelAssessment": {
         "decision": "investigate",
-        "rationale": "The evidence suggests a significant price spike and a decrease in vessel traffic, which could indicate a potential shortage of transport fuels. The combination of input price changes, changes in transit data, and inventory levels warrants further investigation to confirm the situation.",
+        "rationale": "The observed price spike and reduced vessel traffic suggest a potential shortage of transport fuels. The cross-source-watch signal and the significant changes in price and vessel traffic warrant further investigation into the inventory levels and potential stockouts.",
         "sourceEvidenceIds": [
           "https://www.worldbank.org/en/research/commodity-markets",
           "https://portwatch.imf.org/",
@@ -290,7 +291,7 @@
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
       "coverage": "two-channel",
-      "modelReviewed": true,
+      "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
       "countryScope": "global-input-proxy; destination markets unknown",
@@ -349,17 +350,7 @@
           "recentDays": 7,
           "baselineDays": 7
         }
-      ],
-      "modelAssessment": {
-        "decision": "investigate",
-        "rationale": "The observed price spike and reduced vessel transit times suggest a potential shortage of agricultural fertilizers. While the evidence is not conclusive, the combination of price changes and transit delays warrants further investigation to confirm the situation and ensure adequate stock levels.",
-        "sourceEvidenceIds": [
-          "https://www.worldbank.org/en/research/commodity-markets",
-          "https://www.worldbank.org/en/research/commodity-markets",
-          "https://portwatch.imf.org/",
-          "https://portwatch.imf.org/"
-        ]
-      }
+      ]
     },
     {
       "id": "appliances",
@@ -1200,5 +1191,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-02T03:31:15Z"
+  "reviewedAt": "2026-12-03T07:00:43Z"
 }
