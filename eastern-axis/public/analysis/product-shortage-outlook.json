@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T07:47:55Z",
-  "sourceCheckedAt": "2026-12-03T08:11:34Z",
+  "generatedAt": "2026-12-04T20:42:12Z",
+  "sourceCheckedAt": "2026-12-04T08:09:01Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-04T07:47:52Z",
+    "checkedAt": "2026-12-04T20:42:11Z",
     "directProducts": 1,
     "sectorRatios": [
       {
@@ -90,14 +90,13 @@
     "reviewGate": "A forecast cannot be promoted to Command Center without independently verified product-level inventories and human-approved evidence review",
     "probabilityCalibration": "unavailable",
     "portwatch": "observed",
-    "status": "unavailable",
-    "model": null,
-    "reviewed": 0,
+    "status": "partial",
+    "model": "qwen2.5:1.5b",
+    "reviewed": 1,
     "eligibleForModel": 3,
     "screened": 14,
     "errors": [
       "sugar: ValueError",
-      "fuel: ValueError",
       "fertilizer: ValueError"
     ],
     "note": "No AI rationale is used as standalone evidence or eligibility for Command Center."
@@ -111,7 +110,7 @@
     "inventoryFeeds": 5,
     "dataGaps": 2,
     "commandEligible": 0,
-    "modelReviewed": 0
+    "modelReviewed": 1
   },
   "forecasts": [
     {
@@ -201,7 +200,7 @@
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
       "coverage": "two-channel",
-      "modelReviewed": false,
+      "modelReviewed": true,
       "inventorySeriesAvailable": 1,
       "inventoryStockScreen": false,
       "countryScope": "global-input-proxy; destination markets unknown",
@@ -262,7 +261,17 @@
           "unit": "million barrels",
           "scope": "United States; wholesale motor gasoline inventories"
         }
-      ]
+      ],
+      "modelAssessment": {
+        "decision": "investigate",
+        "rationale": "The evidence suggests a significant decrease in the volume of transport fuels, which could indicate a potential shortage. The price spike and reduced vessel traffic are concerning indicators that warrant further investigation into the inventory levels and potential stockouts.",
+        "sourceEvidenceIds": [
+          "https://www.worldbank.org/en/research/commodity-markets",
+          "https://portwatch.imf.org/",
+          "https://portwatch.imf.org/",
+          "https://www.eia.gov/petroleum/supply/weekly/"
+        ]
+      }
     },
     {
       "id": "fertilizer",
@@ -1182,5 +1191,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-04T07:49:12Z"
+  "reviewedAt": "2026-12-04T20:43:47Z"
 }
