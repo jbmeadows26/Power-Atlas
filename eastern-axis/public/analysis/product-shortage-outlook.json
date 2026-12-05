@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T07:29:24Z",
-  "sourceCheckedAt": "2026-12-04T21:10:13Z",
+  "generatedAt": "2026-12-05T08:23:44Z",
+  "sourceCheckedAt": "2026-12-05T08:23:20Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-05T07:29:24Z",
+    "checkedAt": "2026-12-05T08:23:43Z",
     "directProducts": 1,
     "sectorRatios": [
       {
@@ -92,10 +92,11 @@
     "portwatch": "observed",
     "status": "partial",
     "model": "qwen2.5:1.5b",
-    "reviewed": 2,
+    "reviewed": 1,
     "eligibleForModel": 3,
     "screened": 14,
     "errors": [
+      "fuel: ValueError",
       "fertilizer: ValueError"
     ],
     "note": "No AI rationale is used as standalone evidence or eligibility for Command Center."
@@ -109,7 +110,7 @@
     "inventoryFeeds": 5,
     "dataGaps": 2,
     "commandEligible": 0,
-    "modelReviewed": 2
+    "modelReviewed": 1
   },
   "forecasts": [
     {
@@ -182,7 +183,7 @@
       ],
       "modelAssessment": {
         "decision": "investigate",
-        "rationale": "The observed price change and reduced vessel traffic suggest a potential shortage of sugar-containing foods. Given the low score and the lack of inventory stock screening, further investigation is warranted to confirm the situation and take appropriate action.",
+        "rationale": "The observed input price decrease and reduced corridor transit activity suggest a potential shortage of sugar-containing foods. Given the low score and the lack of inventory stock screening, further investigation is warranted to confirm the situation and take appropriate measures.",
         "sourceEvidenceIds": [
           "https://www.fao.org/worldfoodsituation/foodpricesindex",
           "https://portwatch.imf.org/",
@@ -208,7 +209,7 @@
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
       "coverage": "two-channel",
-      "modelReviewed": true,
+      "modelReviewed": false,
       "inventorySeriesAvailable": 1,
       "inventoryStockScreen": false,
       "countryScope": "global-input-proxy; destination markets unknown",
@@ -269,17 +270,7 @@
           "unit": "million barrels",
           "scope": "United States; wholesale motor gasoline inventories"
         }
-      ],
-      "modelAssessment": {
-        "decision": "investigate",
-        "rationale": "The evidence suggests a significant decrease in the volume of transport fuels, which could indicate a potential shortage. The price spike and reduced vessel traffic are concerning indicators that warrant further investigation into the inventory levels and potential stockouts.",
-        "sourceEvidenceIds": [
-          "https://www.worldbank.org/en/research/commodity-markets",
-          "https://portwatch.imf.org/",
-          "https://portwatch.imf.org/",
-          "https://www.eia.gov/petroleum/supply/weekly/"
-        ]
-      }
+      ]
     },
     {
       "id": "fertilizer",
@@ -1199,5 +1190,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-05T07:30:55Z"
+  "reviewedAt": "2026-12-05T08:25:08Z"
 }
