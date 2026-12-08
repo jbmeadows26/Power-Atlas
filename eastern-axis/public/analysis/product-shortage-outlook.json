@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T02:33:36Z",
+  "generatedAt": "2026-12-08T18:06:37Z",
   "sourceCheckedAt": "2026-12-08T02:33:01Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-08T02:33:36Z",
+    "checkedAt": "2026-12-08T18:06:37Z",
     "directProducts": 1,
     "sectorRatios": [
       {
@@ -96,7 +96,7 @@
     "eligibleForModel": 3,
     "screened": 14,
     "errors": [
-      "fertilizer: ValueError"
+      "bread: ValueError"
     ],
     "note": "No AI rationale is used as standalone evidence or eligibility for Command Center."
   },
@@ -164,8 +164,8 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -174,15 +174,15 @@
           "title": "Panama",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.6,
+          "period": "2026-12-06",
+          "changePct": 3.2,
           "recentDays": 7,
           "baselineDays": 7
         }
       ],
       "modelAssessment": {
         "decision": "investigate",
-        "rationale": "The observed price change and reduced vessel traffic suggest a potential shortage of sugar-containing foods. Given the low score and the lack of inventory stock screening, further investigation is warranted to confirm the situation and take appropriate action.",
+        "rationale": "The evidence of a significant price decrease and an increase in vessel traffic suggests a potential shortage. Given the low score and the lack of inventory stock screening, further investigation is warranted to confirm the situation.",
         "sourceEvidenceIds": [
           "https://www.fao.org/worldfoodsituation/foodpricesindex",
           "https://portwatch.imf.org/",
@@ -191,100 +191,9 @@
       }
     },
     {
-      "id": "fuel",
-      "product": "Transport fuels",
-      "category": "Energy",
-      "status": "transit-watch",
-      "intelligenceClassification": "Scenario",
-      "forecastStatus": "withheld",
-      "forecastMessage": "Forecast withheld — insufficient evidence.",
-      "forecastWithheldReason": "No validated product-level prediction target, historical outcome evaluation or calibrated uncertainty is available; this output is a conditional pressure screen.",
-      "methodologyVersion": "shortage-pressure-screen-v1",
-      "predictedOutcome": null,
-      "uncertainty": null,
-      "screenScore": 31,
-      "scoreType": "uncalibrated-triage-not-probability",
-      "planningWindow": "0–90 days",
-      "horizonType": "planning-scenario-not-predicted-onset",
-      "confidence": "limited",
-      "coverage": "two-channel",
-      "modelReviewed": true,
-      "inventorySeriesAvailable": 1,
-      "inventoryStockScreen": false,
-      "countryScope": "global-input-proxy; destination markets unknown",
-      "confirmedShortage": false,
-      "commandEligible": false,
-      "summary": "Early input or routing pressure warrants monitoring; no product-level shortage is established.",
-      "signal": "1 strained transit corridors",
-      "inputSeriesAvailable": 1,
-      "inputSeriesExpected": 1,
-      "routeSeriesAvailable": 2,
-      "routeSeriesExpected": 2,
-      "missingEvidence": [
-        "Product-specific inventory/stockout observations",
-        "Orders, demand and manufacturing capacity",
-        "Verified shipment origin, cargo and destination",
-        "Importer-level supply dependence"
-      ],
-      "evidence": [
-        {
-          "kind": "input-price",
-          "title": "Brent crude oil",
-          "publisher": "World Bank Pink Sheet",
-          "url": "https://www.worldbank.org/en/research/commodity-markets",
-          "period": "2026-11",
-          "changePct": -23.8,
-          "baselinePremiumPct": 8.1,
-          "momentumPct": 29.8
-        },
-        {
-          "kind": "corridor-transit",
-          "title": "Hormuz",
-          "publisher": "IMF PortWatch (AIS-derived)",
-          "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -36.8,
-          "recentDays": 7,
-          "baselineDays": 7
-        },
-        {
-          "kind": "corridor-transit",
-          "title": "Suez",
-          "publisher": "IMF PortWatch (AIS-derived)",
-          "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
-          "recentDays": 7,
-          "baselineDays": 7
-        },
-        {
-          "kind": "direct-inventory",
-          "title": "U.S. total motor gasoline stocks",
-          "publisher": "EIA Weekly Petroleum Status Report, Table 5",
-          "url": "https://www.eia.gov/petroleum/supply/weekly/",
-          "period": "2026-11-27",
-          "changePct": 0.5,
-          "changeYearPct": 2.1,
-          "value": 218.82,
-          "unit": "million barrels",
-          "scope": "United States; wholesale motor gasoline inventories"
-        }
-      ],
-      "modelAssessment": {
-        "decision": "investigate",
-        "rationale": "The evidence suggests a significant decrease in the volume of transport fuels, which could indicate a potential shortage. The price spike and reduced vessel traffic are concerning indicators that warrant further investigation into the inventory levels and potential stockouts.",
-        "sourceEvidenceIds": [
-          "https://www.worldbank.org/en/research/commodity-markets",
-          "https://portwatch.imf.org/",
-          "https://portwatch.imf.org/",
-          "https://www.eia.gov/petroleum/supply/weekly/"
-        ]
-      }
-    },
-    {
-      "id": "fertilizer",
-      "product": "Agricultural fertilizers",
-      "category": "Agriculture",
+      "id": "bread",
+      "product": "Wheat-based foods",
+      "category": "Food",
       "status": "transit-watch",
       "intelligenceClassification": "Scenario",
       "forecastStatus": "withheld",
@@ -320,31 +229,31 @@
       "evidence": [
         {
           "kind": "input-price",
-          "title": "Urea fertilizer",
+          "title": "US hard red winter wheat",
           "publisher": "World Bank Pink Sheet",
           "url": "https://www.worldbank.org/en/research/commodity-markets",
           "period": "2026-11",
-          "changePct": -1.3,
-          "baselinePremiumPct": -0.8,
-          "momentumPct": -0.1
+          "changePct": -11.4,
+          "baselinePremiumPct": -1.1,
+          "momentumPct": 2.1
         },
         {
           "kind": "input-price",
-          "title": "DAP fertilizer",
-          "publisher": "World Bank Pink Sheet",
-          "url": "https://www.worldbank.org/en/research/commodity-markets",
+          "title": "FAO Cereal Price Index",
+          "publisher": "FAO (Food and Agriculture Organization of the United Nations)",
+          "url": "https://www.fao.org/worldfoodsituation/foodpricesindex",
           "period": "2026-11",
-          "changePct": -2.9,
-          "baselinePremiumPct": 4.3,
-          "momentumPct": 1.1
+          "changePct": -2.7,
+          "baselinePremiumPct": 2.5,
+          "momentumPct": 3.6
         },
         {
           "kind": "corridor-transit",
-          "title": "Hormuz",
+          "title": "Bosporus",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -36.8,
+          "period": "2026-12-06",
+          "changePct": -18.1,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -353,10 +262,180 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
+        }
+      ]
+    },
+    {
+      "id": "maize",
+      "product": "Corn and animal feed",
+      "category": "Food",
+      "status": "transit-watch",
+      "intelligenceClassification": "Scenario",
+      "forecastStatus": "withheld",
+      "forecastMessage": "Forecast withheld — insufficient evidence.",
+      "forecastWithheldReason": "No validated product-level prediction target, historical outcome evaluation or calibrated uncertainty is available; this output is a conditional pressure screen.",
+      "methodologyVersion": "shortage-pressure-screen-v1",
+      "predictedOutcome": null,
+      "uncertainty": null,
+      "screenScore": 15,
+      "scoreType": "uncalibrated-triage-not-probability",
+      "planningWindow": "30–180 days",
+      "horizonType": "planning-scenario-not-predicted-onset",
+      "confidence": "limited",
+      "coverage": "two-channel",
+      "modelReviewed": true,
+      "inventorySeriesAvailable": 0,
+      "inventoryStockScreen": false,
+      "countryScope": "global-input-proxy; destination markets unknown",
+      "confirmedShortage": false,
+      "commandEligible": false,
+      "summary": "Early input or routing pressure warrants monitoring; no product-level shortage is established.",
+      "signal": "1 strained transit corridors",
+      "inputSeriesAvailable": 2,
+      "inputSeriesExpected": 2,
+      "routeSeriesAvailable": 2,
+      "routeSeriesExpected": 2,
+      "missingEvidence": [
+        "Product-specific inventory/stockout observations",
+        "Orders, demand and manufacturing capacity",
+        "Verified shipment origin, cargo and destination",
+        "Importer-level supply dependence"
+      ],
+      "evidence": [
+        {
+          "kind": "input-price",
+          "title": "Maize / corn",
+          "publisher": "World Bank Pink Sheet",
+          "url": "https://www.worldbank.org/en/research/commodity-markets",
+          "period": "2026-11",
+          "changePct": -3.9,
+          "baselinePremiumPct": -0.6,
+          "momentumPct": 5.9
+        },
+        {
+          "kind": "input-price",
+          "title": "FAO Cereal Price Index",
+          "publisher": "FAO (Food and Agriculture Organization of the United Nations)",
+          "url": "https://www.fao.org/worldfoodsituation/foodpricesindex",
+          "period": "2026-11",
+          "changePct": -2.7,
+          "baselinePremiumPct": 2.5,
+          "momentumPct": 3.6
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Panama",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-06",
+          "changePct": 3.2,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Bosporus",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-06",
+          "changePct": -18.1,
+          "recentDays": 7,
+          "baselineDays": 7
+        }
+      ],
+      "modelAssessment": {
+        "decision": "investigate",
+        "rationale": "The observed price changes and reduced transit data suggest a potential shortage. While the inventory stock screen is negative, the price and transit data indicate a significant shift in market conditions that warrants further investigation.",
+        "sourceEvidenceIds": [
+          "https://www.worldbank.org/en/research/commodity-markets",
+          "https://www.fao.org/worldfoodsituation/foodpricesindex",
+          "https://portwatch.imf.org/",
+          "https://portwatch.imf.org/"
+        ]
+      }
+    },
+    {
+      "id": "fuel",
+      "product": "Transport fuels",
+      "category": "Energy",
+      "status": "baseline",
+      "intelligenceClassification": "Scenario",
+      "forecastStatus": "withheld",
+      "forecastMessage": "Forecast withheld — insufficient evidence.",
+      "forecastWithheldReason": "No validated product-level prediction target, historical outcome evaluation or calibrated uncertainty is available; this output is a conditional pressure screen.",
+      "methodologyVersion": "shortage-pressure-screen-v1",
+      "predictedOutcome": null,
+      "uncertainty": null,
+      "screenScore": 16,
+      "scoreType": "uncalibrated-triage-not-probability",
+      "planningWindow": "0–90 days",
+      "horizonType": "planning-scenario-not-predicted-onset",
+      "confidence": "limited",
+      "coverage": "two-channel",
+      "modelReviewed": false,
+      "inventorySeriesAvailable": 1,
+      "inventoryStockScreen": false,
+      "countryScope": "global-input-proxy; destination markets unknown",
+      "confirmedShortage": false,
+      "commandEligible": false,
+      "summary": "Available input and transit screens do not establish elevated shortage pressure.",
+      "signal": "No verified simultaneous price/transit pressure",
+      "inputSeriesAvailable": 1,
+      "inputSeriesExpected": 1,
+      "routeSeriesAvailable": 2,
+      "routeSeriesExpected": 2,
+      "missingEvidence": [
+        "Product-specific inventory/stockout observations",
+        "Orders, demand and manufacturing capacity",
+        "Verified shipment origin, cargo and destination",
+        "Importer-level supply dependence"
+      ],
+      "evidence": [
+        {
+          "kind": "input-price",
+          "title": "Brent crude oil",
+          "publisher": "World Bank Pink Sheet",
+          "url": "https://www.worldbank.org/en/research/commodity-markets",
+          "period": "2026-11",
+          "changePct": -23.8,
+          "baselinePremiumPct": 8.1,
+          "momentumPct": 29.8
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Hormuz",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-06",
+          "changePct": 58.3,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-06",
+          "changePct": 12.9,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "direct-inventory",
+          "title": "U.S. total motor gasoline stocks",
+          "publisher": "EIA Weekly Petroleum Status Report, Table 5",
+          "url": "https://www.eia.gov/petroleum/supply/weekly/",
+          "period": "2026-11-27",
+          "changePct": 0.5,
+          "changeYearPct": 2.1,
+          "value": 218.82,
+          "unit": "million barrels",
+          "scope": "United States; wholesale motor gasoline inventories"
         }
       ]
     },
@@ -422,8 +501,8 @@
           "title": "Malacca",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.2,
+          "period": "2026-12-06",
+          "changePct": 2.3,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -432,8 +511,8 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -511,8 +590,8 @@
           "title": "Malacca",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.2,
+          "period": "2026-12-06",
+          "changePct": 2.3,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -521,8 +600,8 @@
           "title": "Panama",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.6,
+          "period": "2026-12-06",
+          "changePct": 3.2,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -590,8 +669,8 @@
           "title": "Malacca",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.2,
+          "period": "2026-12-06",
+          "changePct": 2.3,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -600,87 +679,8 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
-          "recentDays": 7,
-          "baselineDays": 7
-        }
-      ]
-    },
-    {
-      "id": "bread",
-      "product": "Wheat-based foods",
-      "category": "Food",
-      "status": "baseline",
-      "intelligenceClassification": "Scenario",
-      "forecastStatus": "withheld",
-      "forecastMessage": "Forecast withheld — insufficient evidence.",
-      "forecastWithheldReason": "No validated product-level prediction target, historical outcome evaluation or calibrated uncertainty is available; this output is a conditional pressure screen.",
-      "methodologyVersion": "shortage-pressure-screen-v1",
-      "predictedOutcome": null,
-      "uncertainty": null,
-      "screenScore": 0,
-      "scoreType": "uncalibrated-triage-not-probability",
-      "planningWindow": "30–180 days",
-      "horizonType": "planning-scenario-not-predicted-onset",
-      "confidence": "limited",
-      "coverage": "two-channel",
-      "modelReviewed": false,
-      "inventorySeriesAvailable": 0,
-      "inventoryStockScreen": false,
-      "countryScope": "global-input-proxy; destination markets unknown",
-      "confirmedShortage": false,
-      "commandEligible": false,
-      "summary": "Available input and transit screens do not establish elevated shortage pressure.",
-      "signal": "No verified simultaneous price/transit pressure",
-      "inputSeriesAvailable": 2,
-      "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 2,
-      "routeSeriesExpected": 2,
-      "missingEvidence": [
-        "Product-specific inventory/stockout observations",
-        "Orders, demand and manufacturing capacity",
-        "Verified shipment origin, cargo and destination",
-        "Importer-level supply dependence"
-      ],
-      "evidence": [
-        {
-          "kind": "input-price",
-          "title": "US hard red winter wheat",
-          "publisher": "World Bank Pink Sheet",
-          "url": "https://www.worldbank.org/en/research/commodity-markets",
-          "period": "2026-11",
-          "changePct": -11.4,
-          "baselinePremiumPct": -1.1,
-          "momentumPct": 2.1
-        },
-        {
-          "kind": "input-price",
-          "title": "FAO Cereal Price Index",
-          "publisher": "FAO (Food and Agriculture Organization of the United Nations)",
-          "url": "https://www.fao.org/worldfoodsituation/foodpricesindex",
-          "period": "2026-11",
-          "changePct": -2.7,
-          "baselinePremiumPct": 2.5,
-          "momentumPct": 3.6
-        },
-        {
-          "kind": "corridor-transit",
-          "title": "Bosporus",
-          "publisher": "IMF PortWatch (AIS-derived)",
-          "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -11.4,
-          "recentDays": 7,
-          "baselineDays": 7
-        },
-        {
-          "kind": "corridor-transit",
-          "title": "Suez",
-          "publisher": "IMF PortWatch (AIS-derived)",
-          "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -748,8 +748,8 @@
           "title": "Malacca",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.2,
+          "period": "2026-12-06",
+          "changePct": 2.3,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -758,8 +758,8 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -817,8 +817,8 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -827,17 +827,17 @@
           "title": "Panama",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.6,
+          "period": "2026-12-06",
+          "changePct": 3.2,
           "recentDays": 7,
           "baselineDays": 7
         }
       ]
     },
     {
-      "id": "maize",
-      "product": "Corn and animal feed",
-      "category": "Food",
+      "id": "fertilizer",
+      "product": "Agricultural fertilizers",
+      "category": "Agriculture",
       "status": "baseline",
       "intelligenceClassification": "Scenario",
       "forecastStatus": "withheld",
@@ -873,41 +873,41 @@
       "evidence": [
         {
           "kind": "input-price",
-          "title": "Maize / corn",
+          "title": "Urea fertilizer",
           "publisher": "World Bank Pink Sheet",
           "url": "https://www.worldbank.org/en/research/commodity-markets",
           "period": "2026-11",
-          "changePct": -3.9,
-          "baselinePremiumPct": -0.6,
-          "momentumPct": 5.9
+          "changePct": -1.3,
+          "baselinePremiumPct": -0.8,
+          "momentumPct": -0.1
         },
         {
           "kind": "input-price",
-          "title": "FAO Cereal Price Index",
-          "publisher": "FAO (Food and Agriculture Organization of the United Nations)",
-          "url": "https://www.fao.org/worldfoodsituation/foodpricesindex",
+          "title": "DAP fertilizer",
+          "publisher": "World Bank Pink Sheet",
+          "url": "https://www.worldbank.org/en/research/commodity-markets",
           "period": "2026-11",
-          "changePct": -2.7,
-          "baselinePremiumPct": 2.5,
-          "momentumPct": 3.6
+          "changePct": -2.9,
+          "baselinePremiumPct": 4.3,
+          "momentumPct": 1.1
         },
         {
           "kind": "corridor-transit",
-          "title": "Panama",
+          "title": "Hormuz",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.6,
+          "period": "2026-12-06",
+          "changePct": 58.3,
           "recentDays": 7,
           "baselineDays": 7
         },
         {
           "kind": "corridor-transit",
-          "title": "Bosporus",
+          "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -11.4,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -975,8 +975,8 @@
           "title": "Panama",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.6,
+          "period": "2026-12-06",
+          "changePct": 3.2,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -985,8 +985,8 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -1054,8 +1054,8 @@
           "title": "Malacca",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.2,
+          "period": "2026-12-06",
+          "changePct": 2.3,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -1064,8 +1064,8 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -1113,8 +1113,8 @@
           "title": "Malacca",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.2,
+          "period": "2026-12-06",
+          "changePct": 2.3,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -1123,8 +1123,8 @@
           "title": "Suez",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -7.5,
+          "period": "2026-12-06",
+          "changePct": 12.9,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -1172,8 +1172,8 @@
           "title": "Taiwan",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -0.2,
+          "period": "2026-12-06",
+          "changePct": 5.3,
           "recentDays": 7,
           "baselineDays": 7
         },
@@ -1182,8 +1182,8 @@
           "title": "Malacca",
           "publisher": "IMF PortWatch (AIS-derived)",
           "url": "https://portwatch.imf.org/",
-          "period": "2026-11-29",
-          "changePct": -2.2,
+          "period": "2026-12-06",
+          "changePct": 2.3,
           "recentDays": 7,
           "baselineDays": 7
         }
@@ -1199,5 +1199,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-08T02:34:44Z"
+  "reviewedAt": "2026-12-08T18:07:45Z"
 }
