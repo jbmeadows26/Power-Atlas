@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:57:34Z",
-  "sourceCheckedAt": "2026-12-07T08:54:13Z",
+  "generatedAt": "2026-12-08T02:40:50Z",
+  "sourceCheckedAt": "2026-12-08T02:33:01Z",
   "model": {
     "status": "partial",
     "name": null,
@@ -9,10 +9,10 @@
   },
   "policy": "Command accepts only fresh, statistically exceptional same-scope metric movements corroborated by a separate publisher and reviewed by AI. Official local weather warnings stay in Early Warning regardless of headline severity. Other outliers remain monitored.",
   "summary": {
-    "observed": 52,
-    "screened": 7,
-    "reviewed": 5,
-    "monitoring": 52,
+    "observed": 66,
+    "screened": 23,
+    "reviewed": 20,
+    "monitoring": 66,
     "elevated": 0,
     "historyReady": 27
   },
@@ -24,21 +24,21 @@
       "group": "US",
       "source": "Federal Reserve Bank of New York",
       "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/sofr",
-      "observedAt": "2026-12-03",
-      "changePct": -1.504,
+      "observedAt": "2026-12-04",
+      "changePct": -0.509,
       "compareMode": "basis-points",
-      "changeBps": -6.0,
+      "changeBps": -2.0,
       "changePp": null,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 8,
-        "robustZ": -3.15,
-        "medianChange": 1.0,
-        "medianAbsoluteDeviation": 1.5
+        "robustZ": -0.84,
+        "medianChange": 0.5,
+        "medianAbsoluteDeviation": 2.0
       },
-      "anomalous": true,
+      "anomalous": false,
       "needsReview": false,
       "sector": null,
       "corroborated": false,
@@ -59,8 +59,8 @@
       "group": "US",
       "source": "Federal Reserve Bank of New York",
       "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/sofr",
-      "observedAt": "2026-12-03",
-      "changePct": -0.363,
+      "observedAt": "2026-12-04",
+      "changePct": -1.668,
       "compareMode": "percent",
       "changeBps": null,
       "changePp": null,
@@ -69,9 +69,9 @@
       "baseline": {
         "status": "assessable",
         "sampleSize": 8,
-        "robustZ": 0.37,
-        "medianChange": -0.553,
-        "medianAbsoluteDeviation": 0.351
+        "robustZ": -1.86,
+        "medianChange": -0.442,
+        "medianAbsoluteDeviation": 0.444
       },
       "anomalous": false,
       "needsReview": false,
@@ -219,9 +219,9 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The evidence provided is sourced from the World Bank Pink Sheet, which is a reputable source. However, the data shows a median change of -0.77, which is relatively small and within the median absolute deviation of 2.893. This suggests that the data is not significantly anomalous, but it is also not robust enough to be considered reliable. Therefore, the decision is to monitor the situation closely.",
-      "confidence": "low",
-      "modelReviewed": true,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
       "evidence": [
         "https://www.worldbank.org/en/research/commodity-markets"
       ],
@@ -779,7 +779,7 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The evidence provided is derived from an ADS-B system and is not confirmed as jamming. The anomaly is not corroborated and the source is not official. The evidence is limited and requires further investigation.",
+      "reason": "The GPSInterference.com source provides an ADS-B-derived estimate of a GNSS quality anomaly in the Taiwan Strait, with a robust Z-score of -2.93 and median change of -0.015. While this suggests a potential issue, the limited sample size and the negative robust Z-score indicate a low confidence in the anomaly. The source is not confirmed as jamming, and there is no robust corroboration. Therefore, the anomaly is monitored rather than elevated.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -954,9 +954,9 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "The evidence suggests a potential GNSS quality anomaly in East Asia, but the source is ADS-B-derived and not confirmed as jamming. Further investigation and monitoring are recommended to confirm the anomaly.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
         "https://gpsinterference.com/"
       ],
@@ -1031,7 +1031,7 @@
       "sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xvdqji",
       "observedAt": "2026-12-02T05:09:15Z",
       "screened": false,
-      "fresh": true,
+      "fresh": false,
       "baseline": {
         "status": "not-applicable",
         "sampleSize": 0,
@@ -1061,7 +1061,7 @@
       "sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xuzgkh",
       "observedAt": "2026-12-02T02:57:25Z",
       "screened": false,
-      "fresh": true,
+      "fresh": false,
       "baseline": {
         "status": "not-applicable",
         "sampleSize": 0,
@@ -1083,15 +1083,15 @@
       "severity": "Observed"
     },
     {
-      "id": "usgs-nn00927657",
+      "id": "cisa-kev-CVE-2026-145693",
       "kind": "event",
-      "title": "M 4.4 - 18 km SE of Silver Springs, Nevada",
+      "title": "Microsoft Exchange Server — CVE-2026-145693",
       "group": "global",
-      "source": "USGS Earthquake Hazards Program",
-      "sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00927657",
-      "observedAt": "2026-11-30T18:01:30Z",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "observedAt": "2026-12-07",
       "screened": false,
-      "fresh": false,
+      "fresh": true,
       "baseline": {
         "status": "not-applicable",
         "sampleSize": 0,
@@ -1106,41 +1106,11 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://earthquake.usgs.gov/earthquakes/eventpage/nn00927657"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "gate": "official-advisory-only",
       "officialAlert": false,
-      "severity": "Observed"
-    },
-    {
-      "id": "usgs-us6000uei4",
-      "kind": "event",
-      "title": "M 6.8 - 4 km ESE of Nueva Palestina, Mexico",
-      "group": "global",
-      "source": "USGS Earthquake Hazards Program",
-      "sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
-      "observedAt": "2026-11-30T13:36:01Z",
-      "screened": false,
-      "fresh": false,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": false,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Official event lead; significance is not established",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": false,
-      "severity": "Observed"
+      "severity": "Known exploited vulnerability"
     },
     {
       "id": "cisa-kev-CVE-2026-139934",
@@ -1563,43 +1533,13 @@
       "severity": "Known exploited vulnerability"
     },
     {
-      "id": "cisa-kev-CVE-2026-133324",
+      "id": "noaa-kp-2026-12-07T21:00",
       "kind": "event",
-      "title": "Mitel MiCollab — CVE-2026-133324",
-      "group": "global",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "observedAt": "2026-11-25",
-      "screened": false,
-      "fresh": false,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": false,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Official event lead; significance is not established",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": false,
-      "severity": "Known exploited vulnerability"
-    },
-    {
-      "id": "noaa-kp-2026-12-07T03:00",
-      "kind": "event",
-      "title": "Observed planetary geomagnetic Kp 3.0",
+      "title": "Observed planetary geomagnetic Kp 1.67",
       "group": "global",
       "source": "NOAA Space Weather Prediction Center",
       "sourceUrl": "https://www.swpc.noaa.gov/products/planetary-k-index",
-      "observedAt": "2026-12-07T03:00:00",
+      "observedAt": "2026-12-07T21:00:00",
       "screened": false,
       "fresh": true,
       "baseline": {
@@ -1623,13 +1563,13 @@
       "severity": "Observed"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-bdbc0572fb7c1ac9d812ed0572f422f02c2f32e3-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-6d5c27095de27144bd2669a3387a1d4ac7af946f-001-1",
       "kind": "advisory",
-      "title": "Special Marine Warning — Waters from Oregon Inlet to Cape Hatteras NC from 20 to 60 NM; Waters from Cape Hatteras to Ocracoke",
+      "title": "Flood Warning — Jackson, IN; Lawrence, IN; Washington, IN",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bdbc0572fb7c1ac9d812ed0572f422f02c2f32e3.001.1",
-      "observedAt": "2026-12-07T03:15:00-05:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6d5c27095de27144bd2669a3387a1d4ac7af946f.001.1",
+      "observedAt": "2026-12-07T20:59:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1646,20 +1586,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bdbc0572fb7c1ac9d812ed0572f422f02c2f32e3.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6d5c27095de27144bd2669a3387a1d4ac7af946f.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-0822872b18775e08350dba65e1c955124846db31-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-0f6e4125052c95c12daa5c14ef583cc42f3c1c0a-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Municipality of Skagway",
+      "title": "Red Flag Warning — Maui Leeward West; Maui Central Valley South",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0822872b18775e08350dba65e1c955124846db31.001.1",
-      "observedAt": "2026-12-06T22:58:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0f6e4125052c95c12daa5c14ef583cc42f3c1c0a.001.1",
+      "observedAt": "2026-12-07T15:50:00-10:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1676,20 +1616,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0822872b18775e08350dba65e1c955124846db31.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0f6e4125052c95c12daa5c14ef583cc42f3c1c0a.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-6e2e48cb7c122c48d57221aa6609ae7150eade60-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-6e37d886ebc69b697f47c15e7eac61b7cc24fba1-001-1",
       "kind": "advisory",
-      "title": "Flood Warning — DeKalb, AL",
+      "title": "Flood Warning — Lowndes, MS; Monroe, MS",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6e2e48cb7c122c48d57221aa6609ae7150eade60.001.1",
-      "observedAt": "2026-12-07T01:50:00-06:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6e37d886ebc69b697f47c15e7eac61b7cc24fba1.001.1",
+      "observedAt": "2026-12-07T19:24:00-06:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1706,7 +1646,487 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6e2e48cb7c122c48d57221aa6609ae7150eade60.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6e37d886ebc69b697f47c15e7eac61b7cc24fba1.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-a70d0314f25dcb7a0ac4a2b57e01610a57343d56-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Seminole, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a70d0314f25dcb7a0ac4a2b57e01610a57343d56.001.1",
+      "observedAt": "2026-12-07T20:23:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a70d0314f25dcb7a0ac4a2b57e01610a57343d56.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-686ed890d25c068563dde4f4f601c89d7d4fdafd-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Lake, FL; Volusia, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.686ed890d25c068563dde4f4f601c89d7d4fdafd.001.1",
+      "observedAt": "2026-12-07T20:20:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.686ed890d25c068563dde4f4f601c89d7d4fdafd.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-798c586f17848f9cc0e4471509295a5c9c307d3f-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Seminole, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.798c586f17848f9cc0e4471509295a5c9c307d3f.001.1",
+      "observedAt": "2026-12-07T20:18:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.798c586f17848f9cc0e4471509295a5c9c307d3f.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-21a4fe7acfb8e8caac72a6991dbeb6b56c1ddc5e-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Brevard, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.21a4fe7acfb8e8caac72a6991dbeb6b56c1ddc5e.001.1",
+      "observedAt": "2026-12-07T20:15:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.21a4fe7acfb8e8caac72a6991dbeb6b56c1ddc5e.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-bd39af5f04894cbb84e53394d774b269fbf83dd0-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Lake, FL; Volusia, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd39af5f04894cbb84e53394d774b269fbf83dd0.001.1",
+      "observedAt": "2026-12-07T20:12:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd39af5f04894cbb84e53394d774b269fbf83dd0.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-827abf6e79a47a4d563c5a673dcea9fd1da54762-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Whitfield, GA",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.827abf6e79a47a4d563c5a673dcea9fd1da54762.001.1",
+      "observedAt": "2026-12-07T20:02:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.827abf6e79a47a4d563c5a673dcea9fd1da54762.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-a1fa0548330c39dbada0b669366e6732b1f716eb-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Henderson, NC; Transylvania, NC",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a1fa0548330c39dbada0b669366e6732b1f716eb.001.1",
+      "observedAt": "2026-12-07T19:58:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a1fa0548330c39dbada0b669366e6732b1f716eb.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c092eb4a84096f9ecd412ab250b66519ab0139dc-017-1",
+      "kind": "advisory",
+      "title": "Heavy Freezing Spray Warning — Sledge Island to Wales greater than 15 NM",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.017.1",
+      "observedAt": "2026-12-07T15:49:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.017.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c092eb4a84096f9ecd412ab250b66519ab0139dc-012-1",
+      "kind": "advisory",
+      "title": "Heavy Freezing Spray Warning — North Side of Saint Lawrence Island out to 15 NM",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.012.1",
+      "observedAt": "2026-12-07T15:49:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.012.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c092eb4a84096f9ecd412ab250b66519ab0139dc-010-1",
+      "kind": "advisory",
+      "title": "Heavy Freezing Spray Warning — Cape Krusenstern to Cape Thompson out to 15 NM",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.010.1",
+      "observedAt": "2026-12-07T15:49:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.010.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c092eb4a84096f9ecd412ab250b66519ab0139dc-005-1",
+      "kind": "advisory",
+      "title": "Heavy Freezing Spray Warning — Moses Point to Sledge Island out to 15 NM",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.005.1",
+      "observedAt": "2026-12-07T15:49:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.005.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c092eb4a84096f9ecd412ab250b66519ab0139dc-001-1",
+      "kind": "advisory",
+      "title": "Heavy Freezing Spray Warning — Etolin Strait to Dall Point out to 15 NM",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.001.1",
+      "observedAt": "2026-12-07T15:49:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c092eb4a84096f9ecd412ab250b66519ab0139dc-006-1",
+      "kind": "advisory",
+      "title": "Heavy Freezing Spray Warning — Sledge Island to Wales out to 15 NM",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.006.1",
+      "observedAt": "2026-12-07T15:49:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.006.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c092eb4a84096f9ecd412ab250b66519ab0139dc-019-1",
+      "kind": "advisory",
+      "title": "Heavy Freezing Spray Warning — Wales to Cape Thompson greater than 15 NM",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.019.1",
+      "observedAt": "2026-12-07T15:49:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c092eb4a84096f9ecd412ab250b66519ab0139dc.019.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-70d23d8511fd2f24555b3e573de6888cae6a5b08-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Brunswick, VA; Greensville, VA",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.70d23d8511fd2f24555b3e573de6888cae6a5b08.001.1",
+      "observedAt": "2026-12-07T19:30:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.70d23d8511fd2f24555b3e573de6888cae6a5b08.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-64bafa9ae1f4677241936b269205c148164859a4-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Vernon, MO",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.64bafa9ae1f4677241936b269205c148164859a4.001.1",
+      "observedAt": "2026-12-07T18:20:00-06:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.64bafa9ae1f4677241936b269205c148164859a4.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
