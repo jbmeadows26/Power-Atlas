@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T15:50:09Z",
-  "sourceCheckedAt": "2026-12-11T15:43:41Z",
+  "generatedAt": "2026-12-12T10:00:42Z",
+  "sourceCheckedAt": "2026-12-12T09:54:53Z",
   "model": {
     "status": "partial",
     "name": null,
@@ -9,10 +9,10 @@
   },
   "policy": "Command accepts only fresh, statistically exceptional same-scope metric movements corroborated by a separate publisher and reviewed by AI. Official local weather warnings stay in Early Warning regardless of headline severity. Other outliers remain monitored.",
   "summary": {
-    "observed": 58,
+    "observed": 56,
     "screened": 17,
-    "reviewed": 16,
-    "monitoring": 58,
+    "reviewed": 15,
+    "monitoring": 56,
     "elevated": 0,
     "historyReady": 27
   },
@@ -689,54 +689,19 @@
       "group": "global",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-10",
-      "changePct": 4.365,
+      "observedAt": "2026-12-11",
+      "changePct": -0.988,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 0.44,
+      "changePp": -0.1,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 0.92,
-        "medianChange": -0.007,
-        "medianAbsoluteDeviation": 0.328
-      },
-      "anomalous": false,
-      "needsReview": false,
-      "sector": null,
-      "corroborated": false,
-      "direction": 1,
-      "status": "monitor",
-      "reason": "Movement below review threshold",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://gpsinterference.com/"
-      ],
-      "gate": "historical-anomaly-needs-independent-corroboration"
-    },
-    {
-      "id": "gps-accuracy-united-states",
-      "kind": "metric",
-      "title": "United States aviation GNSS quality anomaly",
-      "group": "US",
-      "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
-      "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-10",
-      "changePct": -9.614,
-      "compareMode": "percentage-points",
-      "changeBps": null,
-      "changePp": -0.68,
-      "screened": false,
-      "fresh": true,
-      "baseline": {
-        "status": "assessable",
-        "sampleSize": 38,
-        "robustZ": -0.57,
-        "medianChange": -0.004,
-        "medianAbsoluteDeviation": 0.802
+        "robustZ": -0.22,
+        "medianChange": 0.022,
+        "medianAbsoluteDeviation": 0.382
       },
       "anomalous": false,
       "needsReview": false,
@@ -753,60 +718,25 @@
       "gate": "historical-anomaly-needs-independent-corroboration"
     },
     {
-      "id": "gps-accuracy-taiwan-strait",
+      "id": "gps-accuracy-united-states",
       "kind": "metric",
-      "title": "Taiwan Strait aviation GNSS quality anomaly",
-      "group": "regional:taiwan-strait",
+      "title": "United States aviation GNSS quality anomaly",
+      "group": "US",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-10",
-      "changePct": 127.744,
+      "observedAt": "2026-12-11",
+      "changePct": 0.119,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 24.63,
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "assessable",
-        "sampleSize": 38,
-        "robustZ": 2.88,
-        "medianChange": -0.015,
-        "medianAbsoluteDeviation": 5.779
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "sector": null,
-      "corroborated": false,
-      "direction": 1,
-      "status": "monitor",
-      "reason": "The GPSInterference.com source provides an ADS-B-derived estimate of a GNSS quality anomaly in the Taiwan Strait, with a robust Z-score of 2.88 and a median change of -0.015. While this anomaly is noteworthy, it is not confirmed as jamming, and the sample size is relatively small (38 observations). The limited evidence and the lack of corroboration make it difficult to infer a significant strategic anomaly. Therefore, the decision is to monitor this observation for further developments.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://gpsinterference.com/"
-      ],
-      "gate": "historical-anomaly-needs-independent-corroboration"
-    },
-    {
-      "id": "gps-accuracy-persian-gulf",
-      "kind": "metric",
-      "title": "Persian Gulf aviation GNSS quality anomaly",
-      "group": "regional:persian-gulf",
-      "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
-      "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-10",
-      "changePct": 1.979,
-      "compareMode": "percentage-points",
-      "changeBps": null,
-      "changePp": 1.78,
+      "changePp": 0.01,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 0.14,
-        "medianChange": 0.287,
-        "medianAbsoluteDeviation": 7.411
+        "robustZ": 0.01,
+        "medianChange": -0.004,
+        "medianAbsoluteDeviation": 0.802
       },
       "anomalous": false,
       "needsReview": false,
@@ -823,25 +753,95 @@
       "gate": "historical-anomaly-needs-independent-corroboration"
     },
     {
+      "id": "gps-accuracy-taiwan-strait",
+      "kind": "metric",
+      "title": "Taiwan Strait aviation GNSS quality anomaly",
+      "group": "regional:taiwan-strait",
+      "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
+      "sourceUrl": "https://gpsinterference.com/",
+      "observedAt": "2026-12-11",
+      "changePct": -14.926,
+      "compareMode": "percentage-points",
+      "changeBps": null,
+      "changePp": -6.55,
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "assessable",
+        "sampleSize": 38,
+        "robustZ": -0.71,
+        "medianChange": -0.015,
+        "medianAbsoluteDeviation": 6.247
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "sector": null,
+      "corroborated": false,
+      "direction": -1,
+      "status": "monitor",
+      "reason": "The GPS accuracy anomaly in the Taiwan Strait is a regional issue that has been observed multiple times. The low robust Z score (-0.71) and median change (-0.015) indicate that the anomaly is not significant. The lack of corroboration and official alert further reduce the confidence in this anomaly. The evidence is limited and does not provide robust evidence for a strategic anomaly.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://gpsinterference.com/"
+      ],
+      "gate": "historical-anomaly-needs-independent-corroboration"
+    },
+    {
+      "id": "gps-accuracy-persian-gulf",
+      "kind": "metric",
+      "title": "Persian Gulf aviation GNSS quality anomaly",
+      "group": "regional:persian-gulf",
+      "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
+      "sourceUrl": "https://gpsinterference.com/",
+      "observedAt": "2026-12-11",
+      "changePct": -16.818,
+      "compareMode": "percentage-points",
+      "changeBps": null,
+      "changePp": -15.42,
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "assessable",
+        "sampleSize": 38,
+        "robustZ": -1.55,
+        "medianChange": 0.738,
+        "medianAbsoluteDeviation": 7.014
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "sector": null,
+      "corroborated": false,
+      "direction": -1,
+      "status": "monitor",
+      "reason": "The GPSInterference.com source provides an ADS-B-derived estimate of a GNSS quality anomaly in the Persian Gulf region. While the anomaly is not confirmed as jamming, the low robust Z score (-1.55) and median change (0.738) indicate a moderate anomaly. The lack of robust corroboration and official alert suggests this is a regional issue rather than a strategic anomaly. The evidence is not robust enough to elevate it to a severe advisory, hence the decision to monitor it.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://gpsinterference.com/"
+      ],
+      "gate": "historical-anomaly-needs-independent-corroboration"
+    },
+    {
       "id": "gps-accuracy-baltic-sea",
       "kind": "metric",
       "title": "Baltic Sea aviation GNSS quality anomaly",
       "group": "regional:baltic-sea",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-10",
-      "changePct": 5.93,
+      "observedAt": "2026-12-11",
+      "changePct": 7.361,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 1.29,
+      "changePp": 1.7,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 0.62,
-        "medianChange": 0.019,
-        "medianAbsoluteDeviation": 1.384
+        "robustZ": 0.82,
+        "medianChange": 0.075,
+        "medianAbsoluteDeviation": 1.345
       },
       "anomalous": false,
       "needsReview": false,
@@ -899,27 +899,27 @@
       "group": "regional:eastern-mediterranean",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-10",
-      "changePct": 161.299,
+      "observedAt": "2026-12-11",
+      "changePct": -39.483,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 25.59,
+      "changePp": -16.36,
       "screened": true,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 4.42,
+        "robustZ": -2.87,
         "medianChange": 0.164,
         "medianAbsoluteDeviation": 3.88
       },
-      "anomalous": true,
+      "anomalous": false,
       "needsReview": true,
       "sector": null,
       "corroborated": false,
-      "direction": 1,
+      "direction": -1,
       "status": "monitor",
-      "reason": "The evidence provided is based on an ADS-B-derived estimate and not confirmed jamming, which limits its reliability. Further investigation and monitoring are recommended to ensure the accuracy of GNSS quality in the Eastern Mediterranean region.",
+      "reason": "The GPSInterference.com source provides an ADS-B-derived estimate of GNSS quality anomaly in the Eastern Mediterranean. While the anomaly is not confirmed as jamming, the low robust Z score (-2.87) and median change (0.164) indicate a moderate anomaly. The sample size of 38 observations is relatively small, and the median absolute deviation of 3.88 suggests that the anomaly is not robustly confirmed. Therefore, the anomaly is monitored with low confidence.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -934,25 +934,25 @@
       "group": "regional:east-asia",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-10",
-      "changePct": 0.708,
+      "observedAt": "2026-12-11",
+      "changePct": -4.89,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 0.19,
+      "changePp": -1.34,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": -0.05,
-        "medianChange": 0.303,
-        "medianAbsoluteDeviation": 1.397
+        "robustZ": -0.76,
+        "medianChange": 0.247,
+        "medianAbsoluteDeviation": 1.414
       },
       "anomalous": false,
       "needsReview": false,
       "sector": null,
       "corroborated": false,
-      "direction": 1,
+      "direction": -1,
       "status": "monitor",
       "reason": "Movement below review threshold",
       "confidence": "unassessed",
@@ -1023,15 +1023,15 @@
       "severity": "Observed"
     },
     {
-      "id": "usgs-us6000ufsm",
+      "id": "cisa-kev-CVE-2026-140097",
       "kind": "event",
-      "title": "M 6.4 - Fiji region",
+      "title": "Vite Vite — CVE-2026-140097",
       "group": "global",
-      "source": "USGS Earthquake Hazards Program",
-      "sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm",
-      "observedAt": "2026-12-04T22:15:57Z",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "observedAt": "2026-12-11",
       "screened": false,
-      "fresh": false,
+      "fresh": true,
       "baseline": {
         "status": "not-applicable",
         "sampleSize": 0,
@@ -1046,11 +1046,11 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm"
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
       ],
       "gate": "official-advisory-only",
       "officialAlert": false,
-      "severity": "Observed"
+      "severity": "Known exploited vulnerability"
     },
     {
       "id": "cisa-kev-CVE-2026-136858",
@@ -1473,43 +1473,13 @@
       "severity": "Known exploited vulnerability"
     },
     {
-      "id": "cisa-kev-CVE-2026-87887",
-      "kind": "event",
-      "title": "Acronis Acronis Backup — CVE-2026-87887",
-      "group": "global",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "observedAt": "2026-12-03",
-      "screened": false,
-      "fresh": false,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": false,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Official event lead; significance is not established",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": false,
-      "severity": "Known exploited vulnerability"
-    },
-    {
-      "id": "noaa-kp-2026-12-11T12:00",
+      "id": "noaa-kp-2026-12-12T06:00",
       "kind": "event",
       "title": "Observed planetary geomagnetic Kp 2.33",
       "group": "global",
       "source": "NOAA Space Weather Prediction Center",
       "sourceUrl": "https://www.swpc.noaa.gov/products/planetary-k-index",
-      "observedAt": "2026-12-11T12:00:00",
+      "observedAt": "2026-12-12T06:00:00",
       "screened": false,
       "fresh": true,
       "baseline": {
@@ -1533,13 +1503,13 @@
       "severity": "Observed"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-e3449493aed008b30b33a5f390b804fa82e78f2a-002-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-29aaf8eba6e2cfde3c500b89177263512765a20c-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Cascades of Whatcom and Skagit Counties; Cascades of Snohomish and Northern King Counties",
+      "title": "Flood Watch — Mason, WA",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3449493aed008b30b33a5f390b804fa82e78f2a.002.1",
-      "observedAt": "2026-12-11T07:09:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29aaf8eba6e2cfde3c500b89177263512765a20c.001.1",
+      "observedAt": "2026-12-12T01:01:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1556,20 +1526,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3449493aed008b30b33a5f390b804fa82e78f2a.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29aaf8eba6e2cfde3c500b89177263512765a20c.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-e3449493aed008b30b33a5f390b804fa82e78f2a-003-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-c915cf4b114b91b834540e5de7d88b12b6c434d0-002-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Cascades of Pierce and Lewis Counties",
+      "title": "High Wind Watch — Central Laramie Range and Southwest Platte County",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3449493aed008b30b33a5f390b804fa82e78f2a.003.1",
-      "observedAt": "2026-12-11T07:09:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c915cf4b114b91b834540e5de7d88b12b6c434d0.002.1",
+      "observedAt": "2026-12-12T01:44:00-07:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1586,20 +1556,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3449493aed008b30b33a5f390b804fa82e78f2a.003.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c915cf4b114b91b834540e5de7d88b12b6c434d0.002.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4ca61d34344dc94722e197182957b34b1b9245c2-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-c915cf4b114b91b834540e5de7d88b12b6c434d0-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Turnagain Pass",
+      "title": "High Wind Watch — South Laramie Range; South Laramie Range Foothills",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4ca61d34344dc94722e197182957b34b1b9245c2.001.1",
-      "observedAt": "2026-12-11T05:46:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c915cf4b114b91b834540e5de7d88b12b6c434d0.001.1",
+      "observedAt": "2026-12-12T01:44:00-07:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1616,20 +1586,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4ca61d34344dc94722e197182957b34b1b9245c2.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c915cf4b114b91b834540e5de7d88b12b6c434d0.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4ca61d34344dc94722e197182957b34b1b9245c2-005-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-c915cf4b114b91b834540e5de7d88b12b6c434d0-003-1",
       "kind": "advisory",
-      "title": "Winter Storm Watch — NW Kenai Peninsula; Skilak Lake",
+      "title": "High Wind Watch — North Snowy Range Foothills",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4ca61d34344dc94722e197182957b34b1b9245c2.005.1",
-      "observedAt": "2026-12-11T05:46:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c915cf4b114b91b834540e5de7d88b12b6c434d0.003.1",
+      "observedAt": "2026-12-12T01:44:00-07:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1646,20 +1616,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4ca61d34344dc94722e197182957b34b1b9245c2.005.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c915cf4b114b91b834540e5de7d88b12b6c434d0.003.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4ca61d34344dc94722e197182957b34b1b9245c2-006-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-c915cf4b114b91b834540e5de7d88b12b6c434d0-001-2",
       "kind": "advisory",
-      "title": "Winter Storm Watch — Anchorage; Anchorage Hillside / Eagle River; Lower Matanuska Valley",
+      "title": "High Wind Warning — South Laramie Range; South Laramie Range Foothills",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4ca61d34344dc94722e197182957b34b1b9245c2.006.1",
-      "observedAt": "2026-12-11T05:46:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c915cf4b114b91b834540e5de7d88b12b6c434d0.001.2",
+      "observedAt": "2026-12-12T01:44:00-07:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1676,50 +1646,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4ca61d34344dc94722e197182957b34b1b9245c2.006.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c915cf4b114b91b834540e5de7d88b12b6c434d0.001.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-5b6d502991474080d9c3b15e1f63071348f0a9a3-003-3",
-      "kind": "advisory",
-      "title": "Storm Warning — Cape Decision to Cape Edgecumbe out to 15 NM",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.003.3",
-      "observedAt": "2026-12-11T05:32:00-09:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.003.3"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-5b6d502991474080d9c3b15e1f63071348f0a9a3-001-3",
+      "id": "nws-urn-oid-2-49-0-1-840-0-d6df68e454e2046111b28fbeed12b1b6af0ca690-001-2",
       "kind": "advisory",
       "title": "Storm Warning — Icy Cape to Cape Suckling out to 15 NM",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.001.3",
-      "observedAt": "2026-12-11T05:32:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.001.2",
+      "observedAt": "2026-12-11T23:42:00-09:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1732,24 +1672,24 @@
       "status": "monitor",
       "sector": null,
       "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.001.3"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.001.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-5b6d502991474080d9c3b15e1f63071348f0a9a3-002-3",
+      "id": "nws-urn-oid-2-49-0-1-840-0-d6df68e454e2046111b28fbeed12b1b6af0ca690-002-2",
       "kind": "advisory",
       "title": "Storm Warning — Icy Cape to Cape Suckling from 15 to 80 NM",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.002.3",
-      "observedAt": "2026-12-11T05:32:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.002.2",
+      "observedAt": "2026-12-11T23:42:00-09:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1766,80 +1706,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.002.3"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.002.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-5b6d502991474080d9c3b15e1f63071348f0a9a3-004-3",
-      "kind": "advisory",
-      "title": "Storm Warning — Cape Edgecumbe to Cape Spencer from 15 to 80 NM",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.004.3",
-      "observedAt": "2026-12-11T05:32:00-09:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.004.3"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-5b6d502991474080d9c3b15e1f63071348f0a9a3-014-2",
-      "kind": "advisory",
-      "title": "Storm Warning — Cape Spencer to Cape Fairweather from 15 to 85 NM; Cape Fairweather to Icy Cape from 15 to 80 NM",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.014.2",
-      "observedAt": "2026-12-11T05:32:00-09:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.014.2"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-5b6d502991474080d9c3b15e1f63071348f0a9a3-015-2",
+      "id": "nws-urn-oid-2-49-0-1-840-0-d6df68e454e2046111b28fbeed12b1b6af0ca690-005-2",
       "kind": "advisory",
       "title": "Storm Warning — Cape Spencer to Cape Fairweather out to 15 NM",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.015.2",
-      "observedAt": "2026-12-11T05:32:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.005.2",
+      "observedAt": "2026-12-11T23:42:00-09:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1856,20 +1736,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b6d502991474080d9c3b15e1f63071348f0a9a3.015.2"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.005.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-61928aae1f4a3f5b682dfc90f9e53f4297dcc890-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-d6df68e454e2046111b28fbeed12b1b6af0ca690-006-2",
       "kind": "advisory",
-      "title": "Winter Storm Warning — East Slopes of the Oregon Cascades",
+      "title": "Storm Warning — Clarence Strait",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.61928aae1f4a3f5b682dfc90f9e53f4297dcc890.001.1",
-      "observedAt": "2026-12-11T06:14:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.006.2",
+      "observedAt": "2026-12-11T23:42:00-09:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1886,7 +1766,67 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.61928aae1f4a3f5b682dfc90f9e53f4297dcc890.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.006.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-d6df68e454e2046111b28fbeed12b1b6af0ca690-013-1",
+      "kind": "advisory",
+      "title": "Storm Warning — Cape Spencer to Cape Fairweather from 15 to 85 NM; Cape Fairweather to Icy Cape from 15 to 80 NM",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.013.1",
+      "observedAt": "2026-12-11T23:42:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6df68e454e2046111b28fbeed12b1b6af0ca690.013.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-d796fabf4683047ddb840345ffddaeec63668f55-003-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Northeast Clark County; Las Vegas Valley",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d796fabf4683047ddb840345ffddaeec63668f55.003.1",
+      "observedAt": "2026-12-12T00:13:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d796fabf4683047ddb840345ffddaeec63668f55.003.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
