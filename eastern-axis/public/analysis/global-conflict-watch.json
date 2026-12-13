@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T04:51:32Z",
-  "status": "partial",
+  "generatedAt": "2026-12-13T22:10:18Z",
+  "status": "ok",
   "category": "Defense, Security & Cyber",
   "analyst": {
     "name": "Global Conflict & Hotspot Analyst",
     "model": null,
-    "modelStatus": "not-run",
+    "modelStatus": "unavailable",
     "reviewed": 0,
     "gate": "8 dated 28-day baselines + robust anomaly + fresh coded observations + 3 independent news publishers + bounded AI review",
     "commandEligible": 0,
@@ -14,10 +14,29 @@
   },
   "sources": {
     "ucdp": {
-      "status": "unavailable",
+      "status": "ok",
+      "rows": 19027,
+      "format": "two official downloadable CSV releases",
       "version": "26.0.10",
       "url": "https://ucdp.uu.se/downloads/",
-      "error": "URLError"
+      "releases": {
+        "jan-sep-2026": {
+          "rows": 16633,
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_01_26_09.csv",
+          "earliest": "2026-01-01",
+          "latest": "2026-09-30"
+        },
+        "oct-2026": {
+          "rows": 2394,
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "earliest": "2026-04-19",
+          "latest": "2026-10-31"
+        }
+      },
+      "earliest": "2026-01-01",
+      "latest": "2026-10-31",
+      "attribution": "UCDP Candidate Events, Hegre et al. (2020), CC BY 4.0",
+      "measurement": "Retrospectively coded candidate events, not current battlefield intelligence"
     },
     "rss": {
       "status": "ok",
@@ -31,19 +50,19 @@
         {
           "name": "BBC World",
           "status": "ok",
-          "articles": 31,
+          "articles": 29,
           "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
         },
         {
           "name": "Deutsche Welle",
           "status": "ok",
-          "articles": 13,
+          "articles": 12,
           "url": "https://rss.dw.com/xml/rss-en-world"
         },
         {
           "name": "CBC World",
           "status": "ok",
-          "articles": 19,
+          "articles": 20,
           "url": "https://www.cbc.ca/webfeed/rss/rss-world"
         }
       ],
@@ -58,11 +77,11 @@
     }
   },
   "measurement": {
-    "latestCodedEvent": null,
-    "firstCodedEvent": null,
-    "dataAgeDays": null,
-    "eventCount": 0,
-    "eventFresh": false,
+    "latestCodedEvent": "2026-10-31",
+    "firstCodedEvent": "2026-01-01",
+    "dataAgeDays": 43,
+    "eventCount": 19027,
+    "eventFresh": true,
     "worldwideCompleteness": "not asserted"
   },
   "summary": {
@@ -70,9 +89,9 @@
     "assessed": 0,
     "deteriorating": 0,
     "improving": 0,
-    "awaitingReview": 0,
-    "monitored": 0,
-    "coverageGaps": 20
+    "awaitingReview": 3,
+    "monitored": 17,
+    "coverageGaps": 0
   },
   "zones": [
     {
@@ -84,65 +103,79 @@
         "RU"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          270,
+          292,
+          267,
+          348,
+          403,
+          382,
+          264,
+          239
+        ],
+        "recent": 246,
+        "median": 281.0,
+        "robustZ": -0.8,
+        "changePct": -12.5,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
-        "articles": 4,
+        "articles": 3,
         "publishers": 3,
         "evidence": [
           {
-            "id": "rss-12",
-            "title": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
-            "date": "2026-12-12",
+            "id": "rss-20",
+            "title": "At scene of Kyiv car bomb attack that killed Ukrainian military chiefs",
+            "date": "2026-12-11",
             "publisher": "BBC World",
-            "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss"
+            "url": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss"
           },
           {
-            "id": "rss-7",
+            "id": "rss-10",
             "title": "EU's delayed budget showdown puts Ukraine support in 'limbo'",
             "date": "2026-12-11",
             "publisher": "Deutsche Welle",
             "url": "https://www.dw.com/en/eu-s-delayed-budget-showdown-puts-ukraine-support-in-limbo/a-80202489?maca=en-rss-en-world-4025-xml-mrss"
           },
           {
-            "id": "rss-12",
+            "id": "rss-16",
             "title": "Car bomb in central Kyiv kills senior Ukrainian military commander and 3 others",
             "date": "2026-12-11",
             "publisher": "CBC World",
             "url": "https://www.cbc.ca/news/world/car-bombing-ukraine-9.7457252?cmp=rss"
-          },
-          {
-            "id": "rss-22",
-            "title": "At scene of Kyiv car bomb attack that killed Ukrainian military chiefs",
-            "date": "2026-12-11",
-            "publisher": "BBC World",
-            "url": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss"
           }
         ],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of Russia (Soviet Union)",
+        "Government of Ukraine",
+        "IS",
+        "Black Spark"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "gaza",
@@ -153,58 +186,60 @@
         "PS"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          51,
+          66,
+          66,
+          72,
+          70,
+          81,
+          55,
+          91
+        ],
+        "recent": 100,
+        "median": 68.0,
+        "robustZ": 2.54,
+        "changePct": 47.1,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
-        "articles": 5,
-        "publishers": 3,
+        "articles": 4,
+        "publishers": 2,
         "evidence": [
           {
-            "id": "rss-7",
+            "id": "rss-14",
             "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
             "date": "2026-12-12",
             "publisher": "BBC World",
             "url": "https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss"
           },
           {
-            "id": "rss-1",
+            "id": "rss-4",
             "title": "In Gaza, Morocco balances ties with Israel and aid for Palestinians",
             "date": "2026-12-12",
             "publisher": "Deutsche Welle",
             "url": "https://www.dw.com/en/in-gaza-morocco-balances-ties-with-israel-and-aid-for-palestinians/a-80200219?maca=en-rss-en-world-4025-xml-mrss"
           },
           {
-            "id": "rss-18",
-            "title": "'Our entire country is gone': Palestinian father, 4 children survive building collapse",
-            "date": "2026-12-10",
-            "publisher": "CBC World",
-            "url": "https://www.cbc.ca/news/world/gaza-building-collapses-kills-three-bad-weather-9.7456330?cmp=rss"
-          },
-          {
-            "id": "rss-8",
+            "id": "rss-11",
             "title": "How strong is Hamas in Gaza after years of war?",
             "date": "2026-12-11",
             "publisher": "Deutsche Welle",
             "url": "https://www.dw.com/en/how-strong-is-hamas-in-gaza-after-years-of-war/a-80191879?maca=en-rss-en-world-4025-xml-mrss"
           },
           {
-            "id": "rss-25",
+            "id": "rss-23",
             "title": "Watch: Eisenkot is Israel's new PM, so what now for Netanyahu?",
             "date": "2026-12-10",
             "publisher": "BBC World",
@@ -213,12 +248,25 @@
         ],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of Israel",
+        "Hamas",
+        "PIJ",
+        "Government of Iran",
+        "Government of Israel, Government of United States of America"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "sudan",
@@ -228,23 +276,32 @@
         "SD"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          46,
+          55,
+          51,
+          66,
+          35,
+          39,
+          40,
+          51
+        ],
+        "recent": 54,
+        "median": 48.5,
+        "robustZ": 0.49,
+        "changePct": 11.3,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -252,12 +309,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "SFA",
+        "Government of Sudan",
+        "Civilians",
+        "Salamat Baggara",
+        "Nuer"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "myanmar",
@@ -267,30 +337,39 @@
         "MM"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          49,
+          26,
+          56,
+          37,
+          35,
+          38,
+          48,
+          53
+        ],
+        "recent": 41,
+        "median": 43.0,
+        "robustZ": -0.19,
+        "changePct": -4.7,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 1,
         "publishers": 1,
         "evidence": [
           {
-            "id": "rss-9",
+            "id": "rss-12",
             "title": "Myanmar genocide ruling exposes limits of international law",
             "date": "2026-12-11",
             "publisher": "Deutsche Welle",
@@ -299,12 +378,25 @@
         ],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of Myanmar (Burma)",
+        "SCEF",
+        "ULA",
+        "CPU",
+        "Civilians"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "congo",
@@ -314,23 +406,32 @@
         "CD"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          42,
+          43,
+          65,
+          80,
+          43,
+          59,
+          47,
+          45
+        ],
+        "recent": 65,
+        "median": 46.0,
+        "robustZ": 2.77,
+        "changePct": 41.3,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -338,12 +439,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of DR Congo (Zaire)",
+        "Civilians",
+        "CRP",
+        "FRN",
+        "VDP"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "yemen",
@@ -353,30 +467,39 @@
         "YE"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "review",
+      "direction": "deteriorating",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          27,
+          26,
+          31,
+          29,
+          14,
+          74,
+          120,
+          234
+        ],
+        "recent": 226,
+        "median": 30.0,
+        "robustZ": 13.22,
+        "changePct": 653.3,
+        "direction": "deteriorating"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 1,
         "publishers": 1,
         "evidence": [
           {
-            "id": "rss-3",
+            "id": "rss-7",
             "title": "Why Saudi Arabia is struggling to stop Houthi drones from hitting Riyadh's skyline",
             "date": "2026-12-12",
             "publisher": "CBC World",
@@ -385,12 +508,25 @@
         ],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Forces of the Presidential Leadership Council",
+        "Government of Yemen (North Yemen)",
+        "AQAP",
+        "Civilians",
+        "Khawlan Al-Tiyal"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Coded violence outside this theater's 8-window baseline; needs independent review.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "syria",
@@ -400,23 +536,32 @@
         "SY"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "review",
+      "direction": "deteriorating",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          46,
+          41,
+          29,
+          40,
+          53,
+          47,
+          40,
+          12
+        ],
+        "recent": 88,
+        "median": 40.5,
+        "robustZ": 5.34,
+        "changePct": 117.3,
+        "direction": "deteriorating"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -424,12 +569,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "XXX652",
+        "Civilians",
+        "Government of Syria",
+        "SDF",
+        "National Guard"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Coded violence outside this theater's 8-window baseline; needs independent review.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "somalia",
@@ -439,23 +597,32 @@
         "SO"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          38,
+          26,
+          25,
+          29,
+          33,
+          37,
+          36,
+          20
+        ],
+        "recent": 19,
+        "median": 31.0,
+        "robustZ": -1.47,
+        "changePct": -38.7,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -463,12 +630,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of Somalia",
+        "Al-Shabaab",
+        "Civilians",
+        "SFC",
+        "IS"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "sahel",
@@ -480,23 +660,32 @@
         "NE"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          93,
+          141,
+          151,
+          114,
+          139,
+          146,
+          102,
+          91
+        ],
+        "recent": 123,
+        "median": 126.5,
+        "robustZ": -0.11,
+        "changePct": -2.8,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -504,12 +693,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "IS",
+        "Government of Niger",
+        "XXX436",
+        "Civilians",
+        "JNIM"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "ethiopia",
@@ -519,23 +721,32 @@
         "ET"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "review",
+      "direction": "deteriorating",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          72,
+          107,
+          33,
+          59,
+          77,
+          48,
+          69,
+          119
+        ],
+        "recent": 208,
+        "median": 70.5,
+        "robustZ": 5.46,
+        "changePct": 195.0,
+        "direction": "deteriorating"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -543,12 +754,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "EPFAS",
+        "Government of Ethiopia",
+        "Raya-Zeb",
+        "TPF",
+        "Civilians"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Coded violence outside this theater's 8-window baseline; needs independent review.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "nigeria",
@@ -558,44 +782,58 @@
         "NG"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          106,
+          148,
+          154,
+          130,
+          146,
+          108,
+          143,
+          134
+        ],
+        "recent": 127,
+        "median": 138.5,
+        "robustZ": -0.86,
+        "changePct": -8.3,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
-        "articles": 1,
-        "publishers": 1,
-        "evidence": [
-          {
-            "id": "rss-30",
-            "title": "Can Nigeria's 'Obidient' movement turn their online energy into political power again?",
-            "date": "2026-12-12",
-            "publisher": "BBC World",
-            "url": "https://www.bbc.co.uk/news/articles/ck3wg3yd3yp4o?at_medium=RSS&at_campaign=rss"
-          }
-        ],
+        "articles": 0,
+        "publishers": 0,
+        "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "XXX475",
+        "Civilians",
+        "Government of Nigeria",
+        "IS",
+        "Fulani"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "afpak",
@@ -606,23 +844,32 @@
         "PK"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          158,
+          88,
+          88,
+          104,
+          157,
+          174,
+          150,
+          153
+        ],
+        "recent": 175,
+        "median": 151.5,
+        "robustZ": 1.09,
+        "changePct": 15.5,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -630,12 +877,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of Afghanistan",
+        "Government of Pakistan",
+        "AFF",
+        "NRF",
+        "AUF"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "haiti",
@@ -645,23 +905,32 @@
         "HT"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          10,
+          7,
+          14,
+          13,
+          7,
+          8,
+          6,
+          8
+        ],
+        "recent": 12,
+        "median": 8.0,
+        "robustZ": 1.33,
+        "changePct": 50.0,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -669,12 +938,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Viv Ansanm",
+        "XXX41",
+        "Government of Haiti",
+        "Civilians",
+        "Kokorat sans ras"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "south-sudan",
@@ -684,23 +966,32 @@
         "SS"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          3,
+          4,
+          5,
+          6,
+          4,
+          4,
+          3,
+          1
+        ],
+        "recent": 2,
+        "median": 4.0,
+        "robustZ": -0.89,
+        "changePct": -50.0,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -708,12 +999,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "XXX626",
+        "Government of South Sudan",
+        "SPLM/A - IO",
+        "Civilians",
+        "Manuer Dinka"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "lebanon",
@@ -723,23 +1027,32 @@
         "LB"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          106,
+          148,
+          89,
+          93,
+          57,
+          8,
+          14,
+          10
+        ],
+        "recent": 5,
+        "median": 73.0,
+        "robustZ": -1.0,
+        "changePct": -93.2,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -747,12 +1060,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of Israel",
+        "Hezbollah",
+        "Government of Iran",
+        "Government of Israel, Government of United States of America",
+        "XXX660"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "iraq",
@@ -762,23 +1088,32 @@
         "IQ"
       ],
       "kind": "armed-conflict-watch",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          30,
+          16,
+          5,
+          8,
+          4,
+          5,
+          2,
+          3
+        ],
+        "recent": 4,
+        "median": 5.0,
+        "robustZ": -0.27,
+        "changePct": -20.0,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -786,12 +1121,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of Iraq",
+        "Government of Israel, Government of United States of America",
+        "Government of Iran",
+        "IS",
+        "XXX645"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "taiwan",
@@ -802,23 +1150,32 @@
         "CN"
       ],
       "kind": "strategic-flashpoint",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
+        "status": "assessable",
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recent": 0,
+        "median": 0.0,
+        "robustZ": 0.0,
         "changePct": null,
-        "direction": "unassessed"
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -830,8 +1187,15 @@
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "south-china-sea",
@@ -843,23 +1207,32 @@
         "VN"
       ],
       "kind": "strategic-flashpoint",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
-        "changePct": null,
-        "direction": "unassessed"
+        "status": "assessable",
+        "history": [
+          4,
+          8,
+          3,
+          6,
+          5,
+          4,
+          1,
+          6
+        ],
+        "recent": 3,
+        "median": 4.5,
+        "robustZ": -0.64,
+        "changePct": -33.3,
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -867,12 +1240,25 @@
         "evidence": [],
         "limitation": "Editorial news context, not event or death verification"
       },
-      "actors": [],
+      "actors": [
+        "Government of Philippines",
+        "CPP",
+        "IS",
+        "XXX840",
+        "Civilians"
+      ],
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "korea",
@@ -883,23 +1269,32 @@
         "KR"
       ],
       "kind": "strategic-flashpoint",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
+        "status": "assessable",
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recent": 0,
+        "median": 0.0,
+        "robustZ": 0.0,
         "changePct": null,
-        "direction": "unassessed"
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -911,8 +1306,15 @@
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     },
     {
       "id": "caucasus",
@@ -924,23 +1326,32 @@
         "GE"
       ],
       "kind": "strategic-flashpoint",
-      "status": "data-gap",
-      "direction": "unassessed",
+      "status": "monitor",
+      "direction": "stable",
       "change": {
-        "status": "insufficient",
-        "history": [],
-        "recent": null,
-        "median": null,
-        "robustZ": null,
+        "status": "assessable",
+        "history": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recent": 0,
+        "median": 0.0,
+        "robustZ": 0.0,
         "changePct": null,
-        "direction": "unassessed"
+        "direction": "stable"
       },
-      "observationEnd": null,
-      "measurementFresh": false,
+      "observationEnd": "2026-10-31",
+      "measurementFresh": true,
       "modelReviewed": false,
       "promoted": false,
-      "sourceQuality": "unavailable",
-      "sourceCount": 0,
+      "sourceQuality": "coded-events",
+      "sourceCount": 1,
       "media": {
         "status": "ok",
         "articles": 0,
@@ -952,8 +1363,15 @@
       "whoBenefits": "Not established. Named participants are not proof of battlefield advantage.",
       "globalRisks": "Potential humanitarian, displacement, diplomatic and supply-chain spillovers; specific pathways require corroboration.",
       "potentialUpside": "A verified durable de-escalation could reduce civilian harm and cross-border disruption; no outcome is predicted.",
-      "reason": "Coded conflict feed unavailable; no exceptional-violence finding asserted.",
-      "evidence": []
+      "reason": "Monitoring; no independently confirmed current exceptional shift.",
+      "evidence": [
+        {
+          "source": "UCDP Candidate",
+          "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+          "observedAt": "2026-10-31",
+          "kind": "event-history"
+        }
+      ]
     }
   ],
   "limitations": [
