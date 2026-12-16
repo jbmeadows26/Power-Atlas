@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T05:52:16Z",
-  "sourceCheckedAt": "2026-12-15T14:24:11Z",
+  "generatedAt": "2026-12-16T08:49:05Z",
+  "sourceCheckedAt": "2026-12-16T08:48:37Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-16T05:52:16Z",
+    "checkedAt": "2026-12-16T08:49:05Z",
     "directProducts": 0,
     "sectorRatios": [
       {
@@ -90,12 +90,14 @@
     "reviewGate": "A forecast cannot be promoted to Command Center without independently verified product-level inventories and human-approved evidence review",
     "probabilityCalibration": "unavailable",
     "portwatch": "observed",
-    "status": "available",
-    "model": "qwen2.5:1.5b",
-    "reviewed": 1,
+    "status": "unavailable",
+    "model": null,
+    "reviewed": 0,
     "eligibleForModel": 1,
     "screened": 14,
-    "errors": [],
+    "errors": [
+      "sugar: ValueError"
+    ],
     "note": "No AI rationale is used as standalone evidence or eligibility for Command Center."
   },
   "summary": {
@@ -107,7 +109,7 @@
     "inventoryFeeds": 4,
     "dataGaps": 2,
     "commandEligible": 0,
-    "modelReviewed": 1
+    "modelReviewed": 0
   },
   "forecasts": [
     {
@@ -128,7 +130,7 @@
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
       "coverage": "two-channel",
-      "modelReviewed": true,
+      "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
       "countryScope": "global-input-proxy; destination markets unknown",
@@ -177,16 +179,7 @@
           "recentDays": 7,
           "baselineDays": 7
         }
-      ],
-      "modelAssessment": {
-        "decision": "investigate",
-        "rationale": "The observed price change and reduced vessel traffic suggest a potential shortage, warranting further investigation through stockouts and inventory checks.",
-        "sourceEvidenceIds": [
-          "https://www.fao.org/worldfoodsituation/foodpricesindex",
-          "https://portwatch.imf.org/",
-          "https://portwatch.imf.org/"
-        ]
-      }
+      ]
     },
     {
       "id": "fuel",
@@ -1175,5 +1168,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-16T05:53:27Z"
+  "reviewedAt": "2026-12-16T08:49:57Z"
 }
