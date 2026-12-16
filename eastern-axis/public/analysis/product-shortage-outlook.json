@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T09:58:51Z",
-  "sourceCheckedAt": "2026-12-14T14:52:19Z",
-  "status": "partial",
+  "generatedAt": "2026-12-16T05:52:16Z",
+  "sourceCheckedAt": "2026-12-15T14:24:11Z",
+  "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-15T09:58:50Z",
+    "checkedAt": "2026-12-16T05:52:16Z",
     "directProducts": 0,
     "sectorRatios": [
       {
@@ -89,7 +89,7 @@
     "mode": "rule-based full coverage + limited isolated local-model triage",
     "reviewGate": "A forecast cannot be promoted to Command Center without independently verified product-level inventories and human-approved evidence review",
     "probabilityCalibration": "unavailable",
-    "portwatch": "unavailable",
+    "portwatch": "observed",
     "status": "available",
     "model": "qwen2.5:1.5b",
     "reviewed": 1,
@@ -127,7 +127,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": true,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -138,7 +138,7 @@
       "signal": "1 rising input-pressure series",
       "inputSeriesAvailable": 1,
       "inputSeriesExpected": 1,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -156,13 +156,35 @@
           "changePct": -9.7,
           "baselinePremiumPct": 19.3,
           "momentumPct": 17.8
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Panama",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 1.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ],
       "modelAssessment": {
         "decision": "investigate",
-        "rationale": "The input price change of -9.7% is significant and warrants further investigation into the underlying factors affecting the market, including potential supply chain disruptions or changes in demand.",
+        "rationale": "The observed price change and reduced vessel traffic suggest a potential shortage, warranting further investigation through stockouts and inventory checks.",
         "sourceEvidenceIds": [
-          "https://www.fao.org/worldfoodsituation/foodpricesindex"
+          "https://www.fao.org/worldfoodsituation/foodpricesindex",
+          "https://portwatch.imf.org/",
+          "https://portwatch.imf.org/"
         ]
       }
     },
@@ -183,7 +205,7 @@
       "planningWindow": "0–90 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -194,7 +216,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 1,
       "inputSeriesExpected": 1,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -212,6 +234,26 @@
           "changePct": -23.8,
           "baselinePremiumPct": 8.1,
           "momentumPct": 29.8
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Hormuz",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 36.8,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -232,7 +274,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -243,7 +285,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 2,
       "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -271,6 +313,26 @@
           "changePct": -2.7,
           "baselinePremiumPct": 2.5,
           "momentumPct": 3.6
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Malacca",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 5.1,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -291,7 +353,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -302,7 +364,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 3,
       "inputSeriesExpected": 3,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -340,6 +402,26 @@
           "changePct": 1.4,
           "baselinePremiumPct": -7.5,
           "momentumPct": -7.0
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Malacca",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 5.1,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Panama",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 1.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -360,7 +442,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -371,7 +453,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 2,
       "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -399,6 +481,26 @@
           "changePct": -9.6,
           "baselinePremiumPct": -1.3,
           "momentumPct": 1.6
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Malacca",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 5.1,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -419,7 +521,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -430,7 +532,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 2,
       "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -458,6 +560,26 @@
           "changePct": -2.7,
           "baselinePremiumPct": 2.5,
           "momentumPct": 3.6
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Bosporus",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 39.4,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -478,7 +600,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -489,7 +611,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 2,
       "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -517,6 +639,26 @@
           "changePct": -0.5,
           "baselinePremiumPct": 5.2,
           "momentumPct": 2.0
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Malacca",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 5.1,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -537,7 +679,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -548,7 +690,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 1,
       "inputSeriesExpected": 1,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -566,6 +708,26 @@
           "changePct": 1.4,
           "baselinePremiumPct": 0.3,
           "momentumPct": 1.0
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Panama",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 1.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -586,7 +748,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -597,7 +759,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 2,
       "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -625,6 +787,26 @@
           "changePct": -2.9,
           "baselinePremiumPct": 4.3,
           "momentumPct": 1.1
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Hormuz",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 36.8,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -645,7 +827,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -656,7 +838,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 2,
       "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -684,6 +866,26 @@
           "changePct": -2.7,
           "baselinePremiumPct": 2.5,
           "momentumPct": 3.6
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Panama",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 1.5,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Bosporus",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 39.4,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -704,7 +906,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -715,7 +917,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 2,
       "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -743,6 +945,26 @@
           "changePct": -3.9,
           "baselinePremiumPct": -0.6,
           "momentumPct": 5.9
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Panama",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 1.5,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -763,7 +985,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "partial",
+      "coverage": "two-channel",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -774,7 +996,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 2,
       "inputSeriesExpected": 2,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -802,6 +1024,26 @@
           "changePct": 1.0,
           "baselinePremiumPct": -3.5,
           "momentumPct": -4.2
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Malacca",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 5.1,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
         }
       ]
     },
@@ -822,7 +1064,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "none",
+      "coverage": "partial",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -833,7 +1075,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 0,
       "inputSeriesExpected": 0,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -841,7 +1083,28 @@
         "Verified shipment origin, cargo and destination",
         "Importer-level supply dependence"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "corridor-transit",
+          "title": "Malacca",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 5.1,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Suez",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -10.5,
+          "recentDays": 7,
+          "baselineDays": 7
+        }
+      ]
     },
     {
       "id": "semiconductors",
@@ -860,7 +1123,7 @@
       "planningWindow": "30–180 days",
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
-      "coverage": "none",
+      "coverage": "partial",
       "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
@@ -871,7 +1134,7 @@
       "signal": "No verified simultaneous price/transit pressure",
       "inputSeriesAvailable": 0,
       "inputSeriesExpected": 0,
-      "routeSeriesAvailable": 0,
+      "routeSeriesAvailable": 2,
       "routeSeriesExpected": 2,
       "missingEvidence": [
         "Product-specific inventory/stockout observations",
@@ -879,7 +1142,28 @@
         "Verified shipment origin, cargo and destination",
         "Importer-level supply dependence"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "corridor-transit",
+          "title": "Taiwan",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": -11.6,
+          "recentDays": 7,
+          "baselineDays": 7
+        },
+        {
+          "kind": "corridor-transit",
+          "title": "Malacca",
+          "publisher": "IMF PortWatch (AIS-derived)",
+          "url": "https://portwatch.imf.org/",
+          "period": "2026-12-13",
+          "changePct": 5.1,
+          "recentDays": 7,
+          "baselineDays": 7
+        }
+      ]
     }
   ],
   "limitations": [
@@ -891,5 +1175,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-15T09:59:58Z"
+  "reviewedAt": "2026-12-16T05:53:27Z"
 }
