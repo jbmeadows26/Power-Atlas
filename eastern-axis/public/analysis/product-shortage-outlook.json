@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T12:44:22Z",
+  "generatedAt": "2026-12-19T16:55:29Z",
   "sourceCheckedAt": "2026-12-19T12:43:55Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-19T12:44:22Z",
+    "checkedAt": "2026-12-19T16:55:29Z",
     "directProducts": 0,
     "sectorRatios": [
       {
         "kind": "sector-context",
-        "title": "Manufacturers inventory-to-sales ratio",
+        "title": "Total business inventory-to-sales ratio",
         "publisher": "U.S. Census Bureau via FRED",
-        "url": "https://fred.stlouisfed.org/series/MNFCTRIRSA",
+        "url": "https://fred.stlouisfed.org/series/ISRATIO",
         "period": "2026-10-01",
-        "value": 1.45,
+        "value": 1.33,
         "unit": "months of sales (ratio)",
-        "scope": "US manufacturing; contextual only",
+        "scope": "All US industries; contextual only",
         "note": "U.S. sector context only; not evidence of product shortages"
       },
       {
         "kind": "sector-context",
-        "title": "Retailers inventory-to-sales ratio",
+        "title": "Retail inventory-to-sales ratio excluding motor vehicles",
         "publisher": "U.S. Census Bureau via FRED",
-        "url": "https://fred.stlouisfed.org/series/RETAILIRSA",
+        "url": "https://fred.stlouisfed.org/series/MRTSIR4400AUSS",
         "period": "2026-10-01",
-        "value": 1.36,
+        "value": 1.18,
         "unit": "months of sales (ratio)",
-        "scope": "US retail; contextual only",
+        "scope": "US non-auto retail; contextual only",
         "note": "U.S. sector context only; not evidence of product shortages"
       }
     ],
@@ -39,26 +39,26 @@
       },
       {
         "id": "fred-ISRATIO",
-        "status": "unavailable",
-        "detail": "HTTPError: inventory ratio could not be source-verified",
+        "status": "ok",
+        "period": "2026-10-01",
         "url": "https://fred.stlouisfed.org/series/ISRATIO"
       },
       {
         "id": "fred-MNFCTRIRSA",
-        "status": "ok",
-        "period": "2026-10-01",
+        "status": "unavailable",
+        "detail": "HTTPError: inventory ratio could not be source-verified",
         "url": "https://fred.stlouisfed.org/series/MNFCTRIRSA"
       },
       {
         "id": "fred-RETAILIRSA",
-        "status": "ok",
-        "period": "2026-10-01",
+        "status": "unavailable",
+        "detail": "HTTPError: inventory ratio could not be source-verified",
         "url": "https://fred.stlouisfed.org/series/RETAILIRSA"
       },
       {
         "id": "fred-MRTSIR4400AUSS",
-        "status": "unavailable",
-        "detail": "HTTPError: inventory ratio could not be source-verified",
+        "status": "ok",
+        "period": "2026-10-01",
         "url": "https://fred.stlouisfed.org/series/MRTSIR4400AUSS"
       }
     ]
@@ -68,14 +68,12 @@
     "reviewGate": "A forecast cannot be promoted to Command Center without independently verified product-level inventories and human-approved evidence review",
     "probabilityCalibration": "unavailable",
     "portwatch": "observed",
-    "status": "unavailable",
-    "model": null,
-    "reviewed": 0,
+    "status": "available",
+    "model": "qwen2.5:1.5b",
+    "reviewed": 1,
     "eligibleForModel": 1,
     "screened": 14,
-    "errors": [
-      "sugar: ValueError"
-    ],
+    "errors": [],
     "note": "No AI rationale is used as standalone evidence or eligibility for Command Center."
   },
   "summary": {
@@ -87,7 +85,7 @@
     "inventoryFeeds": 2,
     "dataGaps": 2,
     "commandEligible": 0,
-    "modelReviewed": 0
+    "modelReviewed": 1
   },
   "forecasts": [
     {
@@ -108,7 +106,7 @@
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
       "coverage": "two-channel",
-      "modelReviewed": false,
+      "modelReviewed": true,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
       "countryScope": "global-input-proxy; destination markets unknown",
@@ -157,7 +155,16 @@
           "recentDays": 7,
           "baselineDays": 7
         }
-      ]
+      ],
+      "modelAssessment": {
+        "decision": "investigate",
+        "rationale": "The observed price change and reduced vessel traffic suggest a potential shortage, warranting further investigation through stockouts and inventory checks.",
+        "sourceEvidenceIds": [
+          "https://www.fao.org/worldfoodsituation/foodpricesindex",
+          "https://portwatch.imf.org/",
+          "https://portwatch.imf.org/"
+        ]
+      }
     },
     {
       "id": "fuel",
@@ -1146,5 +1153,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-19T12:45:15Z"
+  "reviewedAt": "2026-12-19T16:56:25Z"
 }
