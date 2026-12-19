@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T22:28:41Z",
-  "sourceCheckedAt": "2026-12-18T22:24:37Z",
+  "generatedAt": "2026-12-19T05:48:22Z",
+  "sourceCheckedAt": "2026-12-19T05:42:01Z",
   "model": {
     "status": "partial",
     "name": null,
@@ -9,10 +9,10 @@
   },
   "policy": "Command accepts only fresh, statistically exceptional same-scope metric movements corroborated by a separate publisher and reviewed by AI. Official local weather warnings stay in Early Warning regardless of headline severity. Other outliers remain monitored.",
   "summary": {
-    "observed": 53,
-    "screened": 14,
-    "reviewed": 13,
-    "monitoring": 53,
+    "observed": 61,
+    "screened": 20,
+    "reviewed": 16,
+    "monitoring": 61,
     "elevated": 0,
     "historyReady": 26
   },
@@ -114,9 +114,9 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The source-linked evidence shows a robust Z-score of -3.36, indicating a significant deviation from the historical median change of -0.496. However, the low sample size (34) and the median absolute deviation of 4.668 suggest that the observed trend is not robustly supported. The source is a World Bank Pink Sheet, which may not be a reliable source for oil prices. Therefore, the decision is to monitor this observation without elevating it to a severe or extreme advisory.",
-      "confidence": "low",
-      "modelReviewed": true,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
       "evidence": [
         "https://www.worldbank.org/en/research/commodity-markets"
       ],
@@ -219,9 +219,9 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The data shows a slight negative trend over the past few years, with a median change of -0.77 and a median absolute deviation of 2.893. While this is not a significant change, it could be due to various factors such as weather conditions, market demand, or supply chain disruptions. Further monitoring and analysis are recommended to understand the underlying causes and potential future trends.",
-      "confidence": "low",
-      "modelReviewed": true,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
       "evidence": [
         "https://www.worldbank.org/en/research/commodity-markets"
       ],
@@ -689,19 +689,19 @@
       "group": "global",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-17",
-      "changePct": 2.42,
+      "observedAt": "2026-12-18",
+      "changePct": 6.721,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 0.23,
+      "changePp": 0.65,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 0.37,
+        "robustZ": 1.24,
         "medianChange": 0.008,
-        "medianAbsoluteDeviation": 0.402
+        "medianAbsoluteDeviation": 0.347
       },
       "anomalous": false,
       "needsReview": false,
@@ -724,19 +724,19 @@
       "group": "US",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-17",
-      "changePct": 2.063,
+      "observedAt": "2026-12-18",
+      "changePct": 29.89,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 0.13,
+      "changePp": 1.89,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 0.02,
-        "medianChange": 0.095,
-        "medianAbsoluteDeviation": 0.942
+        "robustZ": 1.34,
+        "medianChange": 0.068,
+        "medianAbsoluteDeviation": 0.918
       },
       "anomalous": false,
       "needsReview": false,
@@ -759,29 +759,29 @@
       "group": "regional:taiwan-strait",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-17",
-      "changePct": -32.0,
+      "observedAt": "2026-12-18",
+      "changePct": 22.115,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": -9.76,
-      "screened": true,
+      "changePp": 4.58,
+      "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": -1.07,
-        "medianChange": -0.469,
-        "medianAbsoluteDeviation": 5.86
+        "robustZ": 0.7,
+        "medianChange": -2.093,
+        "medianAbsoluteDeviation": 6.443
       },
       "anomalous": false,
-      "needsReview": true,
+      "needsReview": false,
       "sector": null,
       "corroborated": false,
-      "direction": -1,
+      "direction": 1,
       "status": "monitor",
-      "reason": "The GPS accuracy anomaly in the Taiwan Strait is a regional issue with limited historical data and a modest robust Z-score (-1.07). The median change is small (-0.469), and the median absolute deviation is high (5.86). While this anomaly is noteworthy, it does not meet the criteria for an elevated alert due to its low confidence and lack of robust evidence.",
-      "confidence": "low",
-      "modelReviewed": true,
+      "reason": "Movement below review threshold",
+      "confidence": "unassessed",
+      "modelReviewed": false,
       "evidence": [
         "https://gpsinterference.com/"
       ],
@@ -794,27 +794,27 @@
       "group": "regional:persian-gulf",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-17",
-      "changePct": 45.833,
+      "observedAt": "2026-12-18",
+      "changePct": -27.308,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 27.16,
+      "changePp": -23.6,
       "screened": true,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 2.4,
+        "robustZ": -1.89,
         "medianChange": -0.562,
-        "medianAbsoluteDeviation": 7.801
+        "medianAbsoluteDeviation": 8.232
       },
       "anomalous": false,
       "needsReview": true,
       "sector": null,
       "corroborated": false,
-      "direction": 1,
+      "direction": -1,
       "status": "monitor",
-      "reason": "The GPSInterference.com report is based on ADS-B-derived estimates and not confirmed jamming. The anomaly is not robustly verified, and the median change is small (-0.562). The sample size is 38, which is not large enough for a robust analysis. The source is not official, and there is no corroboration. The anomaly is not elevated due to the lack of robust evidence and the small magnitude of the change. The anomaly is monitored to keep an eye on potential future developments.",
+      "reason": "The evidence provided is based on an ADS-B-derived estimate and not confirmed jamming, which limits its reliability. The anomaly is not corroborated and the source is not official, making it difficult to assess the severity of the issue.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -829,19 +829,19 @@
       "group": "regional:baltic-sea",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-17",
-      "changePct": 6.862,
+      "observedAt": "2026-12-18",
+      "changePct": 0.822,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 1.63,
+      "changePp": 0.21,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 0.81,
-        "medianChange": 0.168,
-        "medianAbsoluteDeviation": 1.215
+        "robustZ": -0.02,
+        "medianChange": 0.249,
+        "medianAbsoluteDeviation": 1.197
       },
       "anomalous": false,
       "needsReview": false,
@@ -864,29 +864,29 @@
       "group": "regional:eastern-mediterranean",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-17",
-      "changePct": -20.49,
+      "observedAt": "2026-12-18",
+      "changePct": -5.373,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": -5.45,
-      "screened": true,
+      "changePp": -1.14,
+      "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": -0.83,
-        "medianChange": 0.126,
-        "medianAbsoluteDeviation": 4.551
+        "robustZ": -0.16,
+        "medianChange": 0.023,
+        "medianAbsoluteDeviation": 4.8
       },
       "anomalous": false,
-      "needsReview": true,
+      "needsReview": false,
       "sector": null,
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The GPSInterference.com source is not confirmed as jamming, and the low robust Z-score and median change indicate a lack of robust evidence. The anomaly is not corroborated by any other sources, and there is no official alert. The evidence is not robust enough to warrant an elevated decision.",
-      "confidence": "low",
-      "modelReviewed": true,
+      "reason": "Movement below review threshold",
+      "confidence": "unassessed",
+      "modelReviewed": false,
       "evidence": [
         "https://gpsinterference.com/"
       ],
@@ -899,19 +899,19 @@
       "group": "regional:east-asia",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-17",
-      "changePct": -5.57,
+      "observedAt": "2026-12-18",
+      "changePct": -10.533,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": -1.47,
+      "changePp": -2.62,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": -0.84,
-        "medianChange": 0.247,
-        "medianAbsoluteDeviation": 1.374
+        "robustZ": -1.41,
+        "medianChange": 0.124,
+        "medianAbsoluteDeviation": 1.319
       },
       "anomalous": false,
       "needsReview": false,
@@ -966,7 +966,7 @@
       "sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t",
       "observedAt": "2026-12-13T21:13:20Z",
       "screened": false,
-      "fresh": true,
+      "fresh": false,
       "baseline": {
         "status": "not-applicable",
         "sampleSize": 0,
@@ -1438,13 +1438,13 @@
       "severity": "Known exploited vulnerability"
     },
     {
-      "id": "noaa-kp-2026-12-18T18:00",
+      "id": "noaa-kp-2026-12-19T00:00",
       "kind": "event",
-      "title": "Observed planetary geomagnetic Kp 1.0",
+      "title": "Observed planetary geomagnetic Kp 0.67",
       "group": "global",
       "source": "NOAA Space Weather Prediction Center",
       "sourceUrl": "https://www.swpc.noaa.gov/products/planetary-k-index",
-      "observedAt": "2026-12-18T18:00:00",
+      "observedAt": "2026-12-19T00:00:00",
       "screened": false,
       "fresh": true,
       "baseline": {
@@ -1468,13 +1468,13 @@
       "severity": "Observed"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-a8c679a7f03bae91c617cd05830d7a3660d46570-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-4bf6ed9f323d1c88dada46f4eca12fabaa098a13-002-2",
       "kind": "advisory",
-      "title": "High Wind Watch — Coastal Del Norte; Interior Del Norte",
+      "title": "Winter Storm Warning — Northeastern Interior Humboldt",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8c679a7f03bae91c617cd05830d7a3660d46570.001.1",
-      "observedAt": "2026-12-18T14:17:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.002.2",
+      "observedAt": "2026-12-18T21:37:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1491,20 +1491,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8c679a7f03bae91c617cd05830d7a3660d46570.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.002.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-a8c679a7f03bae91c617cd05830d7a3660d46570-002-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-4bf6ed9f323d1c88dada46f4eca12fabaa098a13-001-2",
       "kind": "advisory",
-      "title": "High Wind Watch — Northern Coastal Humboldt; Southwestern Humboldt; Northeastern Interior Humboldt; Southeastern Inter",
+      "title": "Winter Storm Warning — Interior Del Norte",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8c679a7f03bae91c617cd05830d7a3660d46570.002.1",
-      "observedAt": "2026-12-18T14:17:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.001.2",
+      "observedAt": "2026-12-18T21:37:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1521,20 +1521,170 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8c679a7f03bae91c617cd05830d7a3660d46570.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.001.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-b7d9bacdea009aded0aa7ddfc8d4963a6a30569c-002-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-4bf6ed9f323d1c88dada46f4eca12fabaa098a13-005-1",
       "kind": "advisory",
-      "title": "High Wind Warning — South Laramie Range; South Laramie Range Foothills",
+      "title": "Winter Storm Watch — Northeastern Trinity",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b7d9bacdea009aded0aa7ddfc8d4963a6a30569c.002.1",
-      "observedAt": "2026-12-18T14:45:00-07:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.005.1",
+      "observedAt": "2026-12-18T21:37:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.005.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4bf6ed9f323d1c88dada46f4eca12fabaa098a13-004-1",
+      "kind": "advisory",
+      "title": "Winter Storm Watch — Southern Trinity; Northwestern and Central Trinity",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.004.1",
+      "observedAt": "2026-12-18T21:37:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.004.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4bf6ed9f323d1c88dada46f4eca12fabaa098a13-003-2",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Southeastern Interior Humboldt",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.003.2",
+      "observedAt": "2026-12-18T21:37:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4bf6ed9f323d1c88dada46f4eca12fabaa098a13.003.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-2107476c4805d102e5a3dd4aec658dbe0d849f10-001-2",
+      "kind": "advisory",
+      "title": "Freeze Warning — Coffee; Dale; Henry; Geneva; Houston; North Walton; Central Walton; Holmes; Washington; Jackson; Inl",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2107476c4805d102e5a3dd4aec658dbe0d849f10.001.2",
+      "observedAt": "2026-12-19T00:28:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2107476c4805d102e5a3dd4aec658dbe0d849f10.001.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-7b135470c0a7b8b028cf678e6ad74e36315700ce-001-1",
+      "kind": "advisory",
+      "title": "High Wind Watch — Central Coast of Oregon; Central Oregon Coast Range",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b135470c0a7b8b028cf678e6ad74e36315700ce.001.1",
+      "observedAt": "2026-12-18T21:22:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b135470c0a7b8b028cf678e6ad74e36315700ce.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-b88c6a4094be1b1753dc5441d2b3f803e8b76205-003-1",
+      "kind": "advisory",
+      "title": "High Wind Warning — Central Siskiyou County",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b88c6a4094be1b1753dc5441d2b3f803e8b76205.003.1",
+      "observedAt": "2026-12-18T21:12:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1551,20 +1701,50 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b7d9bacdea009aded0aa7ddfc8d4963a6a30569c.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b88c6a4094be1b1753dc5441d2b3f803e8b76205.003.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-b7d9bacdea009aded0aa7ddfc8d4963a6a30569c-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-b88c6a4094be1b1753dc5441d2b3f803e8b76205-001-1",
       "kind": "advisory",
-      "title": "High Wind Warning — Central Laramie Range and Southwest Platte County; North Snowy Range Foothills",
+      "title": "High Wind Warning — South Central Oregon Coast; Curry County Coast",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b7d9bacdea009aded0aa7ddfc8d4963a6a30569c.001.1",
-      "observedAt": "2026-12-18T14:45:00-07:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b88c6a4094be1b1753dc5441d2b3f803e8b76205.001.1",
+      "observedAt": "2026-12-18T21:12:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b88c6a4094be1b1753dc5441d2b3f803e8b76205.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-b88c6a4094be1b1753dc5441d2b3f803e8b76205-002-1",
+      "kind": "advisory",
+      "title": "High Wind Warning — Northeast Siskiyou and Northwest Modoc Counties; Modoc County; Klamath Basin; Northern and Eastern K",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b88c6a4094be1b1753dc5441d2b3f803e8b76205.002.1",
+      "observedAt": "2026-12-18T21:12:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1581,20 +1761,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b7d9bacdea009aded0aa7ddfc8d4963a6a30569c.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b88c6a4094be1b1753dc5441d2b3f803e8b76205.002.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-b7d9bacdea009aded0aa7ddfc8d4963a6a30569c-003-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-60705e400825f1500fbc0aa39b78c6649d57a3c1-001-1",
       "kind": "advisory",
-      "title": "High Wind Warning — Central Laramie County",
+      "title": "Freeze Warning — Pointe Coupee; West Feliciana; East Feliciana; St. Helena; Washington; West Baton Rouge; East Baton ",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b7d9bacdea009aded0aa7ddfc8d4963a6a30569c.003.1",
-      "observedAt": "2026-12-18T14:45:00-07:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.60705e400825f1500fbc0aa39b78c6649d57a3c1.001.1",
+      "observedAt": "2026-12-18T23:09:00-06:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1611,20 +1791,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b7d9bacdea009aded0aa7ddfc8d4963a6a30569c.003.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.60705e400825f1500fbc0aa39b78c6649d57a3c1.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4c351f361a1e866c4980b845024ff4cf70622c54-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-b1e7a016cbeae0a802ccac6634e0393116449fe4-004-2",
       "kind": "advisory",
-      "title": "High Wind Warning — Southwest Phillips",
+      "title": "Storm Warning — Waters from Pt. St. George to Cape Mendocino CA from 10 to 60 nm",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4c351f361a1e866c4980b845024ff4cf70622c54.001.1",
-      "observedAt": "2026-12-18T14:28:00-07:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b1e7a016cbeae0a802ccac6634e0393116449fe4.004.2",
+      "observedAt": "2026-12-18T20:53:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1641,20 +1821,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4c351f361a1e866c4980b845024ff4cf70622c54.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b1e7a016cbeae0a802ccac6634e0393116449fe4.004.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-343f26e26c6f4a6b82a4bd91389b381a3c69c4c7-002-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-b1e7a016cbeae0a802ccac6634e0393116449fe4-003-2",
       "kind": "advisory",
-      "title": "Storm Warning — Sitkinak to Castle Cape out to 15 NM",
+      "title": "Storm Warning — Coastal waters from Pt. St. George to Cape Mendocino CA out 10 nm",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.002.1",
-      "observedAt": "2026-12-18T11:17:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b1e7a016cbeae0a802ccac6634e0393116449fe4.003.2",
+      "observedAt": "2026-12-18T20:53:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1671,20 +1851,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b1e7a016cbeae0a802ccac6634e0393116449fe4.003.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-343f26e26c6f4a6b82a4bd91389b381a3c69c4c7-005-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-5690cc20acb4ec684800c43c94e002abcd9da4f0-001-1",
       "kind": "advisory",
-      "title": "Storm Warning — Castle Cape to Cape Tolstoi from 15 to 100 NM",
+      "title": "Winter Storm Warning — Northern Ventura County Mountains; Interstate 5 Corridor",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.005.1",
-      "observedAt": "2026-12-18T11:17:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5690cc20acb4ec684800c43c94e002abcd9da4f0.001.1",
+      "observedAt": "2026-12-18T20:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1701,20 +1881,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.005.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5690cc20acb4ec684800c43c94e002abcd9da4f0.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-343f26e26c6f4a6b82a4bd91389b381a3c69c4c7-027-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-aa577e12485a4e61b2dce28a04c45e754cb23364-001-1",
       "kind": "advisory",
-      "title": "Storm Warning — Adak to Kiska Pacific Side",
+      "title": "Winter Storm Warning — Yosemite NP outside of the valley; Upper San Joaquin River; Kaiser to Rodgers Ridge; Kings Canyon NP",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.027.1",
-      "observedAt": "2026-12-18T11:17:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aa577e12485a4e61b2dce28a04c45e754cb23364.001.1",
+      "observedAt": "2026-12-18T19:34:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1731,7 +1911,67 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.027.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aa577e12485a4e61b2dce28a04c45e754cb23364.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-6d4ccaa33449fa8bbc39bfc28489cda4ff22546a-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Mason, WA",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6d4ccaa33449fa8bbc39bfc28489cda4ff22546a.001.1",
+      "observedAt": "2026-12-18T19:29:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6d4ccaa33449fa8bbc39bfc28489cda4ff22546a.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-5c4beabc2bd1a1bf79cab8bfe67983212eb77e8f-001-1",
+      "kind": "advisory",
+      "title": "High Wind Warning — Mojave Desert Slopes",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5c4beabc2bd1a1bf79cab8bfe67983212eb77e8f.001.1",
+      "observedAt": "2026-12-18T19:24:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5c4beabc2bd1a1bf79cab8bfe67983212eb77e8f.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
