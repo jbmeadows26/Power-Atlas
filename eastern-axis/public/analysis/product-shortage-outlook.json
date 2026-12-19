@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T04:56:17Z",
-  "sourceCheckedAt": "2026-12-18T22:24:37Z",
+  "generatedAt": "2026-12-19T05:42:24Z",
+  "sourceCheckedAt": "2026-12-19T05:42:01Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-19T04:56:17Z",
+    "checkedAt": "2026-12-19T05:42:24Z",
     "directProducts": 0,
     "sectorRatios": [
       {
@@ -16,6 +16,28 @@
         "value": 1.33,
         "unit": "months of sales (ratio)",
         "scope": "All US industries; contextual only",
+        "note": "U.S. sector context only; not evidence of product shortages"
+      },
+      {
+        "kind": "sector-context",
+        "title": "Manufacturers inventory-to-sales ratio",
+        "publisher": "U.S. Census Bureau via FRED",
+        "url": "https://fred.stlouisfed.org/series/MNFCTRIRSA",
+        "period": "2026-10-01",
+        "value": 1.45,
+        "unit": "months of sales (ratio)",
+        "scope": "US manufacturing; contextual only",
+        "note": "U.S. sector context only; not evidence of product shortages"
+      },
+      {
+        "kind": "sector-context",
+        "title": "Retailers inventory-to-sales ratio",
+        "publisher": "U.S. Census Bureau via FRED",
+        "url": "https://fred.stlouisfed.org/series/RETAILIRSA",
+        "period": "2026-10-01",
+        "value": 1.36,
+        "unit": "months of sales (ratio)",
+        "scope": "US retail; contextual only",
         "note": "U.S. sector context only; not evidence of product shortages"
       }
     ],
@@ -34,14 +56,14 @@
       },
       {
         "id": "fred-MNFCTRIRSA",
-        "status": "unavailable",
-        "detail": "HTTPError: inventory ratio could not be source-verified",
+        "status": "ok",
+        "period": "2026-10-01",
         "url": "https://fred.stlouisfed.org/series/MNFCTRIRSA"
       },
       {
         "id": "fred-RETAILIRSA",
-        "status": "unavailable",
-        "detail": "HTTPError: inventory ratio could not be source-verified",
+        "status": "ok",
+        "period": "2026-10-01",
         "url": "https://fred.stlouisfed.org/series/RETAILIRSA"
       },
       {
@@ -73,7 +95,7 @@
     "inputCostWatch": 1,
     "transitWatch": 0,
     "inventoryWatch": 0,
-    "inventoryFeeds": 1,
+    "inventoryFeeds": 3,
     "dataGaps": 2,
     "commandEligible": 0,
     "modelReviewed": 0
@@ -1135,5 +1157,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-19T04:57:24Z"
+  "reviewedAt": "2026-12-19T05:43:16Z"
 }
