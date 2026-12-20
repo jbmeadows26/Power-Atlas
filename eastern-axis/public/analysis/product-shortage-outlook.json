@@ -1,12 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:50:08Z",
+  "generatedAt": "2026-12-20T17:12:22Z",
   "sourceCheckedAt": "2026-12-20T12:49:39Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-20T12:50:08Z",
+    "checkedAt": "2026-12-20T17:12:21Z",
     "directProducts": 0,
-    "sectorRatios": [],
+    "sectorRatios": [
+      {
+        "kind": "sector-context",
+        "title": "Retailers inventory-to-sales ratio",
+        "publisher": "U.S. Census Bureau via FRED",
+        "url": "https://fred.stlouisfed.org/series/RETAILIRSA",
+        "period": "2026-10-01",
+        "value": 1.36,
+        "unit": "months of sales (ratio)",
+        "scope": "US retail; contextual only",
+        "note": "U.S. sector context only; not evidence of product shortages"
+      }
+    ],
     "sources": [
       {
         "id": "eia-wpsr-table5",
@@ -28,8 +40,8 @@
       },
       {
         "id": "fred-RETAILIRSA",
-        "status": "unavailable",
-        "detail": "HTTPError: inventory ratio could not be source-verified",
+        "status": "ok",
+        "period": "2026-10-01",
         "url": "https://fred.stlouisfed.org/series/RETAILIRSA"
       },
       {
@@ -45,12 +57,14 @@
     "reviewGate": "A forecast cannot be promoted to Command Center without independently verified product-level inventories and human-approved evidence review",
     "probabilityCalibration": "unavailable",
     "portwatch": "observed",
-    "status": "available",
-    "model": "qwen2.5:1.5b",
-    "reviewed": 1,
+    "status": "unavailable",
+    "model": null,
+    "reviewed": 0,
     "eligibleForModel": 1,
     "screened": 14,
-    "errors": [],
+    "errors": [
+      "sugar: ValueError"
+    ],
     "note": "No AI rationale is used as standalone evidence or eligibility for Command Center."
   },
   "summary": {
@@ -59,10 +73,10 @@
     "inputCostWatch": 1,
     "transitWatch": 0,
     "inventoryWatch": 0,
-    "inventoryFeeds": 0,
+    "inventoryFeeds": 1,
     "dataGaps": 2,
     "commandEligible": 0,
-    "modelReviewed": 1
+    "modelReviewed": 0
   },
   "forecasts": [
     {
@@ -83,7 +97,7 @@
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
       "coverage": "two-channel",
-      "modelReviewed": true,
+      "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
       "countryScope": "global-input-proxy; destination markets unknown",
@@ -132,16 +146,7 @@
           "recentDays": 7,
           "baselineDays": 7
         }
-      ],
-      "modelAssessment": {
-        "decision": "investigate",
-        "rationale": "The observed price change and reduced vessel traffic suggest a potential shortage, warranting further investigation through stockouts and inventory checks.",
-        "sourceEvidenceIds": [
-          "https://www.fao.org/worldfoodsituation/foodpricesindex",
-          "https://portwatch.imf.org/",
-          "https://portwatch.imf.org/"
-        ]
-      }
+      ]
     },
     {
       "id": "fuel",
@@ -1130,5 +1135,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-20T12:51:23Z"
+  "reviewedAt": "2026-12-20T17:13:27Z"
 }
