@@ -1,12 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T05:36:43Z",
+  "generatedAt": "2026-12-20T11:58:18Z",
   "sourceCheckedAt": "2026-12-20T05:36:24Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2026-12-20T05:36:43Z",
+    "checkedAt": "2026-12-20T11:58:17Z",
     "directProducts": 0,
-    "sectorRatios": [],
+    "sectorRatios": [
+      {
+        "kind": "sector-context",
+        "title": "Total business inventory-to-sales ratio",
+        "publisher": "U.S. Census Bureau via FRED",
+        "url": "https://fred.stlouisfed.org/series/ISRATIO",
+        "period": "2026-10-01",
+        "value": 1.33,
+        "unit": "months of sales (ratio)",
+        "scope": "All US industries; contextual only",
+        "note": "U.S. sector context only; not evidence of product shortages"
+      }
+    ],
     "sources": [
       {
         "id": "eia-wpsr-table5",
@@ -16,8 +28,8 @@
       },
       {
         "id": "fred-ISRATIO",
-        "status": "unavailable",
-        "detail": "HTTPError: inventory ratio could not be source-verified",
+        "status": "ok",
+        "period": "2026-10-01",
         "url": "https://fred.stlouisfed.org/series/ISRATIO"
       },
       {
@@ -61,7 +73,7 @@
     "inputCostWatch": 1,
     "transitWatch": 0,
     "inventoryWatch": 0,
-    "inventoryFeeds": 0,
+    "inventoryFeeds": 1,
     "dataGaps": 2,
     "commandEligible": 0,
     "modelReviewed": 0
@@ -1123,5 +1135,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-20T05:37:50Z"
+  "reviewedAt": "2026-12-20T11:59:22Z"
 }

@@ -1,8 +1,27 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-20T05:36:43Z",
-  "status": "unavailable",
-  "metrics": [],
+  "checkedAt": "2026-12-20T11:58:17Z",
+  "status": "partial",
+  "metrics": [
+    {
+      "id": "fred-ISRATIO",
+      "kind": "sector-inventory-ratio",
+      "label": "Total business inventory-to-sales ratio",
+      "scope": "All US industries; contextual only",
+      "unit": "months of sales (ratio)",
+      "value": 1.33,
+      "previous": 1.33,
+      "yearAgo": 1.43,
+      "changeMonthPct": 0.0,
+      "changeYearPct": -6.99,
+      "period": "2026-10-01",
+      "previousPeriod": "2026-09-01",
+      "source": "U.S. Census Bureau via FRED",
+      "sourceUrl": "https://fred.stlouisfed.org/series/ISRATIO",
+      "publicationFrequency": "monthly",
+      "limitation": "Broad inventory-to-sales context is not item-level supply or verified product availability"
+    }
+  ],
   "sources": [
     {
       "id": "eia-wpsr-table5",
@@ -12,8 +31,8 @@
     },
     {
       "id": "fred-ISRATIO",
-      "status": "unavailable",
-      "detail": "HTTPError: inventory ratio could not be source-verified",
+      "status": "ok",
+      "period": "2026-10-01",
       "url": "https://fred.stlouisfed.org/series/ISRATIO"
     },
     {
@@ -36,10 +55,10 @@
     }
   ],
   "coverage": {
-    "verified": 0,
+    "verified": 1,
     "requested": 5,
     "productSpecificDirectInventory": 0,
-    "sectorContext": 0
+    "sectorContext": 1
   },
   "limitations": [
     "U.S. aggregates cannot be generalized to another country's retail availability.",
