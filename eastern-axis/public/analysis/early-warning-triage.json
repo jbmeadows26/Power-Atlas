@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T12:52:25Z",
-  "sourceCheckedAt": "2026-12-20T12:49:39Z",
+  "generatedAt": "2026-12-20T22:05:03Z",
+  "sourceCheckedAt": "2026-12-20T21:54:54Z",
   "model": {
-    "status": "available",
-    "name": "qwen2.5:1.5b",
+    "status": "partial",
+    "name": null,
     "role": "advisory reasoning; deterministic evidence rules veto unsupported promotion"
   },
   "policy": "Command accepts only fresh, statistically exceptional same-scope metric movements corroborated by a separate publisher and reviewed by AI. Official local weather warnings stay in Early Warning regardless of headline severity. Other outliers remain monitored.",
   "summary": {
-    "observed": 51,
-    "screened": 10,
-    "reviewed": 10,
-    "monitoring": 51,
+    "observed": 79,
+    "screened": 39,
+    "reviewed": 27,
+    "monitoring": 79,
     "elevated": 0,
     "historyReady": 26
   },
@@ -114,9 +114,9 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The source-linked evidence shows a robust Z-score of -3.36, indicating a significant deviation from the historical median change of -0.496. However, the low sample size (34) and the median absolute deviation of 4.668 suggest that the observed trend is not robustly supported. The source is a World Bank Pink Sheet, which may not be a reliable source for oil prices. Therefore, the decision is to monitor this observation without elevating it to a severe or extreme advisory.",
-      "confidence": "low",
-      "modelReviewed": true,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
       "evidence": [
         "https://www.worldbank.org/en/research/commodity-markets"
       ],
@@ -219,7 +219,7 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The data shows a slight negative trend over the past few years, with a median change of -0.77 and a median absolute deviation of 2.893. While this is not a significant change, it could be due to various factors such as weather conditions, market demand, or supply chain disruptions. Further monitoring and analysis are recommended to understand the underlying causes and potential future trends.",
+      "reason": "The evidence provided is sourced from the World Bank Pink Sheet, which is a reputable source. However, the data shows a median change of -0.77, which is relatively small and within the median absolute deviation of 2.893. This suggests that the data is not significantly anomalous, but it is also not robust enough to be considered reliable. Therefore, the decision is to monitor the situation closely.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -779,7 +779,7 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The GPS accuracy anomaly in the Taiwan Strait is a regional issue that has been observed multiple times. The low robust Z score (-1.45) and median change (-2.093) suggest a moderate anomaly, but the lack of robust corroboration and official confirmation make it difficult to elevate this to a severe advisory. The source is an ADS-B-derived estimate, which may not be fully confirmed, and the anomaly is not consistently observed, further reducing the confidence in its significance.",
+      "reason": "The GPSInterference.com report on the Taiwan Strait aviation GNSS quality anomaly is based on ADS-B-derived estimates and not confirmed jamming. The low robust Z score (-1.45) and median change (-2.093) indicate a moderate anomaly, but the lack of robust corroboration and official alert make it difficult to elevate this to a severe advisory. The evidence is limited and the anomaly is not robustly confirmed, so it is prudent to monitor this observation closely.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -814,7 +814,7 @@
       "corroborated": false,
       "direction": 1,
       "status": "monitor",
-      "reason": "The evidence suggests a GNSS quality anomaly in the Persian Gulf region, but the source is ADS-B-derived estimate, not confirmed jamming. Further investigation is needed to confirm the anomaly and its impact.",
+      "reason": "The GPSInterference.com report suggests a regional GNSS quality anomaly in the Persian Gulf, with a robust Z-score of 1.98 and a median change of -0.562. While this is concerning, it is not confirmed as jamming and lacks robust corroboration. The anomaly is not elevated due to the lack of a robust metric and the need for further investigation. The anomaly is monitored for potential escalation.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -982,36 +982,6 @@
       "modelReviewed": false,
       "evidence": [
         "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": false,
-      "severity": "Observed"
-    },
-    {
-      "id": "usgs-us7000u61t",
-      "kind": "event",
-      "title": "M 5.4 - 74 km ENE of Dingxi, China",
-      "group": "global",
-      "source": "USGS Earthquake Hazards Program",
-      "sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t",
-      "observedAt": "2026-12-13T21:13:20Z",
-      "screened": false,
-      "fresh": false,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": false,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Official event lead; significance is not established",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t"
       ],
       "gate": "official-advisory-only",
       "officialAlert": false,
@@ -1468,13 +1438,13 @@
       "severity": "Known exploited vulnerability"
     },
     {
-      "id": "noaa-kp-2026-12-20T09:00",
+      "id": "noaa-kp-2026-12-20T18:00",
       "kind": "event",
-      "title": "Observed planetary geomagnetic Kp 0.33",
+      "title": "Observed planetary geomagnetic Kp 1.33",
       "group": "global",
       "source": "NOAA Space Weather Prediction Center",
       "sourceUrl": "https://www.swpc.noaa.gov/products/planetary-k-index",
-      "observedAt": "2026-12-20T09:00:00",
+      "observedAt": "2026-12-20T18:00:00",
       "screened": false,
       "fresh": true,
       "baseline": {
@@ -1498,13 +1468,13 @@
       "severity": "Observed"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-1239593fa8fd3b217efe576e74fb784d00dca382-017-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-005-1",
       "kind": "advisory",
-      "title": "Storm Warning — Unalga Pass to Nikolski Pacific Side from 15 to 85 NM",
+      "title": "Freeze Watch — Northwest Pinal County",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.017.1",
-      "observedAt": "2026-12-20T03:08:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1521,20 +1491,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.017.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-1239593fa8fd3b217efe576e74fb784d00dca382-033-2",
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-005-3",
       "kind": "advisory",
-      "title": "Heavy Freezing Spray Warning — Bristol Bay from Cape Chichagof to Cape Pierce out to 15 NM",
+      "title": "Freeze Watch — Northwest Pinal County",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.033.2",
-      "observedAt": "2026-12-20T03:08:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.3",
+      "observedAt": "2026-12-20T13:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1551,20 +1521,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.033.2"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.3"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-1239593fa8fd3b217efe576e74fb784d00dca382-024-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-004-1",
       "kind": "advisory",
-      "title": "Storm Warning — Seguam to Adak Pacific Side out to 15 NM",
+      "title": "Freeze Watch — Aguila Valley",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.024.1",
-      "observedAt": "2026-12-20T03:08:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1581,20 +1551,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.024.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-1239593fa8fd3b217efe576e74fb784d00dca382-020-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-009-2",
       "kind": "advisory",
-      "title": "Storm Warning — Nikolski to Seguam Pacfic Side out to 15 NM",
+      "title": "Freeze Watch — Dripping Springs",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.020.1",
-      "observedAt": "2026-12-20T03:08:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.009.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1611,20 +1581,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.020.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.009.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-1239593fa8fd3b217efe576e74fb784d00dca382-021-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-006-2",
       "kind": "advisory",
-      "title": "Storm Warning — Nikolski to Seguam Pacific Side from 15 to 75 NM",
+      "title": "Freeze Watch — San Carlos; Globe/Miami",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.021.1",
-      "observedAt": "2026-12-20T03:08:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1641,20 +1611,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.021.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-1239593fa8fd3b217efe576e74fb784d00dca382-025-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-006-3",
       "kind": "advisory",
-      "title": "Storm Warning — Seguam to Adak Pacific Side from 15 to 75 NM",
+      "title": "Freeze Watch — San Carlos; Globe/Miami",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.025.1",
-      "observedAt": "2026-12-20T03:08:00-09:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.3",
+      "observedAt": "2026-12-20T13:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1671,7 +1641,877 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1239593fa8fd3b217efe576e74fb784d00dca382.025.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.3"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-014-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Cave Creek/New River; New River Mesa; Rio Verde/Salt River; Fountain Hills/East Mesa",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.014.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.014.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-001-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Imperial Valley",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.001.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-001-2",
+      "kind": "advisory",
+      "title": "Freeze Watch — Imperial Valley",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.001.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.001.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-007-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Central La Paz",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.007.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.007.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-007-2",
+      "kind": "advisory",
+      "title": "Freeze Watch — Central La Paz",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.007.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.007.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-004-3",
+      "kind": "advisory",
+      "title": "Freeze Watch — Aguila Valley",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.3",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.3"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-008-2",
+      "kind": "advisory",
+      "title": "Freeze Watch — Superior; Apache Junction/Gold Canyon",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.008.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.008.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-006-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — San Carlos; Globe/Miami",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-005-2",
+      "kind": "advisory",
+      "title": "Freeze Watch — Northwest Pinal County",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-004-2",
+      "kind": "advisory",
+      "title": "Freeze Watch — Aguila Valley",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-011-2",
+      "kind": "advisory",
+      "title": "Freeze Watch — Southeast Yuma County; Gila River Valley; Tonopah Desert; Gila Bend; West Pinal County; Sonoran Dese",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.011.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.011.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-013-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Northwest Valley; Buckeye/Avondale; Deer Valley; Central Phoenix; North Phoenix/Glendale; Scottsdale",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.013.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.013.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-011-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Southeast Yuma County; Gila River Valley; Tonopah Desert; Gila Bend; West Pinal County; Sonoran Dese",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.011.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.011.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-010-2",
+      "kind": "advisory",
+      "title": "Freeze Watch — Parker Valley; Palo Verde Valley",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.010.2",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.010.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-010-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Parker Valley; Palo Verde Valley",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.010.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.010.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-012-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Kofa",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.012.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.012.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-009-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Dripping Springs",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.009.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.009.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-be551ff6aebb25eb3443fba8e9d1dc1805528caa-008-1",
+      "kind": "advisory",
+      "title": "Freeze Watch — Superior; Apache Junction/Gold Canyon",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.008.1",
+      "observedAt": "2026-12-20T13:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.008.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-f6b594bda109026e3b94a9dc6c8f340497d74d94-001-1",
+      "kind": "advisory",
+      "title": "Storm Warning — Coastal waters from Florence to Cape Blanco OR out 10 nm; Coastal waters from Cape Blanco OR to Pt. ",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f6b594bda109026e3b94a9dc6c8f340497d74d94.001.1",
+      "observedAt": "2026-12-20T13:30:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f6b594bda109026e3b94a9dc6c8f340497d74d94.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-79a348788be125c38aab73d2b49f44158428eb68-001-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Northern Ventura County Mountains; Interstate 5 Corridor",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a348788be125c38aab73d2b49f44158428eb68.001.1",
+      "observedAt": "2026-12-20T13:13:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a348788be125c38aab73d2b49f44158428eb68.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-dcd12ba9e3796d85b461d5c466951b04bbc12bbd-004-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Central Chelan County; Western Chelan County",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dcd12ba9e3796d85b461d5c466951b04bbc12bbd.004.1",
+      "observedAt": "2026-12-20T13:09:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dcd12ba9e3796d85b461d5c466951b04bbc12bbd.004.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-dcd12ba9e3796d85b461d5c466951b04bbc12bbd-001-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Northern Panhandle; Central Panhandle Mountains",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dcd12ba9e3796d85b461d5c466951b04bbc12bbd.001.1",
+      "observedAt": "2026-12-20T13:09:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dcd12ba9e3796d85b461d5c466951b04bbc12bbd.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-dcd12ba9e3796d85b461d5c466951b04bbc12bbd-003-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Wenatchee Area; Waterville Plateau",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dcd12ba9e3796d85b461d5c466951b04bbc12bbd.003.1",
+      "observedAt": "2026-12-20T13:09:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dcd12ba9e3796d85b461d5c466951b04bbc12bbd.003.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-dcd12ba9e3796d85b461d5c466951b04bbc12bbd-002-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Northeast Mountains; Okanogan Highlands",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dcd12ba9e3796d85b461d5c466951b04bbc12bbd.002.1",
+      "observedAt": "2026-12-20T13:09:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dcd12ba9e3796d85b461d5c466951b04bbc12bbd.002.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-637d83f069f3fa7dbd6668ad8fc27ea6b4a06403-001-2",
+      "kind": "advisory",
+      "title": "Blizzard Warning — Western Arctic Coast",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.637d83f069f3fa7dbd6668ad8fc27ea6b4a06403.001.2",
+      "observedAt": "2026-12-20T12:08:00-09:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.637d83f069f3fa7dbd6668ad8fc27ea6b4a06403.001.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Extreme"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-29e9feb200963d23ef02f26e57b7570220d5b58a-006-1",
+      "kind": "advisory",
+      "title": "High Wind Watch — Central Laramie Range and Southwest Platte County; South Laramie Range Foothills",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29e9feb200963d23ef02f26e57b7570220d5b58a.006.1",
+      "observedAt": "2026-12-20T14:02:00-07:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29e9feb200963d23ef02f26e57b7570220d5b58a.006.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-29e9feb200963d23ef02f26e57b7570220d5b58a-007-1",
+      "kind": "advisory",
+      "title": "High Wind Watch — South Laramie Range",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29e9feb200963d23ef02f26e57b7570220d5b58a.007.1",
+      "observedAt": "2026-12-20T14:02:00-07:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29e9feb200963d23ef02f26e57b7570220d5b58a.007.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-29e9feb200963d23ef02f26e57b7570220d5b58a-002-2",
+      "kind": "advisory",
+      "title": "High Wind Warning — Ferris/Seminoe/Shirley Mountains",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29e9feb200963d23ef02f26e57b7570220d5b58a.002.2",
+      "observedAt": "2026-12-20T14:02:00-07:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29e9feb200963d23ef02f26e57b7570220d5b58a.002.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-29e9feb200963d23ef02f26e57b7570220d5b58a-003-2",
+      "kind": "advisory",
+      "title": "High Wind Watch — East Platte County",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29e9feb200963d23ef02f26e57b7570220d5b58a.003.2",
+      "observedAt": "2026-12-20T14:02:00-07:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.29e9feb200963d23ef02f26e57b7570220d5b58a.003.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
