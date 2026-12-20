@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-20T21:28:29Z",
+  "checkedAt": "2026-12-20T21:55:14Z",
   "status": "partial",
   "metrics": [
     {
@@ -18,24 +18,6 @@
       "previousPeriod": "2026-09-01",
       "source": "U.S. Census Bureau via FRED",
       "sourceUrl": "https://fred.stlouisfed.org/series/ISRATIO",
-      "publicationFrequency": "monthly",
-      "limitation": "Broad inventory-to-sales context is not item-level supply or verified product availability"
-    },
-    {
-      "id": "fred-RETAILIRSA",
-      "kind": "sector-inventory-ratio",
-      "label": "Retailers inventory-to-sales ratio",
-      "scope": "US retail; contextual only",
-      "unit": "months of sales (ratio)",
-      "value": 1.36,
-      "previous": 1.36,
-      "yearAgo": 1.38,
-      "changeMonthPct": 0.0,
-      "changeYearPct": -1.45,
-      "period": "2026-10-01",
-      "previousPeriod": "2026-09-01",
-      "source": "U.S. Census Bureau via FRED",
-      "sourceUrl": "https://fred.stlouisfed.org/series/RETAILIRSA",
       "publicationFrequency": "monthly",
       "limitation": "Broad inventory-to-sales context is not item-level supply or verified product availability"
     }
@@ -61,8 +43,8 @@
     },
     {
       "id": "fred-RETAILIRSA",
-      "status": "ok",
-      "period": "2026-10-01",
+      "status": "unavailable",
+      "detail": "HTTPError: inventory ratio could not be source-verified",
       "url": "https://fred.stlouisfed.org/series/RETAILIRSA"
     },
     {
@@ -73,10 +55,10 @@
     }
   ],
   "coverage": {
-    "verified": 2,
+    "verified": 1,
     "requested": 5,
     "productSpecificDirectInventory": 0,
-    "sectorContext": 2
+    "sectorContext": 1
   },
   "limitations": [
     "U.S. aggregates cannot be generalized to another country's retail availability.",
