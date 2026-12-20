@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T21:50:50Z",
-  "sourceCheckedAt": "2026-12-19T21:39:17Z",
+  "generatedAt": "2026-12-20T05:44:29Z",
+  "sourceCheckedAt": "2026-12-20T05:36:24Z",
   "model": {
     "status": "partial",
     "name": null,
@@ -9,10 +9,10 @@
   },
   "policy": "Command accepts only fresh, statistically exceptional same-scope metric movements corroborated by a separate publisher and reviewed by AI. Official local weather warnings stay in Early Warning regardless of headline severity. Other outliers remain monitored.",
   "summary": {
-    "observed": 75,
-    "screened": 34,
-    "reviewed": 25,
-    "monitoring": 75,
+    "observed": 68,
+    "screened": 27,
+    "reviewed": 23,
+    "monitoring": 68,
     "elevated": 0,
     "historyReady": 26
   },
@@ -689,25 +689,25 @@
       "group": "global",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-18",
-      "changePct": 6.721,
+      "observedAt": "2026-12-19",
+      "changePct": -3.623,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 0.65,
+      "changePp": -0.37,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 1.24,
-        "medianChange": 0.008,
-        "medianAbsoluteDeviation": 0.347
+        "robustZ": -0.83,
+        "medianChange": 0.072,
+        "medianAbsoluteDeviation": 0.363
       },
       "anomalous": false,
       "needsReview": false,
       "sector": null,
       "corroborated": false,
-      "direction": 1,
+      "direction": -1,
       "status": "monitor",
       "reason": "Movement below review threshold",
       "confidence": "unassessed",
@@ -724,17 +724,17 @@
       "group": "US",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-18",
-      "changePct": 29.89,
+      "observedAt": "2026-12-19",
+      "changePct": -42.482,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 1.89,
+      "changePp": -3.48,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 1.34,
+        "robustZ": -2.61,
         "medianChange": 0.068,
         "medianAbsoluteDeviation": 0.918
       },
@@ -742,7 +742,7 @@
       "needsReview": false,
       "sector": null,
       "corroborated": false,
-      "direction": 1,
+      "direction": -1,
       "status": "monitor",
       "reason": "Movement below review threshold",
       "confidence": "unassessed",
@@ -759,29 +759,29 @@
       "group": "regional:taiwan-strait",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-18",
-      "changePct": 22.115,
+      "observedAt": "2026-12-19",
+      "changePct": -65.0,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 4.58,
-      "screened": false,
+      "changePp": -16.46,
+      "screened": true,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": 0.7,
+        "robustZ": -1.45,
         "medianChange": -2.093,
-        "medianAbsoluteDeviation": 6.443
+        "medianAbsoluteDeviation": 6.666
       },
       "anomalous": false,
-      "needsReview": false,
+      "needsReview": true,
       "sector": null,
       "corroborated": false,
-      "direction": 1,
+      "direction": -1,
       "status": "monitor",
-      "reason": "Movement below review threshold",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "The GPSInterference.com report on the Taiwan Strait aviation GNSS quality anomaly is based on ADS-B-derived estimates and not confirmed jamming. The low robust Z score (-1.45) and median change (-2.093) indicate a moderate anomaly, but the lack of robust corroboration and official alert make it difficult to elevate this to a severe advisory. The evidence is limited and the anomaly is not robustly confirmed, so it is prudent to monitor this observation closely.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
         "https://gpsinterference.com/"
       ],
@@ -794,17 +794,17 @@
       "group": "regional:persian-gulf",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-18",
-      "changePct": -27.308,
+      "observedAt": "2026-12-19",
+      "changePct": 37.566,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": -23.6,
+      "changePp": 23.6,
       "screened": true,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": -1.89,
+        "robustZ": 1.98,
         "medianChange": -0.562,
         "medianAbsoluteDeviation": 8.232
       },
@@ -812,9 +812,9 @@
       "needsReview": true,
       "sector": null,
       "corroborated": false,
-      "direction": -1,
+      "direction": 1,
       "status": "monitor",
-      "reason": "The GPSInterference.com report suggests a regional GNSS quality anomaly in the Persian Gulf, with a low robust Z score (-1.89) and median change of -0.562. While this is concerning, it does not meet the criteria for an elevated metric movement. The anomaly is not corroborated and is not an official advisory, so it is best to monitor the situation without further action.",
+      "reason": "The GPSInterference.com report suggests a regional GNSS quality anomaly in the Persian Gulf, with a robust Z-score of 1.98 and a median change of -0.562. While this is concerning, it is not confirmed as jamming and lacks robust corroboration. The anomaly is not elevated due to the lack of a robust metric and the need for further investigation. The anomaly is monitored for potential escalation.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -829,19 +829,19 @@
       "group": "regional:baltic-sea",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-18",
-      "changePct": 0.822,
+      "observedAt": "2026-12-19",
+      "changePct": 3.586,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": 0.21,
+      "changePp": 0.92,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": -0.02,
-        "medianChange": 0.249,
-        "medianAbsoluteDeviation": 1.197
+        "robustZ": 0.39,
+        "medianChange": 0.205,
+        "medianAbsoluteDeviation": 1.227
       },
       "anomalous": false,
       "needsReview": false,
@@ -864,25 +864,25 @@
       "group": "regional:eastern-mediterranean",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-18",
-      "changePct": -5.373,
+      "observedAt": "2026-12-19",
+      "changePct": 11.801,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": -1.14,
+      "changePp": 2.36,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": -0.16,
+        "robustZ": 0.35,
         "medianChange": 0.023,
-        "medianAbsoluteDeviation": 4.8
+        "medianAbsoluteDeviation": 4.554
       },
       "anomalous": false,
       "needsReview": false,
       "sector": null,
       "corroborated": false,
-      "direction": -1,
+      "direction": 1,
       "status": "monitor",
       "reason": "Movement below review threshold",
       "confidence": "unassessed",
@@ -899,25 +899,25 @@
       "group": "regional:east-asia",
       "source": "GPSInterference.com (ADS-B-derived estimate; not confirmed jamming)",
       "sourceUrl": "https://gpsinterference.com/",
-      "observedAt": "2026-12-18",
-      "changePct": -10.533,
+      "observedAt": "2026-12-19",
+      "changePct": 10.68,
       "compareMode": "percentage-points",
       "changeBps": null,
-      "changePp": -2.62,
+      "changePp": 2.38,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 38,
-        "robustZ": -1.41,
-        "medianChange": 0.124,
-        "medianAbsoluteDeviation": 1.319
+        "robustZ": 1.23,
+        "medianChange": -0.011,
+        "medianAbsoluteDeviation": 1.315
       },
       "anomalous": false,
       "needsReview": false,
       "sector": null,
       "corroborated": false,
-      "direction": -1,
+      "direction": 1,
       "status": "monitor",
       "reason": "Movement below review threshold",
       "confidence": "unassessed",
@@ -926,6 +926,36 @@
         "https://gpsinterference.com/"
       ],
       "gate": "historical-anomaly-needs-independent-corroboration"
+    },
+    {
+      "id": "usgs-us7000u7bn",
+      "kind": "event",
+      "title": "M 5.8 - 34 km ESE of Erciş, Turkey",
+      "group": "global",
+      "source": "USGS Earthquake Hazards Program",
+      "sourceUrl": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn",
+      "observedAt": "2026-12-19T21:36:22Z",
+      "screened": false,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": false,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Official event lead; significance is not established",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": false,
+      "severity": "Observed"
     },
     {
       "id": "usgs-us7000u727",
@@ -1438,13 +1468,13 @@
       "severity": "Known exploited vulnerability"
     },
     {
-      "id": "noaa-kp-2026-12-19T18:00",
+      "id": "noaa-kp-2026-12-20T00:00",
       "kind": "event",
-      "title": "Observed planetary geomagnetic Kp 2.0",
+      "title": "Observed planetary geomagnetic Kp 1.67",
       "group": "global",
       "source": "NOAA Space Weather Prediction Center",
       "sourceUrl": "https://www.swpc.noaa.gov/products/planetary-k-index",
-      "observedAt": "2026-12-19T18:00:00",
+      "observedAt": "2026-12-20T00:00:00",
       "screened": false,
       "fresh": true,
       "baseline": {
@@ -1468,13 +1498,13 @@
       "severity": "Observed"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-bc34fd5281bee057ed8f4ddc1c149f12cf91edf4-002-2",
+      "id": "nws-urn-oid-2-49-0-1-840-0-d6cb532e0fa18f03f8038bec1352cc01ecbcbd6d-002-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Coeur d'Alene Area",
+      "title": "Fire Weather Watch — North Douglas County Below 6000 Feet/Denver/West Adams and Arapahoe Counties/East Broomfield County;",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.002.2",
-      "observedAt": "2026-12-19T13:29:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6cb532e0fa18f03f8038bec1352cc01ecbcbd6d.002.1",
+      "observedAt": "2026-12-19T22:26:00-07:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1491,20 +1521,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.002.2"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6cb532e0fa18f03f8038bec1352cc01ecbcbd6d.002.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-bc34fd5281bee057ed8f4ddc1c149f12cf91edf4-005-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-d6cb532e0fa18f03f8038bec1352cc01ecbcbd6d-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Northern Panhandle; Central Panhandle Mountains",
+      "title": "Fire Weather Watch — Boulder And Jefferson Counties Below 6000 Feet/West Broomfield County",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.005.1",
-      "observedAt": "2026-12-19T13:29:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6cb532e0fa18f03f8038bec1352cc01ecbcbd6d.001.1",
+      "observedAt": "2026-12-19T22:26:00-07:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1521,20 +1551,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.005.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6cb532e0fa18f03f8038bec1352cc01ecbcbd6d.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-bc34fd5281bee057ed8f4ddc1c149f12cf91edf4-004-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-b971494152ac0dec6cac4613252568fe8763c61b-001-3",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Upper Columbia Basin; Spokane Area",
+      "title": "Coastal Flood Warning — San Luis Obispo County Beaches; Santa Barbara County Central Coast Beaches",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.004.1",
-      "observedAt": "2026-12-19T13:29:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b971494152ac0dec6cac4613252568fe8763c61b.001.3",
+      "observedAt": "2026-12-19T21:04:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1551,20 +1581,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.004.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b971494152ac0dec6cac4613252568fe8763c61b.001.3"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-bc34fd5281bee057ed8f4ddc1c149f12cf91edf4-003-2",
+      "id": "nws-urn-oid-2-49-0-1-840-0-138bf19e0c7976bee1d418a410809cdd742e0757-002-2",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Northeast Mountains; Okanogan Highlands",
+      "title": "Storm Warning — Coastal waters from Cape Mendocino to Pt. Arena CA out 10 nm",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.003.2",
-      "observedAt": "2026-12-19T13:29:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.138bf19e0c7976bee1d418a410809cdd742e0757.002.2",
+      "observedAt": "2026-12-19T20:59:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1581,20 +1611,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.003.2"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.138bf19e0c7976bee1d418a410809cdd742e0757.002.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-bc34fd5281bee057ed8f4ddc1c149f12cf91edf4-006-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-138bf19e0c7976bee1d418a410809cdd742e0757-004-2",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Central Chelan County; Western Chelan County; Western Okanogan County",
+      "title": "Storm Warning — Waters from Cape Mendocino to Pt. Arena CA from 10 to 60 nm",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.006.1",
-      "observedAt": "2026-12-19T13:29:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.138bf19e0c7976bee1d418a410809cdd742e0757.004.2",
+      "observedAt": "2026-12-19T20:59:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1611,20 +1641,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.006.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.138bf19e0c7976bee1d418a410809cdd742e0757.004.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-bc34fd5281bee057ed8f4ddc1c149f12cf91edf4-001-2",
+      "id": "nws-urn-oid-2-49-0-1-840-0-138bf19e0c7976bee1d418a410809cdd742e0757-001-2",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Wenatchee Area; Waterville Plateau",
+      "title": "Storm Warning — Coastal waters from Pt. St. George to Cape Mendocino CA out 10 nm",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.001.2",
-      "observedAt": "2026-12-19T13:29:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.138bf19e0c7976bee1d418a410809cdd742e0757.001.2",
+      "observedAt": "2026-12-19T20:59:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1641,20 +1671,110 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc34fd5281bee057ed8f4ddc1c149f12cf91edf4.001.2"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.138bf19e0c7976bee1d418a410809cdd742e0757.001.2"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4df494f31ac1ad2e84759cba615f689b708b7c33-004-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-138bf19e0c7976bee1d418a410809cdd742e0757-003-2",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Southern Trinity",
+      "title": "Storm Warning — Waters from Pt. St. George to Cape Mendocino CA from 10 to 60 nm",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.004.1",
-      "observedAt": "2026-12-19T13:15:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.138bf19e0c7976bee1d418a410809cdd742e0757.003.2",
+      "observedAt": "2026-12-19T20:59:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.138bf19e0c7976bee1d418a410809cdd742e0757.003.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8-003-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Simcoe Highlands",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.003.1",
+      "observedAt": "2026-12-19T20:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.003.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8-002-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Northwest Blue Mountains",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.002.1",
+      "observedAt": "2026-12-19T20:48:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.002.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8-005-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — East Slopes of the Oregon Cascades",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.005.1",
+      "observedAt": "2026-12-19T20:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1671,20 +1791,20 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.004.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.005.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4df494f31ac1ad2e84759cba615f689b708b7c33-003-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Southeastern Interior Humboldt",
+      "title": "Winter Storm Warning — Kittitas Valley; Yakima Valley",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.003.1",
-      "observedAt": "2026-12-19T13:15:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.001.1",
+      "observedAt": "2026-12-19T20:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1701,20 +1821,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.003.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4df494f31ac1ad2e84759cba615f689b708b7c33-005-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8-004-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Northeastern Trinity",
+      "title": "Winter Storm Warning — Upper Slopes of the Eastern Washington Cascades Crest; Lower Slopes of the Eastern Washington Cascad",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.005.1",
-      "observedAt": "2026-12-19T13:15:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.004.1",
+      "observedAt": "2026-12-19T20:48:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1731,20 +1851,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.005.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c66690b01d58bbf6c6abee11d8e2fda7d5bee5d8.004.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4df494f31ac1ad2e84759cba615f689b708b7c33-002-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-4d158ede4c43aee927237e773975cf5be8191d9a-002-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Northeastern Interior Humboldt",
+      "title": "High Wind Watch — Central Coast of Oregon",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.002.1",
-      "observedAt": "2026-12-19T13:15:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4d158ede4c43aee927237e773975cf5be8191d9a.002.1",
+      "observedAt": "2026-12-19T20:25:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1761,20 +1881,140 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4d158ede4c43aee927237e773975cf5be8191d9a.002.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-4df494f31ac1ad2e84759cba615f689b708b7c33-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-4f70aaee24389dfb67bf4320eeeef7b86701dc96-002-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Interior Del Norte",
+      "title": "Winter Storm Warning — South Washington Cascade Foothills",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.001.1",
-      "observedAt": "2026-12-19T13:15:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.002.1",
+      "observedAt": "2026-12-19T20:20:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.002.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4f70aaee24389dfb67bf4320eeeef7b86701dc96-007-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — North Oregon Cascades; Cascades of Marion and Linn Counties; Cascades of Lane County",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.007.1",
+      "observedAt": "2026-12-19T20:20:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.007.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4f70aaee24389dfb67bf4320eeeef7b86701dc96-003-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — South Washington Cascades",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.003.1",
+      "observedAt": "2026-12-19T20:20:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.003.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4f70aaee24389dfb67bf4320eeeef7b86701dc96-005-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — North Oregon Coast Range",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.005.1",
+      "observedAt": "2026-12-19T20:20:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.005.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4f70aaee24389dfb67bf4320eeeef7b86701dc96-004-1",
+      "kind": "advisory",
+      "title": "Winter Storm Warning — Upper Hood River Valley",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.004.1",
+      "observedAt": "2026-12-19T20:20:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1791,110 +2031,20 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4df494f31ac1ad2e84759cba615f689b708b7c33.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.004.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-b0199a4740406caeaf798ffb74afee221abe0f6f-002-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-4f70aaee24389dfb67bf4320eeeef7b86701dc96-006-1",
       "kind": "advisory",
-      "title": "High Wind Watch — Southern Big Horn; Bighorn Canyon; Northeast Bighorn Mountains; Sheridan Foothills",
+      "title": "Winter Storm Warning — West Columbia River Gorge of Oregon above 500 ft; Clackamas County Cascade Foothills; Cascade Foothi",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b0199a4740406caeaf798ffb74afee221abe0f6f.002.1",
-      "observedAt": "2026-12-19T13:51:00-07:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b0199a4740406caeaf798ffb74afee221abe0f6f.002.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-b0199a4740406caeaf798ffb74afee221abe0f6f-001-1",
-      "kind": "advisory",
-      "title": "High Wind Watch — Red Lodge Foothills",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b0199a4740406caeaf798ffb74afee221abe0f6f.001.1",
-      "observedAt": "2026-12-19T13:51:00-07:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b0199a4740406caeaf798ffb74afee221abe0f6f.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-f9138551b1978da0c89dd533739f1e3f2348496d-001-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — Western Siskiyou County",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.001.1",
-      "observedAt": "2026-12-19T12:43:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-f9138551b1978da0c89dd533739f1e3f2348496d-002-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — Central Siskiyou County",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.002.1",
-      "observedAt": "2026-12-19T12:43:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.006.1",
+      "observedAt": "2026-12-19T20:20:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1911,20 +2061,20 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.006.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-f9138551b1978da0c89dd533739f1e3f2348496d-003-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-4f70aaee24389dfb67bf4320eeeef7b86701dc96-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Eastern Curry County and Josephine County",
+      "title": "Winter Storm Warning — Willapa Hills",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.003.1",
-      "observedAt": "2026-12-19T12:43:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.001.1",
+      "observedAt": "2026-12-19T20:20:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1941,20 +2091,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.003.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f70aaee24389dfb67bf4320eeeef7b86701dc96.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-f9138551b1978da0c89dd533739f1e3f2348496d-005-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-bb6511226d6ed3160fc318c5d042efdf7cdbdbed-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — South Central Siskiyou County; North Central and Southeast Siskiyou County",
+      "title": "Winter Storm Warning — Yosemite NP outside of the valley; Upper San Joaquin River; Kaiser to Rodgers Ridge; Kings Canyon NP",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.005.1",
-      "observedAt": "2026-12-19T12:43:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bb6511226d6ed3160fc318c5d042efdf7cdbdbed.001.1",
+      "observedAt": "2026-12-19T19:36:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1971,20 +2121,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.005.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bb6511226d6ed3160fc318c5d042efdf7cdbdbed.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-f9138551b1978da0c89dd533739f1e3f2348496d-004-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-8cdc063f0fe1a04b93a3a7984902a87e2e18d0a1-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Jackson County",
+      "title": "High Wind Warning — Mojave Desert Slopes",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.004.1",
-      "observedAt": "2026-12-19T12:43:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cdc063f0fe1a04b93a3a7984902a87e2e18d0a1.001.1",
+      "observedAt": "2026-12-19T19:35:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2001,20 +2151,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.004.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cdc063f0fe1a04b93a3a7984902a87e2e18d0a1.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-f9138551b1978da0c89dd533739f1e3f2348496d-007-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-90e5086a8d0fb9162ad734ddd6df66f6b79f310b-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Eastern Douglas County Foothills; South Central Oregon Cascades; Siskiyou Mountains and Southern Ore",
+      "title": "High Wind Watch — Northern Campbell; Southern Campbell",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.007.1",
-      "observedAt": "2026-12-19T12:43:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.90e5086a8d0fb9162ad734ddd6df66f6b79f310b.001.1",
+      "observedAt": "2026-12-19T20:33:00-07:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2031,367 +2181,7 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.007.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-f9138551b1978da0c89dd533739f1e3f2348496d-006-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — Central Douglas County",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.006.1",
-      "observedAt": "2026-12-19T12:43:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9138551b1978da0c89dd533739f1e3f2348496d.006.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-032df20a41ea775aff11e3c8a1b076469591fd60-001-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — Cascades of Snohomish and Northern King Counties; Cascades of Southern King County; Cascades of Pier",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.032df20a41ea775aff11e3c8a1b076469591fd60.001.1",
-      "observedAt": "2026-12-19T12:14:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.032df20a41ea775aff11e3c8a1b076469591fd60.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-0889c4318d30ff379d532ee0dd5302a524a1752e-003-1",
-      "kind": "advisory",
-      "title": "High Wind Warning — Southwestern Humboldt; Northeastern Interior Humboldt; Southeastern Interior Humboldt",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.003.1",
-      "observedAt": "2026-12-19T12:05:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.003.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-0889c4318d30ff379d532ee0dd5302a524a1752e-004-1",
-      "kind": "advisory",
-      "title": "High Wind Warning — Coastal Mendocino",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.004.1",
-      "observedAt": "2026-12-19T12:05:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.004.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-0889c4318d30ff379d532ee0dd5302a524a1752e-005-1",
-      "kind": "advisory",
-      "title": "High Wind Warning — Northwestern Interior Mendocino; Southwestern Interior Mendocino; Southeastern Interior Mendocino",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.005.1",
-      "observedAt": "2026-12-19T12:05:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.005.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-0889c4318d30ff379d532ee0dd5302a524a1752e-001-1",
-      "kind": "advisory",
-      "title": "High Wind Warning — Coastal Del Norte; Interior Del Norte",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.001.1",
-      "observedAt": "2026-12-19T12:05:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-0889c4318d30ff379d532ee0dd5302a524a1752e-002-1",
-      "kind": "advisory",
-      "title": "High Wind Warning — Northern Coastal Humboldt",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.002.1",
-      "observedAt": "2026-12-19T12:05:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0889c4318d30ff379d532ee0dd5302a524a1752e.002.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-6a4075033b2add6c2de379478fdfb570968a5e23-002-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — Southern High Plains",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6a4075033b2add6c2de379478fdfb570968a5e23.002.1",
-      "observedAt": "2026-12-19T13:04:00-07:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6a4075033b2add6c2de379478fdfb570968a5e23.002.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-6a4075033b2add6c2de379478fdfb570968a5e23-004-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — Northern High Plains",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6a4075033b2add6c2de379478fdfb570968a5e23.004.1",
-      "observedAt": "2026-12-19T13:04:00-07:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6a4075033b2add6c2de379478fdfb570968a5e23.004.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-6a4075033b2add6c2de379478fdfb570968a5e23-003-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — East Glacier Park Region",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6a4075033b2add6c2de379478fdfb570968a5e23.003.1",
-      "observedAt": "2026-12-19T13:04:00-07:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6a4075033b2add6c2de379478fdfb570968a5e23.003.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-6a4075033b2add6c2de379478fdfb570968a5e23-001-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — Southern Rocky Mountain Front",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6a4075033b2add6c2de379478fdfb570968a5e23.001.1",
-      "observedAt": "2026-12-19T13:04:00-07:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6a4075033b2add6c2de379478fdfb570968a5e23.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-c6a6287fcac617371439bc0243b10b2bd1944b40-002-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — Absaroka/Beartooth Mountains; Crazy Mountains",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c6a6287fcac617371439bc0243b10b2bd1944b40.002.1",
-      "observedAt": "2026-12-19T12:54:00-07:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c6a6287fcac617371439bc0243b10b2bd1944b40.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.90e5086a8d0fb9162ad734ddd6df66f6b79f310b.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
