@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-20T21:55:14Z",
+  "checkedAt": "2026-12-21T05:18:44Z",
   "status": "partial",
   "metrics": [
     {
@@ -20,6 +20,42 @@
       "sourceUrl": "https://fred.stlouisfed.org/series/ISRATIO",
       "publicationFrequency": "monthly",
       "limitation": "Broad inventory-to-sales context is not item-level supply or verified product availability"
+    },
+    {
+      "id": "fred-MNFCTRIRSA",
+      "kind": "sector-inventory-ratio",
+      "label": "Manufacturers inventory-to-sales ratio",
+      "scope": "US manufacturing; contextual only",
+      "unit": "months of sales (ratio)",
+      "value": 1.45,
+      "previous": 1.46,
+      "yearAgo": 1.56,
+      "changeMonthPct": -0.68,
+      "changeYearPct": -7.05,
+      "period": "2026-10-01",
+      "previousPeriod": "2026-09-01",
+      "source": "U.S. Census Bureau via FRED",
+      "sourceUrl": "https://fred.stlouisfed.org/series/MNFCTRIRSA",
+      "publicationFrequency": "monthly",
+      "limitation": "Broad inventory-to-sales context is not item-level supply or verified product availability"
+    },
+    {
+      "id": "fred-MRTSIR4400AUSS",
+      "kind": "sector-inventory-ratio",
+      "label": "Retail inventory-to-sales ratio excluding motor vehicles",
+      "scope": "US non-auto retail; contextual only",
+      "unit": "months of sales (ratio)",
+      "value": 1.18,
+      "previous": 1.18,
+      "yearAgo": 1.22,
+      "changeMonthPct": 0.0,
+      "changeYearPct": -3.28,
+      "period": "2026-10-01",
+      "previousPeriod": "2026-09-01",
+      "source": "U.S. Census Bureau via FRED",
+      "sourceUrl": "https://fred.stlouisfed.org/series/MRTSIR4400AUSS",
+      "publicationFrequency": "monthly",
+      "limitation": "Broad inventory-to-sales context is not item-level supply or verified product availability"
     }
   ],
   "sources": [
@@ -37,8 +73,8 @@
     },
     {
       "id": "fred-MNFCTRIRSA",
-      "status": "unavailable",
-      "detail": "HTTPError: inventory ratio could not be source-verified",
+      "status": "ok",
+      "period": "2026-10-01",
       "url": "https://fred.stlouisfed.org/series/MNFCTRIRSA"
     },
     {
@@ -49,16 +85,16 @@
     },
     {
       "id": "fred-MRTSIR4400AUSS",
-      "status": "unavailable",
-      "detail": "HTTPError: inventory ratio could not be source-verified",
+      "status": "ok",
+      "period": "2026-10-01",
       "url": "https://fred.stlouisfed.org/series/MRTSIR4400AUSS"
     }
   ],
   "coverage": {
-    "verified": 1,
+    "verified": 3,
     "requested": 5,
     "productSpecificDirectInventory": 0,
-    "sectorContext": 1
+    "sectorContext": 3
   },
   "limitations": [
     "U.S. aggregates cannot be generalized to another country's retail availability.",
