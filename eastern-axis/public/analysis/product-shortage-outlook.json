@@ -1,35 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T14:55:48Z",
-  "sourceCheckedAt": "2026-12-21T06:14:39Z",
+  "generatedAt": "2026-12-21T16:08:04Z",
+  "sourceCheckedAt": "2026-12-21T16:07:38Z",
   "status": "partial",
   "inventoryContext": {
-    "checkedAt": "2026-12-21T14:55:48Z",
+    "checkedAt": "2026-12-21T16:08:03Z",
     "directProducts": 0,
-    "sectorRatios": [
-      {
-        "kind": "sector-context",
-        "title": "Total business inventory-to-sales ratio",
-        "publisher": "U.S. Census Bureau via FRED",
-        "url": "https://fred.stlouisfed.org/series/ISRATIO",
-        "period": "2026-10-01",
-        "value": 1.33,
-        "unit": "months of sales (ratio)",
-        "scope": "All US industries; contextual only",
-        "note": "U.S. sector context only; not evidence of product shortages"
-      },
-      {
-        "kind": "sector-context",
-        "title": "Retailers inventory-to-sales ratio",
-        "publisher": "U.S. Census Bureau via FRED",
-        "url": "https://fred.stlouisfed.org/series/RETAILIRSA",
-        "period": "2026-10-01",
-        "value": 1.36,
-        "unit": "months of sales (ratio)",
-        "scope": "US retail; contextual only",
-        "note": "U.S. sector context only; not evidence of product shortages"
-      }
-    ],
+    "sectorRatios": [],
     "sources": [
       {
         "id": "eia-wpsr-table5",
@@ -39,8 +16,8 @@
       },
       {
         "id": "fred-ISRATIO",
-        "status": "ok",
-        "period": "2026-10-01",
+        "status": "unavailable",
+        "detail": "HTTPError: inventory ratio could not be source-verified",
         "url": "https://fred.stlouisfed.org/series/ISRATIO"
       },
       {
@@ -51,8 +28,8 @@
       },
       {
         "id": "fred-RETAILIRSA",
-        "status": "ok",
-        "period": "2026-10-01",
+        "status": "unavailable",
+        "detail": "HTTPError: inventory ratio could not be source-verified",
         "url": "https://fred.stlouisfed.org/series/RETAILIRSA"
       },
       {
@@ -82,7 +59,7 @@
     "inputCostWatch": 1,
     "transitWatch": 0,
     "inventoryWatch": 0,
-    "inventoryFeeds": 2,
+    "inventoryFeeds": 0,
     "dataGaps": 2,
     "commandEligible": 0,
     "modelReviewed": 1
@@ -138,7 +115,7 @@
       ],
       "modelAssessment": {
         "decision": "investigate",
-        "rationale": "The input price change of -9.7% is significant and warrants further investigation into the underlying factors affecting the market, including potential supply chain disruptions or changes in demand.",
+        "rationale": "The input price change of -9.7% over the past period suggests a potential price spike, which could indicate a shortage of sugar-containing foods. Given the low score and the lack of inventory stock screen information, further investigation is warranted to confirm the situation.",
         "sourceEvidenceIds": [
           "https://www.fao.org/worldfoodsituation/foodpricesindex"
         ]
@@ -869,5 +846,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2026-12-21T14:56:53Z"
+  "reviewedAt": "2026-12-21T16:08:59Z"
 }
