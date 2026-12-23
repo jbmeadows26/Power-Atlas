@@ -3,7 +3,7 @@
     {
       "id": "regional_http",
       "source": "Globalping community probes",
-      "status": "sampled",
+      "status": "unavailable",
       "title": "Regional unauthenticated HTTP probes"
     },
     {
@@ -121,27 +121,8 @@
       "title": "Threat-actor claims / underground corroboration"
     }
   ],
-  "checkedAt": "2026-12-22T21:56:21.396032Z",
+  "checkedAt": "2026-12-23T02:17:10.578658Z",
   "history": [
-    {
-      "alerts": 0,
-      "checkedAt": "2026-12-06T02:46:00.509590Z",
-      "errors": 0,
-      "observed": 13,
-      "samples": {
-        "cloudflare-edge.dnsMs": 7.0,
-        "cloudflare-edge.handshakeMs": 26.6,
-        "github-web.dnsMs": 2.6,
-        "github-web.handshakeMs": 55.2,
-        "google-identity.dnsMs": 2.8,
-        "google-identity.handshakeMs": 46.2,
-        "microsoft-identity.dnsMs": 6.5,
-        "microsoft-identity.handshakeMs": 119.6,
-        "ripe-cloudflare.bgpUpdateCount": 0.0,
-        "ripe-google.bgpUpdateCount": 0.0
-      },
-      "screenings": 0
-    },
     {
       "alerts": 0,
       "checkedAt": "2026-12-06T11:49:22.145062Z",
@@ -1028,6 +1009,25 @@
         "ripe-google.bgpUpdateCount": 1.0
       },
       "screenings": 0
+    },
+    {
+      "alerts": 0,
+      "checkedAt": "2026-12-23T02:17:10.578658Z",
+      "errors": 0,
+      "observed": 9,
+      "samples": {
+        "cloudflare-edge.dnsMs": 1.1,
+        "cloudflare-edge.handshakeMs": 27.8,
+        "github-web.dnsMs": 0.6,
+        "github-web.handshakeMs": 43.9,
+        "google-identity.dnsMs": 1.4,
+        "google-identity.handshakeMs": 41.8,
+        "microsoft-identity.dnsMs": 78.2,
+        "microsoft-identity.handshakeMs": 246.8,
+        "ripe-cloudflare.bgpUpdateCount": 1.0,
+        "ripe-google.bgpUpdateCount": 1.0
+      },
+      "screenings": 0
     }
   ],
   "incidents": [],
@@ -1046,10 +1046,10 @@
   "observations": [
     {
       "category": "dns_tls",
-      "certDaysRemaining": 80.1,
-      "checkedAt": "2026-12-22T21:56:06.074325Z",
-      "dnsMs": 26.9,
-      "handshakeMs": 37.5,
+      "certDaysRemaining": 79.9,
+      "checkedAt": "2026-12-23T02:17:01.997135Z",
+      "dnsMs": 78.2,
+      "handshakeMs": 246.8,
       "id": "microsoft-identity",
       "provider": "microsoft",
       "scope": "one GitHub-hosted runner, not worldwide",
@@ -1060,10 +1060,10 @@
     },
     {
       "category": "dns_tls",
-      "certDaysRemaining": 61.4,
-      "checkedAt": "2026-12-22T21:56:06.154659Z",
-      "dnsMs": 16.8,
-      "handshakeMs": 31.9,
+      "certDaysRemaining": 61.3,
+      "checkedAt": "2026-12-23T02:17:02.405162Z",
+      "dnsMs": 1.4,
+      "handshakeMs": 41.8,
       "id": "google-identity",
       "provider": "google",
       "scope": "one GitHub-hosted runner, not worldwide",
@@ -1074,10 +1074,10 @@
     },
     {
       "category": "dns_tls",
-      "certDaysRemaining": 52.5,
-      "checkedAt": "2026-12-22T21:56:06.203924Z",
-      "dnsMs": 12.4,
-      "handshakeMs": 32.5,
+      "certDaysRemaining": 52.3,
+      "checkedAt": "2026-12-23T02:17:02.448944Z",
+      "dnsMs": 1.1,
+      "handshakeMs": 27.8,
       "id": "cloudflare-edge",
       "provider": "cloudflare",
       "scope": "one GitHub-hosted runner, not worldwide",
@@ -1088,10 +1088,10 @@
     },
     {
       "category": "dns_tls",
-      "certDaysRemaining": 36.1,
-      "checkedAt": "2026-12-22T21:56:06.249256Z",
-      "dnsMs": 8.0,
-      "handshakeMs": 33.6,
+      "certDaysRemaining": 35.9,
+      "checkedAt": "2026-12-23T02:17:02.478170Z",
+      "dnsMs": 0.6,
+      "handshakeMs": 43.9,
       "id": "github-web",
       "provider": "github",
       "scope": "one GitHub-hosted runner, not worldwide",
@@ -1102,257 +1102,61 @@
     },
     {
       "category": "regional_http",
-      "checkedAt": "2026-12-22T21:56:06.291284Z",
-      "failedRegions": 0,
+      "checkedAt": "2026-12-23T02:17:02.523027Z",
+      "detail": "HTTPError: HTTP Error 403: Forbidden",
       "id": "globalping-microsoft",
       "provider": "microsoft",
-      "regions": [
-        {
-          "asn": 36352,
-          "country": "US",
-          "httpStatus": 200,
-          "latencyMs": 261,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 24940,
-          "country": "DE",
-          "httpStatus": 200,
-          "latencyMs": 144,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 16509,
-          "country": "SG",
-          "httpStatus": 200,
-          "latencyMs": 95,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 31898,
-          "country": "BR",
-          "httpStatus": 200,
-          "latencyMs": 181,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 37153,
-          "country": "ZA",
-          "httpStatus": 200,
-          "latencyMs": 808,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 31898,
-          "country": "AU",
-          "httpStatus": 200,
-          "latencyMs": 33,
-          "probeStatus": "finished",
-          "state": "reachable"
-        }
-      ],
+      "regions": [],
       "scope": "Unauthenticated HEAD from US, DE, SG, BR, ZA and AU; not login / MAPI / EAS success",
       "source": "Globalping community probes",
       "sourceUrl": "https://globalping.io/",
-      "status": "observed",
+      "status": "unavailable",
       "title": "login.microsoftonline.com external HTTP reachability"
     },
     {
       "category": "regional_http",
-      "checkedAt": "2026-12-22T21:56:08.844838Z",
-      "failedRegions": 0,
+      "checkedAt": "2026-12-23T02:17:02.940585Z",
+      "detail": "HTTPError: HTTP Error 403: Forbidden",
       "id": "globalping-google",
       "provider": "google",
-      "regions": [
-        {
-          "asn": 36352,
-          "country": "US",
-          "httpStatus": 302,
-          "latencyMs": 71,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 24940,
-          "country": "DE",
-          "httpStatus": 302,
-          "latencyMs": 45,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 14061,
-          "country": "SG",
-          "httpStatus": 302,
-          "latencyMs": 21,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 31898,
-          "country": "BR",
-          "httpStatus": 302,
-          "latencyMs": 326,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 37153,
-          "country": "ZA",
-          "httpStatus": 302,
-          "latencyMs": 2384,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 31898,
-          "country": "AU",
-          "httpStatus": 302,
-          "latencyMs": 305,
-          "probeStatus": "finished",
-          "state": "reachable"
-        }
-      ],
+      "regions": [],
       "scope": "Unauthenticated HEAD from US, DE, SG, BR, ZA and AU; not login / MAPI / EAS success",
       "source": "Globalping community probes",
       "sourceUrl": "https://globalping.io/",
-      "status": "observed",
+      "status": "unavailable",
       "title": "accounts.google.com external HTTP reachability"
     },
     {
       "category": "regional_http",
-      "checkedAt": "2026-12-22T21:56:12.952262Z",
-      "failedRegions": 0,
+      "checkedAt": "2026-12-23T02:17:03.305962Z",
+      "detail": "HTTPError: HTTP Error 403: Forbidden",
       "id": "globalping-cloudflare",
       "provider": "cloudflare",
-      "regions": [
-        {
-          "asn": 36352,
-          "country": "US",
-          "httpStatus": 200,
-          "latencyMs": 143,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 24940,
-          "country": "DE",
-          "httpStatus": 200,
-          "latencyMs": 62,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 8888,
-          "country": "SG",
-          "httpStatus": 200,
-          "latencyMs": 204,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 31898,
-          "country": "BR",
-          "httpStatus": 200,
-          "latencyMs": 188,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 37153,
-          "country": "ZA",
-          "httpStatus": 200,
-          "latencyMs": 255,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 31898,
-          "country": "AU",
-          "httpStatus": 200,
-          "latencyMs": 43,
-          "probeStatus": "finished",
-          "state": "reachable"
-        }
-      ],
+      "regions": [],
       "scope": "Unauthenticated HEAD from US, DE, SG, BR, ZA and AU; not login / MAPI / EAS success",
       "source": "Globalping community probes",
       "sourceUrl": "https://globalping.io/",
-      "status": "observed",
+      "status": "unavailable",
       "title": "www.cloudflare.com external HTTP reachability"
     },
     {
       "category": "regional_http",
-      "checkedAt": "2026-12-22T21:56:15.564003Z",
-      "failedRegions": 0,
+      "checkedAt": "2026-12-23T02:17:03.674576Z",
+      "detail": "HTTPError: HTTP Error 403: Forbidden",
       "id": "globalping-github",
       "provider": "github",
-      "regions": [
-        {
-          "asn": 36352,
-          "country": "US",
-          "httpStatus": 200,
-          "latencyMs": 209,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 24940,
-          "country": "DE",
-          "httpStatus": 200,
-          "latencyMs": 25,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 8888,
-          "country": "SG",
-          "httpStatus": 200,
-          "latencyMs": 22,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 31898,
-          "country": "BR",
-          "httpStatus": 200,
-          "latencyMs": 21,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 37153,
-          "country": "ZA",
-          "httpStatus": 200,
-          "latencyMs": 26,
-          "probeStatus": "finished",
-          "state": "reachable"
-        },
-        {
-          "asn": 31898,
-          "country": "AU",
-          "httpStatus": 200,
-          "latencyMs": 19,
-          "probeStatus": "finished",
-          "state": "reachable"
-        }
-      ],
+      "regions": [],
       "scope": "Unauthenticated HEAD from US, DE, SG, BR, ZA and AU; not login / MAPI / EAS success",
       "source": "Globalping community probes",
       "sourceUrl": "https://globalping.io/",
-      "status": "observed",
+      "status": "unavailable",
       "title": "github.com external HTTP reachability"
     },
     {
       "bgpUpdateCount": 1,
       "bgpWindowHours": 1,
       "category": "bgp_rpki",
-      "checkedAt": "2026-12-22T21:56:18.216987Z",
+      "checkedAt": "2026-12-23T02:17:04.039068Z",
       "expectedOrigin": "AS13335",
       "id": "ripe-cloudflare",
       "prefix": "1.1.1.0/24",
@@ -1368,7 +1172,7 @@
       "bgpUpdateCount": 1,
       "bgpWindowHours": 1,
       "category": "bgp_rpki",
-      "checkedAt": "2026-12-22T21:56:20.120961Z",
+      "checkedAt": "2026-12-23T02:17:05.177596Z",
       "expectedOrigin": "AS15169",
       "id": "ripe-google",
       "prefix": "8.8.8.0/24",
@@ -1382,7 +1186,7 @@
     },
     {
       "category": "traffic",
-      "checkedAt": "2026-12-22T21:56:20.812409Z",
+      "checkedAt": "2026-12-23T02:17:09.513687Z",
       "id": "radar-traffic",
       "provider": "cloudflare",
       "scope": "Radar observational coverage, not global exhaustive coverage",
@@ -1393,17 +1197,17 @@
     },
     {
       "category": "grid_frequency",
-      "checkedAt": "2026-12-22T21:56:20.812437Z",
-      "deviationHz": 0.127,
+      "checkedAt": "2026-12-23T02:17:09.513716Z",
+      "deviationHz": 0.119,
       "expectedHz": 50.0,
-      "frequencyHz": 50.127,
+      "frequencyHz": 50.119,
       "id": "elexon-gb-frequency",
       "provider": "elexon",
-      "sampleAgeSeconds": 36,
-      "sampleCount": 78,
+      "sampleAgeSeconds": 85,
+      "sampleCount": 75,
       "scope": "Great Britain only. Frequency is not UPS availability, load shedding or worldwide grid state.",
       "source": "Elexon BMRS / National Energy System Operator",
-      "sourceTime": "2026-12-22T21:55:45Z",
+      "sourceTime": "2026-12-23T02:15:45Z",
       "sourceUrl": "https://bmrs.elexon.co.uk/rolling-system-frequency",
       "status": "observed",
       "title": "Great Britain transmission grid frequency",
@@ -1411,7 +1215,7 @@
     },
     {
       "category": "ixp_directory",
-      "checkedAt": "2026-12-22T21:56:21.203779Z",
+      "checkedAt": "2026-12-23T02:17:10.230721Z",
       "exchange": "AMS-IX",
       "exchangeId": 26,
       "id": "peeringdb-amsix",
@@ -1424,10 +1228,10 @@
     },
     {
       "category": "pki_transport",
-      "checkedAt": "2026-12-22T21:56:21.372373Z",
+      "checkedAt": "2026-12-23T02:17:10.548269Z",
       "httpStatus": 200,
       "id": "gts-crl-transport",
-      "latencyMs": 23.5,
+      "latencyMs": 30.2,
       "provider": "google-trust-services",
       "requestMethod": "HEAD",
       "scope": "HTTP HEAD to a pinned official root CRL distribution point. No OCSP query, signature validation, revocation decision, or CA request-volume monitoring.",
@@ -1437,7 +1241,7 @@
       "title": "Google Trust Services CRL transport"
     }
   ],
-  "sampledCount": 13,
+  "sampledCount": 9,
   "schemaVersion": 1,
   "screeningSignals": [],
   "status": "sampled-no-correlated-alert",
