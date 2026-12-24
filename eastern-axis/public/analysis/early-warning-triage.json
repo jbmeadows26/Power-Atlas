@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T06:50:50Z",
-  "sourceCheckedAt": "2026-12-24T06:40:16Z",
+  "generatedAt": "2026-12-24T14:30:09Z",
+  "sourceCheckedAt": "2026-12-24T14:21:32Z",
   "model": {
     "status": "partial",
     "name": null,
@@ -11,7 +11,7 @@
   "summary": {
     "observed": 79,
     "screened": 39,
-    "reviewed": 25,
+    "reviewed": 22,
     "monitoring": 79,
     "elevated": 0,
     "historyReady": 26
@@ -24,25 +24,25 @@
       "group": "US",
       "source": "Federal Reserve Bank of New York",
       "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/sofr",
-      "observedAt": "2026-12-22",
-      "changePct": 0.0,
+      "observedAt": "2026-12-23",
+      "changePct": 0.48,
       "compareMode": "basis-points",
-      "changeBps": 0.0,
+      "changeBps": 2.0,
       "changePp": null,
       "screened": false,
       "fresh": true,
       "baseline": {
         "status": "assessable",
         "sampleSize": 8,
-        "robustZ": 0.0,
-        "medianChange": 0.0,
+        "robustZ": 1.12,
+        "medianChange": -0.5,
         "medianAbsoluteDeviation": 1.5
       },
       "anomalous": false,
       "needsReview": false,
       "sector": null,
       "corroborated": false,
-      "direction": -1,
+      "direction": 1,
       "status": "monitor",
       "reason": "Movement below review threshold",
       "confidence": "unassessed",
@@ -59,8 +59,8 @@
       "group": "US",
       "source": "Federal Reserve Bank of New York",
       "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/sofr",
-      "observedAt": "2026-12-22",
-      "changePct": 0.649,
+      "observedAt": "2026-12-23",
+      "changePct": -0.43,
       "compareMode": "percent",
       "changeBps": null,
       "changePp": null,
@@ -69,15 +69,15 @@
       "baseline": {
         "status": "assessable",
         "sampleSize": 8,
-        "robustZ": 0.5,
+        "robustZ": -0.06,
         "medianChange": -0.352,
-        "medianAbsoluteDeviation": 1.344
+        "medianAbsoluteDeviation": 0.931
       },
       "anomalous": false,
       "needsReview": false,
       "sector": null,
       "corroborated": false,
-      "direction": 1,
+      "direction": -1,
       "status": "monitor",
       "reason": "Movement below review threshold",
       "confidence": "unassessed",
@@ -114,9 +114,9 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "The source-linked evidence shows a robust Z-score of -3.36, indicating a significant deviation from the historical median change of -0.496. However, the low sample size (34) and the median absolute deviation of 4.668 suggest that the observed trend is not robustly supported. The source is a World Bank Pink Sheet, which may not be a reliable source for oil prices. Therefore, the decision is to monitor this observation without elevating it to a severe or extreme advisory.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
         "https://www.worldbank.org/en/research/commodity-markets"
       ],
@@ -219,7 +219,7 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The evidence provided is sourced from the World Bank Pink Sheet, which is a reputable source. However, the data shows a median change of -0.77, which is relatively small and within the median absolute deviation of 2.893. This suggests that the data is not significantly anomalous, but it is also not robust enough to be considered reliable. Therefore, the decision is to monitor the situation closely.",
+      "reason": "The data shows a slight negative trend over the past few years, with a median change of -0.77 and a median absolute deviation of 2.893. While this is not a significant change, it could be due to various factors such as weather conditions, market demand, or supply chain disruptions. Further monitoring and analysis are recommended to understand the underlying causes and potential future trends.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -814,7 +814,7 @@
       "corroborated": false,
       "direction": -1,
       "status": "monitor",
-      "reason": "The evidence provided is based on an ADS-B-derived estimate and not confirmed jamming, which limits its reliability and the ability to make a definitive judgment.",
+      "reason": "The evidence provided is derived from ADS-B data and is not confirmed as jamming. The anomaly is not corroborated and the source is not official. The low sample size and median change suggest the anomaly is not robust. The median absolute deviation indicates the data is not consistent, further reducing confidence. The source is not official, adding to the uncertainty. The anomaly is not severe, but the low confidence level suggests it should be monitored closely.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -884,7 +884,7 @@
       "corroborated": false,
       "direction": 1,
       "status": "monitor",
-      "reason": "The GPSInterference.com source provides an ADS-B-derived estimate of GNSS quality anomaly in the Eastern Mediterranean region. While the robust Z score of 1.41 indicates a moderate anomaly, the sample size of 38 and median change of -0.154 suggest a conservative interpretation. The lack of corroboration and official alert further limit the evidence's reliability. Therefore, monitoring is recommended with low confidence.",
+      "reason": "The GPSInterference.com source is an ADS-B-derived estimate not confirmed as jamming. The robust Z score is 1.41, indicating a moderate anomaly. The median change is -0.154, suggesting a slight decrease in accuracy. The median absolute deviation is 4.874, indicating a moderate spread in the data. While this is an anomaly, it is not robust enough to warrant elevation. The source is not official, and there is no corroboration. Therefore, the decision is to monitor this anomaly.",
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
@@ -1438,13 +1438,13 @@
       "severity": "Known exploited vulnerability"
     },
     {
-      "id": "noaa-kp-2026-12-24T03:00",
+      "id": "noaa-kp-2026-12-24T09:00",
       "kind": "event",
-      "title": "Observed planetary geomagnetic Kp 5.67",
+      "title": "Observed planetary geomagnetic Kp 4.0",
       "group": "global",
       "source": "NOAA Space Weather Prediction Center",
       "sourceUrl": "https://www.swpc.noaa.gov/products/planetary-k-index",
-      "observedAt": "2026-12-24T03:00:00",
+      "observedAt": "2026-12-24T09:00:00",
       "screened": false,
       "fresh": true,
       "baseline": {
@@ -1468,13 +1468,43 @@
       "severity": "Observed"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-070658055334bea784055302e9bb6bc235f54c31-002-2",
+      "id": "nws-urn-oid-2-49-0-1-840-0-3f60d69704a844bc50b25cc19f97099d2653cfc1-001-1",
       "kind": "advisory",
-      "title": "Freeze Watch — Geneva; Houston; North Walton; Central Walton; Holmes; Washington; Jackson; Inland Bay; Calhoun; Inl",
+      "title": "Flood Warning — Bucks, PA",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.002.2",
-      "observedAt": "2026-12-24T01:39:00-05:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f60d69704a844bc50b25cc19f97099d2653cfc1.001.1",
+      "observedAt": "2026-12-24T09:19:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f60d69704a844bc50b25cc19f97099d2653cfc1.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-2269b39cbf070058b74b8a07ad1c04cda0012a2a-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Litchfield, CT; Columbia, NY; Dutchess, NY; Ulster, NY",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2269b39cbf070058b74b8a07ad1c04cda0012a2a.001.1",
+      "observedAt": "2026-12-24T09:19:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1491,140 +1521,20 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.002.2"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2269b39cbf070058b74b8a07ad1c04cda0012a2a.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-070658055334bea784055302e9bb6bc235f54c31-002-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-d6842b323c2365dd0bf61653d6480358dc6f600e-001-1",
       "kind": "advisory",
-      "title": "Freeze Warning — Geneva; Houston; North Walton; Central Walton; Holmes; Washington; Jackson; Inland Bay; Calhoun; Inl",
+      "title": "Special Marine Warning — Hamlin Beach to Sodus Bay NY; Hamlin Beach to Sodus Bay NY beyond 5NM off shoreline to US-Canadian b",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.002.1",
-      "observedAt": "2026-12-24T01:39:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.002.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-070658055334bea784055302e9bb6bc235f54c31-001-3",
-      "kind": "advisory",
-      "title": "Freeze Watch — Coffee; Dale; Henry; Quitman; Clay; Randolph; Calhoun; Terrell; Early",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.001.3",
-      "observedAt": "2026-12-24T01:39:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.001.3"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-070658055334bea784055302e9bb6bc235f54c31-001-2",
-      "kind": "advisory",
-      "title": "Freeze Warning — Coffee; Dale; Henry; Quitman; Clay; Randolph; Calhoun; Terrell; Early",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.001.2",
-      "observedAt": "2026-12-24T01:39:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.001.2"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-070658055334bea784055302e9bb6bc235f54c31-003-2",
-      "kind": "advisory",
-      "title": "Freeze Watch — South Walton; Coastal Bay; Coastal Gulf; Coastal Franklin; Coastal Jefferson; Coastal Wakulla; Coast",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.003.2",
-      "observedAt": "2026-12-24T01:39:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.003.2"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-070658055334bea784055302e9bb6bc235f54c31-003-1",
-      "kind": "advisory",
-      "title": "Freeze Warning — South Walton; Coastal Bay; Coastal Gulf; Coastal Franklin; Coastal Jefferson; Coastal Wakulla; Coast",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.003.1",
-      "observedAt": "2026-12-24T01:39:00-05:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6842b323c2365dd0bf61653d6480358dc6f600e.001.1",
+      "observedAt": "2026-12-24T09:18:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1641,140 +1551,20 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.003.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6842b323c2365dd0bf61653d6480358dc6f600e.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-070658055334bea784055302e9bb6bc235f54c31-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-e20ea6a6fded262bc4d9cce32a3dbdc9c83066da-001-1",
       "kind": "advisory",
-      "title": "Freeze Watch — Coffee; Dale; Henry; Quitman; Clay; Randolph; Calhoun; Terrell; Early",
+      "title": "Flood Warning — Litchfield, CT; Dutchess, NY; Ulster, NY",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.001.1",
-      "observedAt": "2026-12-24T01:39:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-e787956ffc6fa2e42b48297fcfff123162f9fb05-001-1",
-      "kind": "advisory",
-      "title": "Flood Watch — Northern Litchfield; Southern Litchfield; Northern Berkshire; Southern Berkshire; Hamilton; Southern",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e787956ffc6fa2e42b48297fcfff123162f9fb05.001.1",
-      "observedAt": "2026-12-24T01:34:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e787956ffc6fa2e42b48297fcfff123162f9fb05.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-8e942770cfd064a947d6d063de9f5706949cc941-001-1",
-      "kind": "advisory",
-      "title": "Flood Watch — Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern S",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8e942770cfd064a947d6d063de9f5706949cc941.001.1",
-      "observedAt": "2026-12-24T01:30:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8e942770cfd064a947d6d063de9f5706949cc941.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-8a3f23484295c627039cb15c1783945f257d4cb1-001-1",
-      "kind": "advisory",
-      "title": "Flood Warning — Greene, VA; Madison, VA; Rappahannock, VA",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8a3f23484295c627039cb15c1783945f257d4cb1.001.1",
-      "observedAt": "2026-12-24T01:27:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8a3f23484295c627039cb15c1783945f257d4cb1.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-a7692e9c85df64e2b267a59282e105df227acd38-002-1",
-      "kind": "advisory",
-      "title": "High Wind Warning — Southern Penobscot; Interior Hancock; Central Washington",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a7692e9c85df64e2b267a59282e105df227acd38.002.1",
-      "observedAt": "2026-12-24T01:20:00-05:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e20ea6a6fded262bc4d9cce32a3dbdc9c83066da.001.1",
+      "observedAt": "2026-12-24T09:06:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1791,20 +1581,50 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a7692e9c85df64e2b267a59282e105df227acd38.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e20ea6a6fded262bc4d9cce32a3dbdc9c83066da.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-a7692e9c85df64e2b267a59282e105df227acd38-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-73788ea7b5ca0628bb91525afa58da68bddfc5de-002-1",
+      "kind": "advisory",
+      "title": "Flood Watch — Avery; Alexander; Catawba; Caldwell Mountains; Greater Caldwell; Burke Mountains; Greater Burke; McD",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73788ea7b5ca0628bb91525afa58da68bddfc5de.002.1",
+      "observedAt": "2026-12-24T09:05:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73788ea7b5ca0628bb91525afa58da68bddfc5de.002.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-378029670e0bb1b176c879ac3457b13b49e65411-001-1",
       "kind": "advisory",
       "title": "High Wind Warning — Coastal Hancock; Coastal Washington",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a7692e9c85df64e2b267a59282e105df227acd38.001.1",
-      "observedAt": "2026-12-24T01:20:00-05:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.378029670e0bb1b176c879ac3457b13b49e65411.001.1",
+      "observedAt": "2026-12-24T08:57:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -1821,470 +1641,20 @@
       "confidence": "low",
       "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a7692e9c85df64e2b267a59282e105df227acd38.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.378029670e0bb1b176c879ac3457b13b49e65411.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-aefe25c48a30bcc87cb0b875b1f099a62cb72355-001-1",
-      "kind": "advisory",
-      "title": "Flood Warning — Tattnall, GA; Toombs, GA",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aefe25c48a30bcc87cb0b875b1f099a62cb72355.001.1",
-      "observedAt": "2026-12-24T01:20:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aefe25c48a30bcc87cb0b875b1f099a62cb72355.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-03a5958fce6fb276280f5306ea013157f4a9556c-001-1",
-      "kind": "advisory",
-      "title": "Flood Warning — Evans, GA",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.03a5958fce6fb276280f5306ea013157f4a9556c.001.1",
-      "observedAt": "2026-12-24T01:20:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.03a5958fce6fb276280f5306ea013157f4a9556c.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-c5a3c2c8e53c37e98ce8b6c31c85b2ee7fdcf4dc-001-1",
-      "kind": "advisory",
-      "title": "High Wind Warning — Northern New London; Southern New London; Northwest Suffolk; Northeast Suffolk; Southwest Suffolk; S",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c5a3c2c8e53c37e98ce8b6c31c85b2ee7fdcf4dc.001.1",
-      "observedAt": "2026-12-24T01:18:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c5a3c2c8e53c37e98ce8b6c31c85b2ee7fdcf4dc.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-2c4dba3940b08c91b1459ecf85ed13dc923b06f3-001-1",
-      "kind": "advisory",
-      "title": "Flood Watch — Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobsco",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c4dba3940b08c91b1459ecf85ed13dc923b06f3.001.1",
-      "observedAt": "2026-12-24T01:17:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c4dba3940b08c91b1459ecf85ed13dc923b06f3.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-84b2fbd188e1e1e91e8ab72ccac8c0cfc2ea472e-001-1",
-      "kind": "advisory",
-      "title": "Flood Warning — Cumberland, PA; Perry, PA",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.84b2fbd188e1e1e91e8ab72ccac8c0cfc2ea472e.001.1",
-      "observedAt": "2026-12-24T01:17:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.84b2fbd188e1e1e91e8ab72ccac8c0cfc2ea472e.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-eaf9a8c81f08f9ce37ae48723cce71e77430e5eb-001-1",
-      "kind": "advisory",
-      "title": "Storm Warning — Coastal Waters from Stonington, ME to Port Clyde, ME out 25 NM; Penobscot Bay; Coastal Waters from P",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eaf9a8c81f08f9ce37ae48723cce71e77430e5eb.001.1",
-      "observedAt": "2026-12-24T01:17:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eaf9a8c81f08f9ce37ae48723cce71e77430e5eb.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-2b3648326aa456e9cd29a37536162412c6996246-001-1",
-      "kind": "advisory",
-      "title": "Winter Storm Warning — South Washington Cascades",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b3648326aa456e9cd29a37536162412c6996246.001.1",
-      "observedAt": "2026-12-23T22:14:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b3648326aa456e9cd29a37536162412c6996246.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-76122dce3ca81c311e5450f951763419a4569167-001-1",
-      "kind": "advisory",
-      "title": "Storm Warning — Intra Coastal Waters from Schoodic Point, ME to Stonington, ME",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.76122dce3ca81c311e5450f951763419a4569167.001.1",
-      "observedAt": "2026-12-24T01:14:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.76122dce3ca81c311e5450f951763419a4569167.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-76122dce3ca81c311e5450f951763419a4569167-003-1",
-      "kind": "advisory",
-      "title": "Storm Warning — Waters from Eastport ME to Schoodic Point ME from 25 to 60 NM or the Hague Line; Waters from Schoodi",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.76122dce3ca81c311e5450f951763419a4569167.003.1",
-      "observedAt": "2026-12-24T01:14:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.76122dce3ca81c311e5450f951763419a4569167.003.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-76122dce3ca81c311e5450f951763419a4569167-002-1",
-      "kind": "advisory",
-      "title": "Storm Warning — Coastal Waters from Eastport, ME to Schoodic Point, ME out 25 NM; Coastal Waters from Schoodic Point",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.76122dce3ca81c311e5450f951763419a4569167.002.1",
-      "observedAt": "2026-12-24T01:14:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.76122dce3ca81c311e5450f951763419a4569167.002.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-82ba55a876020a474356a0e763aded672883f68c-001-1",
-      "kind": "advisory",
-      "title": "High Wind Warning — Northern Franklin; Southern Franklin; Western Clinton; Western Essex; Lamoille; Eastern Franklin; Ea",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.001.1",
-      "observedAt": "2026-12-24T01:12:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82ba55a876020a474356a0e763aded672883f68c.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-b29616e1eb2ddcbdb49cc81f4a0e8b6d52d11aab-001-1",
-      "kind": "advisory",
-      "title": "Special Marine Warning — Maumee Bay to Reno Beach OH; Reno Beach to The Islands OH; The Islands to Vermilion OH; Detroit Rive",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b29616e1eb2ddcbdb49cc81f4a0e8b6d52d11aab.001.1",
-      "observedAt": "2026-12-24T01:12:00-05:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b29616e1eb2ddcbdb49cc81f4a0e8b6d52d11aab.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-a414fe541e3159c88d731a935ec95bed9b2f4db4-001-1",
-      "kind": "advisory",
-      "title": "Flood Warning — Harrison, MS",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a414fe541e3159c88d731a935ec95bed9b2f4db4.001.1",
-      "observedAt": "2026-12-24T00:08:00-06:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a414fe541e3159c88d731a935ec95bed9b2f4db4.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-cbc4a38b295fb0eb1c2f0332f3b147a294e73c61-001-1",
-      "kind": "advisory",
-      "title": "Flood Warning — Harrison, MS",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbc4a38b295fb0eb1c2f0332f3b147a294e73c61.001.1",
-      "observedAt": "2026-12-24T00:05:00-06:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
-      "confidence": "low",
-      "modelReviewed": true,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbc4a38b295fb0eb1c2f0332f3b147a294e73c61.001.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-955f8f341c2a0235349f5a776950d2d8f07833ac-003-1",
-      "kind": "advisory",
-      "title": "Storm Warning — Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Poi",
-      "group": "US",
-      "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.955f8f341c2a0235349f5a776950d2d8f07833ac.003.1",
-      "observedAt": "2026-12-23T22:04:00-08:00",
-      "screened": true,
-      "fresh": true,
-      "baseline": {
-        "status": "not-applicable",
-        "sampleSize": 0,
-        "robustZ": null
-      },
-      "anomalous": false,
-      "needsReview": true,
-      "status": "monitor",
-      "sector": null,
-      "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
-      "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.955f8f341c2a0235349f5a776950d2d8f07833ac.003.1"
-      ],
-      "gate": "official-advisory-only",
-      "officialAlert": true,
-      "severity": "Severe"
-    },
-    {
-      "id": "nws-urn-oid-2-49-0-1-840-0-955f8f341c2a0235349f5a776950d2d8f07833ac-005-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-4a3f04683f994c27f63a8e47b4bd193dd21846d1-004-1",
       "kind": "advisory",
       "title": "Storm Warning — Northern Inland Waters Including The San Juan Islands",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.955f8f341c2a0235349f5a776950d2d8f07833ac.005.1",
-      "observedAt": "2026-12-23T22:04:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4a3f04683f994c27f63a8e47b4bd193dd21846d1.004.1",
+      "observedAt": "2026-12-24T05:57:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2297,24 +1667,24 @@
       "status": "monitor",
       "sector": null,
       "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.955f8f341c2a0235349f5a776950d2d8f07833ac.005.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4a3f04683f994c27f63a8e47b4bd193dd21846d1.004.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-955f8f341c2a0235349f5a776950d2d8f07833ac-004-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-378029670e0bb1b176c879ac3457b13b49e65411-002-1",
       "kind": "advisory",
-      "title": "Storm Warning — East Entrance U.S. Waters Strait Of Juan De Fuca",
+      "title": "High Wind Warning — Southern Penobscot; Interior Hancock; Central Washington",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.955f8f341c2a0235349f5a776950d2d8f07833ac.004.1",
-      "observedAt": "2026-12-23T22:04:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.378029670e0bb1b176c879ac3457b13b49e65411.002.1",
+      "observedAt": "2026-12-24T08:57:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2327,24 +1697,24 @@
       "status": "monitor",
       "sector": null,
       "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.955f8f341c2a0235349f5a776950d2d8f07833ac.004.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.378029670e0bb1b176c879ac3457b13b49e65411.002.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-2b6619c107bac9cf3672e6b6ed7eb1b2b362d828-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-8cdce0e1e1c2f0641afcc2c8d05ae1f3f1836f68-002-1",
       "kind": "advisory",
-      "title": "Freeze Warning — Assumption; St. James; St. John The Baptist; Upper Lafourche; Lower Lafourche; Upper Terrebonne; Low",
+      "title": "Freeze Watch — Webb; Duval; Jim Wells; Inland Kleberg; Inland Nueces; Inland San Patricio; Inland Refugio; Inland C",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b6619c107bac9cf3672e6b6ed7eb1b2b362d828.001.1",
-      "observedAt": "2026-12-24T00:03:00-06:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cdce0e1e1c2f0641afcc2c8d05ae1f3f1836f68.002.1",
+      "observedAt": "2026-12-24T07:56:00-06:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2357,24 +1727,24 @@
       "status": "monitor",
       "sector": null,
       "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b6619c107bac9cf3672e6b6ed7eb1b2b362d828.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cdce0e1e1c2f0641afcc2c8d05ae1f3f1836f68.002.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-24b45b983abdf5e71ca3f1ff731021bc1db92962-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-8cdce0e1e1c2f0641afcc2c8d05ae1f3f1836f68-001-1",
       "kind": "advisory",
-      "title": "Flood Watch — Tyrrell; Mainland Dare; Mainland Hyde; Jones; Pamlico; Southern Craven; West Carteret; East Carteret",
+      "title": "Freeze Watch — La Salle; McMullen; Live Oak; Bee; Goliad; Victoria",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.24b45b983abdf5e71ca3f1ff731021bc1db92962.001.1",
-      "observedAt": "2026-12-24T01:03:00-05:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cdce0e1e1c2f0641afcc2c8d05ae1f3f1836f68.001.1",
+      "observedAt": "2026-12-24T07:56:00-06:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2387,24 +1757,24 @@
       "status": "monitor",
       "sector": null,
       "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.24b45b983abdf5e71ca3f1ff731021bc1db92962.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cdce0e1e1c2f0641afcc2c8d05ae1f3f1836f68.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-c934d250cad9ffbb95696cbacc643fe8fdd85ee2-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-87bef0a2391c79a39dea697cc063354a3a0223fc-001-1",
       "kind": "advisory",
-      "title": "Flash Flood Warning — Berrien, GA; Brooks, GA; Colquitt, GA; Cook, GA; Grady, GA; Lanier, GA; Lowndes, GA; Thomas, GA",
+      "title": "Flood Warning — Berkeley, SC; Georgetown, SC; Williamsburg, SC",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c934d250cad9ffbb95696cbacc643fe8fdd85ee2.001.1",
-      "observedAt": "2026-12-24T01:01:00-05:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.87bef0a2391c79a39dea697cc063354a3a0223fc.001.1",
+      "observedAt": "2026-12-24T08:55:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2421,20 +1791,20 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c934d250cad9ffbb95696cbacc643fe8fdd85ee2.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.87bef0a2391c79a39dea697cc063354a3a0223fc.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-fc24ad045290a0322d6fc7df323ff519b128a56a-002-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-d7afcbc35ce14a637385147ee5fcf4e6cf3e549e-001-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Northern Panhandle; Northeast Mountains",
+      "title": "Flood Warning — Hunterdon, NJ; Mercer, NJ; Middlesex, NJ; Morris, NJ; Somerset, NJ; Bucks, PA",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc24ad045290a0322d6fc7df323ff519b128a56a.002.1",
-      "observedAt": "2026-12-23T22:00:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d7afcbc35ce14a637385147ee5fcf4e6cf3e549e.001.1",
+      "observedAt": "2026-12-24T08:54:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2447,24 +1817,24 @@
       "status": "monitor",
       "sector": null,
       "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc24ad045290a0322d6fc7df323ff519b128a56a.002.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d7afcbc35ce14a637385147ee5fcf4e6cf3e549e.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-fc24ad045290a0322d6fc7df323ff519b128a56a-001-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-a55f6f973f899dde0cd0e00f20cdcdccdaef0a19-003-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Western Chelan County",
+      "title": "Storm Warning — Coastal waters from Cape Falcon to Cape Foulweather OR out 10 nm; Coastal waters from Cape Foulweath",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc24ad045290a0322d6fc7df323ff519b128a56a.001.1",
-      "observedAt": "2026-12-23T22:00:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a55f6f973f899dde0cd0e00f20cdcdccdaef0a19.003.1",
+      "observedAt": "2026-12-24T05:53:00-08:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2477,24 +1847,54 @@
       "status": "monitor",
       "sector": null,
       "corroborated": false,
-      "reason": "Awaiting a valid AI review; not escalated",
-      "confidence": "unassessed",
-      "modelReviewed": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc24ad045290a0322d6fc7df323ff519b128a56a.001.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a55f6f973f899dde0cd0e00f20cdcdccdaef0a19.003.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
       "severity": "Severe"
     },
     {
-      "id": "nws-urn-oid-2-49-0-1-840-0-fc24ad045290a0322d6fc7df323ff519b128a56a-003-1",
+      "id": "nws-urn-oid-2-49-0-1-840-0-a55f6f973f899dde0cd0e00f20cdcdccdaef0a19-004-1",
       "kind": "advisory",
-      "title": "Winter Storm Warning — Central Panhandle Mountains",
+      "title": "Storm Warning — Waters from Cape Falcon to Cape Foulweather OR from 10 to 60 nm; Waters from Cape Foulweather to Flo",
       "group": "US",
       "source": "NOAA National Weather Service",
-      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc24ad045290a0322d6fc7df323ff519b128a56a.003.1",
-      "observedAt": "2026-12-23T22:00:00-08:00",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a55f6f973f899dde0cd0e00f20cdcdccdaef0a19.004.1",
+      "observedAt": "2026-12-24T05:53:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a55f6f973f899dde0cd0e00f20cdcdccdaef0a19.004.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-a086d290d28ff86ccb2fb07127970c00da24887d-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — New Castle, DE; Bucks, PA; Chester, PA; Delaware, PA; Montgomery, PA; Philadelphia, PA",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a086d290d28ff86ccb2fb07127970c00da24887d.001.1",
+      "observedAt": "2026-12-24T08:50:00-05:00",
       "screened": true,
       "fresh": true,
       "baseline": {
@@ -2511,7 +1911,607 @@
       "confidence": "unassessed",
       "modelReviewed": false,
       "evidence": [
-        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc24ad045290a0322d6fc7df323ff519b128a56a.003.1"
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a086d290d28ff86ccb2fb07127970c00da24887d.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-650416873f47de7fc7a4f81ae52168f2210d2ccf-002-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Grafton, NH",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.650416873f47de7fc7a4f81ae52168f2210d2ccf.002.1",
+      "observedAt": "2026-12-24T08:47:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.650416873f47de7fc7a4f81ae52168f2210d2ccf.002.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-650416873f47de7fc7a4f81ae52168f2210d2ccf-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Oxford, ME",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.650416873f47de7fc7a4f81ae52168f2210d2ccf.001.1",
+      "observedAt": "2026-12-24T08:47:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.650416873f47de7fc7a4f81ae52168f2210d2ccf.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-650416873f47de7fc7a4f81ae52168f2210d2ccf-004-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Belknap, NH; Grafton, NH",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.650416873f47de7fc7a4f81ae52168f2210d2ccf.004.1",
+      "observedAt": "2026-12-24T08:47:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.650416873f47de7fc7a4f81ae52168f2210d2ccf.004.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-650416873f47de7fc7a4f81ae52168f2210d2ccf-003-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Cumberland, ME; Oxford, ME; Carroll, NH",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.650416873f47de7fc7a4f81ae52168f2210d2ccf.003.1",
+      "observedAt": "2026-12-24T08:47:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.650416873f47de7fc7a4f81ae52168f2210d2ccf.003.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4959b9cf2387dc7150ca1059f80f8f632baa101b-003-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Franklin, ME; Somerset, ME",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4959b9cf2387dc7150ca1059f80f8f632baa101b.003.1",
+      "observedAt": "2026-12-24T08:47:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4959b9cf2387dc7150ca1059f80f8f632baa101b.003.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4959b9cf2387dc7150ca1059f80f8f632baa101b-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Grafton, NH",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4959b9cf2387dc7150ca1059f80f8f632baa101b.001.1",
+      "observedAt": "2026-12-24T08:47:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4959b9cf2387dc7150ca1059f80f8f632baa101b.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4959b9cf2387dc7150ca1059f80f8f632baa101b-002-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Androscoggin, ME; Franklin, ME; Oxford, ME",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4959b9cf2387dc7150ca1059f80f8f632baa101b.002.1",
+      "observedAt": "2026-12-24T08:47:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4959b9cf2387dc7150ca1059f80f8f632baa101b.002.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-e145b293887c1ecb9c8ff95426beea0523821f43-001-1",
+      "kind": "advisory",
+      "title": "Special Marine Warning — Hamlin Beach to Sodus Bay NY; Hamlin Beach to Sodus Bay NY beyond 5NM off shoreline to US-Canadian b",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e145b293887c1ecb9c8ff95426beea0523821f43.001.1",
+      "observedAt": "2026-12-24T08:46:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e145b293887c1ecb9c8ff95426beea0523821f43.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-30d87afde4e9e1e7acaa585730c49a7ee08a8ac3-001-1",
+      "kind": "advisory",
+      "title": "Flash Flood Warning — Fairfield, CT; New Haven, CT; Bergen, NJ; Essex, NJ; Hudson, NJ; Passaic, NJ; Union, NJ; Orange, NY;",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.30d87afde4e9e1e7acaa585730c49a7ee08a8ac3.001.1",
+      "observedAt": "2026-12-24T08:46:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.30d87afde4e9e1e7acaa585730c49a7ee08a8ac3.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-77e1ef648041c2f3faf89283596895bf51d578e9-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Adams, PA",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77e1ef648041c2f3faf89283596895bf51d578e9.001.1",
+      "observedAt": "2026-12-24T08:44:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77e1ef648041c2f3faf89283596895bf51d578e9.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-2b0b2b038afb650ecbb5b0bae5927e753c933ec5-002-1",
+      "kind": "advisory",
+      "title": "Flood Watch — Clallam, WA",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b0b2b038afb650ecbb5b0bae5927e753c933ec5.002.1",
+      "observedAt": "2026-12-24T05:43:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Active official local weather safety warning; the source severity does not demonstrate an abnormal systemic or geopolitical event. Monitored in Early Warning. Follow the original NWS link for safety instructions.",
+      "confidence": "low",
+      "modelReviewed": true,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b0b2b038afb650ecbb5b0bae5927e753c933ec5.002.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-873619a2205f0bc791edfc1cbd1cb39fbcd6a9cd-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Isle of Wight, VA; Southampton, VA; York, VA; City of Chesapeake, VA; City of Franklin, VA; City of ",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.873619a2205f0bc791edfc1cbd1cb39fbcd6a9cd.001.1",
+      "observedAt": "2026-12-24T08:36:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.873619a2205f0bc791edfc1cbd1cb39fbcd6a9cd.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-aed219b31896fdb017c0a9094d2c21a4ae6cfdf0-001-2",
+      "kind": "advisory",
+      "title": "High Wind Warning — Northern Berkshire; Eastern Rensselaer; Bennington",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed219b31896fdb017c0a9094d2c21a4ae6cfdf0.001.2",
+      "observedAt": "2026-12-24T08:29:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed219b31896fdb017c0a9094d2c21a4ae6cfdf0.001.2"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-2b40afb0a50ea91fedcd42cd4868c62a2b76f1b4-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Mason, WA",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b40afb0a50ea91fedcd42cd4868c62a2b76f1b4.001.1",
+      "observedAt": "2026-12-24T05:25:00-08:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b40afb0a50ea91fedcd42cd4868c62a2b76f1b4.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-968c61cee0233a84d270646d0aa4215ce0f62bae-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Bryan, GA; Bulloch, GA; Evans, GA; Liberty, GA; Long, GA; Tattnall, GA",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.968c61cee0233a84d270646d0aa4215ce0f62bae.001.1",
+      "observedAt": "2026-12-24T08:24:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.968c61cee0233a84d270646d0aa4215ce0f62bae.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-e2f021d0bb39133b01fae80a267c365be9b789c1-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Okaloosa, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e2f021d0bb39133b01fae80a267c365be9b789c1.001.1",
+      "observedAt": "2026-12-24T07:16:00-06:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e2f021d0bb39133b01fae80a267c365be9b789c1.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-93e34efb9a1eb3c75b81cf5c4d4763e8959b66c0-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Covington, AL; Escambia, AL; Okaloosa, FL; Santa Rosa, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.93e34efb9a1eb3c75b81cf5c4d4763e8959b66c0.001.1",
+      "observedAt": "2026-12-24T07:15:00-06:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.93e34efb9a1eb3c75b81cf5c4d4763e8959b66c0.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-4faaed539a0e1aeafee2eb6ba1c52fba8ac3d2da-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Okaloosa, FL; Santa Rosa, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4faaed539a0e1aeafee2eb6ba1c52fba8ac3d2da.001.1",
+      "observedAt": "2026-12-24T07:13:00-06:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4faaed539a0e1aeafee2eb6ba1c52fba8ac3d2da.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-40e9f5dbe80d955fda41fc0ec127cfba257a49ee-001-1",
+      "kind": "advisory",
+      "title": "Flash Flood Warning — Carteret, NC; Craven, NC; Jones, NC",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.40e9f5dbe80d955fda41fc0ec127cfba257a49ee.001.1",
+      "observedAt": "2026-12-24T08:13:00-05:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.40e9f5dbe80d955fda41fc0ec127cfba257a49ee.001.1"
+      ],
+      "gate": "official-advisory-only",
+      "officialAlert": true,
+      "severity": "Severe"
+    },
+    {
+      "id": "nws-urn-oid-2-49-0-1-840-0-a364367d23bcfd3d2b75e0afca024a347e0fa5e9-001-1",
+      "kind": "advisory",
+      "title": "Flood Warning — Baldwin, AL; Escambia, FL",
+      "group": "US",
+      "source": "NOAA National Weather Service",
+      "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a364367d23bcfd3d2b75e0afca024a347e0fa5e9.001.1",
+      "observedAt": "2026-12-24T07:12:00-06:00",
+      "screened": true,
+      "fresh": true,
+      "baseline": {
+        "status": "not-applicable",
+        "sampleSize": 0,
+        "robustZ": null
+      },
+      "anomalous": false,
+      "needsReview": true,
+      "status": "monitor",
+      "sector": null,
+      "corroborated": false,
+      "reason": "Awaiting a valid AI review; not escalated",
+      "confidence": "unassessed",
+      "modelReviewed": false,
+      "evidence": [
+        "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a364367d23bcfd3d2b75e0afca024a347e0fa5e9.001.1"
       ],
       "gate": "official-advisory-only",
       "officialAlert": true,
