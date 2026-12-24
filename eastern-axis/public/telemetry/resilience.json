@@ -121,26 +121,8 @@
       "title": "Threat-actor claims / underground corroboration"
     }
   ],
-  "checkedAt": "2026-12-23T21:35:45.271444Z",
+  "checkedAt": "2026-12-24T01:55:27.109447Z",
   "history": [
-    {
-      "alerts": 0,
-      "checkedAt": "2026-12-07T11:30:37.584239Z",
-      "errors": 0,
-      "observed": 12,
-      "samples": {
-        "cloudflare-edge.dnsMs": 0.8,
-        "cloudflare-edge.handshakeMs": 26.7,
-        "github-web.dnsMs": 0.4,
-        "github-web.handshakeMs": 41.5,
-        "google-identity.dnsMs": 1.2,
-        "google-identity.handshakeMs": 42.2,
-        "microsoft-identity.dnsMs": 75.0,
-        "microsoft-identity.handshakeMs": 127.6,
-        "ripe-cloudflare.bgpUpdateCount": 2.0
-      },
-      "screenings": 0
-    },
     {
       "alerts": 0,
       "checkedAt": "2026-12-08T00:48:02.991637Z",
@@ -1028,6 +1010,25 @@
         "ripe-google.bgpUpdateCount": 2.0
       },
       "screenings": 0
+    },
+    {
+      "alerts": 0,
+      "checkedAt": "2026-12-24T01:55:27.109447Z",
+      "errors": 0,
+      "observed": 13,
+      "samples": {
+        "cloudflare-edge.dnsMs": 1.4,
+        "cloudflare-edge.handshakeMs": 21.4,
+        "github-web.dnsMs": 0.6,
+        "github-web.handshakeMs": 19.9,
+        "google-identity.dnsMs": 1.8,
+        "google-identity.handshakeMs": 20.5,
+        "microsoft-identity.dnsMs": 86.6,
+        "microsoft-identity.handshakeMs": 27.3,
+        "ripe-cloudflare.bgpUpdateCount": 2.0,
+        "ripe-google.bgpUpdateCount": 2.0
+      },
+      "screenings": 0
     }
   ],
   "incidents": [],
@@ -1046,10 +1047,10 @@
   "observations": [
     {
       "category": "dns_tls",
-      "certDaysRemaining": 79.1,
-      "checkedAt": "2026-12-23T21:35:29.805910Z",
-      "dnsMs": 74.4,
-      "handshakeMs": 245.6,
+      "certDaysRemaining": 77.9,
+      "checkedAt": "2026-12-24T01:55:06.785290Z",
+      "dnsMs": 86.6,
+      "handshakeMs": 27.3,
       "id": "microsoft-identity",
       "provider": "microsoft",
       "scope": "one GitHub-hosted runner, not worldwide",
@@ -1060,10 +1061,10 @@
     },
     {
       "category": "dns_tls",
-      "certDaysRemaining": 60.5,
-      "checkedAt": "2026-12-23T21:35:30.169949Z",
-      "dnsMs": 2.2,
-      "handshakeMs": 39.1,
+      "certDaysRemaining": 60.3,
+      "checkedAt": "2026-12-24T01:55:06.941922Z",
+      "dnsMs": 1.8,
+      "handshakeMs": 20.5,
       "id": "google-identity",
       "provider": "google",
       "scope": "one GitHub-hosted runner, not worldwide",
@@ -1074,10 +1075,10 @@
     },
     {
       "category": "dns_tls",
-      "certDaysRemaining": 51.5,
-      "checkedAt": "2026-12-23T21:35:30.211689Z",
-      "dnsMs": 1.6,
-      "handshakeMs": 29.6,
+      "certDaysRemaining": 51.3,
+      "checkedAt": "2026-12-24T01:55:06.964738Z",
+      "dnsMs": 1.4,
+      "handshakeMs": 21.4,
       "id": "cloudflare-edge",
       "provider": "cloudflare",
       "scope": "one GitHub-hosted runner, not worldwide",
@@ -1088,10 +1089,10 @@
     },
     {
       "category": "dns_tls",
-      "certDaysRemaining": 35.1,
-      "checkedAt": "2026-12-23T21:35:30.243192Z",
+      "certDaysRemaining": 34.9,
+      "checkedAt": "2026-12-24T01:55:06.988102Z",
       "dnsMs": 0.6,
-      "handshakeMs": 43.8,
+      "handshakeMs": 19.9,
       "id": "github-web",
       "provider": "github",
       "scope": "one GitHub-hosted runner, not worldwide",
@@ -1102,7 +1103,7 @@
     },
     {
       "category": "regional_http",
-      "checkedAt": "2026-12-23T21:35:30.287856Z",
+      "checkedAt": "2026-12-24T01:55:07.009076Z",
       "failedRegions": 0,
       "id": "globalping-microsoft",
       "provider": "microsoft",
@@ -1111,7 +1112,7 @@
           "asn": 36352,
           "country": "US",
           "httpStatus": 200,
-          "latencyMs": 312,
+          "latencyMs": 324,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1119,15 +1120,15 @@
           "asn": 24940,
           "country": "DE",
           "httpStatus": 200,
-          "latencyMs": 524,
+          "latencyMs": 166,
           "probeStatus": "finished",
           "state": "reachable"
         },
         {
-          "asn": 16276,
+          "asn": 31898,
           "country": "SG",
           "httpStatus": 200,
-          "latencyMs": 692,
+          "latencyMs": 98,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1135,15 +1136,15 @@
           "asn": 31898,
           "country": "BR",
           "httpStatus": 200,
-          "latencyMs": 178,
+          "latencyMs": 150,
           "probeStatus": "finished",
           "state": "reachable"
         },
         {
-          "asn": 37153,
+          "asn": 136907,
           "country": "ZA",
           "httpStatus": 200,
-          "latencyMs": 691,
+          "latencyMs": 800,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1151,7 +1152,7 @@
           "asn": 31898,
           "country": "AU",
           "httpStatus": 200,
-          "latencyMs": 35,
+          "latencyMs": 33,
           "probeStatus": "finished",
           "state": "reachable"
         }
@@ -1164,7 +1165,7 @@
     },
     {
       "category": "regional_http",
-      "checkedAt": "2026-12-23T21:35:33.245933Z",
+      "checkedAt": "2026-12-24T01:55:09.363493Z",
       "failedRegions": 0,
       "id": "globalping-google",
       "provider": "google",
@@ -1173,7 +1174,7 @@
           "asn": 36352,
           "country": "US",
           "httpStatus": 302,
-          "latencyMs": 133,
+          "latencyMs": 98,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1181,15 +1182,15 @@
           "asn": 24940,
           "country": "DE",
           "httpStatus": 302,
-          "latencyMs": 52,
+          "latencyMs": 50,
           "probeStatus": "finished",
           "state": "reachable"
         },
         {
-          "asn": 16509,
+          "asn": 31898,
           "country": "SG",
           "httpStatus": 302,
-          "latencyMs": 27,
+          "latencyMs": 29,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1197,15 +1198,15 @@
           "asn": 31898,
           "country": "BR",
           "httpStatus": 302,
-          "latencyMs": 325,
+          "latencyMs": 965,
           "probeStatus": "finished",
           "state": "reachable"
         },
         {
-          "asn": 37153,
+          "asn": 61138,
           "country": "ZA",
           "httpStatus": 302,
-          "latencyMs": 1362,
+          "latencyMs": 1153,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1213,7 +1214,7 @@
           "asn": 31898,
           "country": "AU",
           "httpStatus": 302,
-          "latencyMs": 310,
+          "latencyMs": 305,
           "probeStatus": "finished",
           "state": "reachable"
         }
@@ -1226,7 +1227,7 @@
     },
     {
       "category": "regional_http",
-      "checkedAt": "2026-12-23T21:35:36.115477Z",
+      "checkedAt": "2026-12-24T01:55:11.542739Z",
       "failedRegions": 0,
       "id": "globalping-cloudflare",
       "provider": "cloudflare",
@@ -1235,7 +1236,7 @@
           "asn": 36352,
           "country": "US",
           "httpStatus": 200,
-          "latencyMs": 165,
+          "latencyMs": 162,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1243,15 +1244,15 @@
           "asn": 24940,
           "country": "DE",
           "httpStatus": 200,
-          "latencyMs": 56,
+          "latencyMs": 46,
           "probeStatus": "finished",
           "state": "reachable"
         },
         {
-          "asn": 14061,
+          "asn": 59253,
           "country": "SG",
           "httpStatus": 200,
-          "latencyMs": 41,
+          "latencyMs": 696,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1259,7 +1260,7 @@
           "asn": 31898,
           "country": "BR",
           "httpStatus": 200,
-          "latencyMs": 211,
+          "latencyMs": 177,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1267,7 +1268,7 @@
           "asn": 37153,
           "country": "ZA",
           "httpStatus": 200,
-          "latencyMs": 253,
+          "latencyMs": 232,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1275,7 +1276,7 @@
           "asn": 31898,
           "country": "AU",
           "httpStatus": 200,
-          "latencyMs": 47,
+          "latencyMs": 46,
           "probeStatus": "finished",
           "state": "reachable"
         }
@@ -1288,7 +1289,7 @@
     },
     {
       "category": "regional_http",
-      "checkedAt": "2026-12-23T21:35:39.148990Z",
+      "checkedAt": "2026-12-24T01:55:14.017723Z",
       "failedRegions": 0,
       "id": "globalping-github",
       "provider": "github",
@@ -1305,15 +1306,15 @@
           "asn": 24940,
           "country": "DE",
           "httpStatus": 200,
-          "latencyMs": 28,
+          "latencyMs": 31,
           "probeStatus": "finished",
           "state": "reachable"
         },
         {
-          "asn": 16276,
+          "asn": 8888,
           "country": "SG",
           "httpStatus": 200,
-          "latencyMs": 36,
+          "latencyMs": 38,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1326,10 +1327,10 @@
           "state": "reachable"
         },
         {
-          "asn": 37153,
+          "asn": 136907,
           "country": "ZA",
           "httpStatus": 200,
-          "latencyMs": 56,
+          "latencyMs": 37,
           "probeStatus": "finished",
           "state": "reachable"
         },
@@ -1337,7 +1338,7 @@
           "asn": 31898,
           "country": "AU",
           "httpStatus": 200,
-          "latencyMs": 18,
+          "latencyMs": 16,
           "probeStatus": "finished",
           "state": "reachable"
         }
@@ -1349,10 +1350,10 @@
       "title": "github.com external HTTP reachability"
     },
     {
-      "bgpUpdateCount": 1,
+      "bgpUpdateCount": 2,
       "bgpWindowHours": 1,
       "category": "bgp_rpki",
-      "checkedAt": "2026-12-23T21:35:40.386944Z",
+      "checkedAt": "2026-12-24T01:55:16.775589Z",
       "expectedOrigin": "AS13335",
       "id": "ripe-cloudflare",
       "prefix": "1.1.1.0/24",
@@ -1368,7 +1369,7 @@
       "bgpUpdateCount": 2,
       "bgpWindowHours": 1,
       "category": "bgp_rpki",
-      "checkedAt": "2026-12-23T21:35:41.540645Z",
+      "checkedAt": "2026-12-24T01:55:20.493886Z",
       "expectedOrigin": "AS15169",
       "id": "ripe-google",
       "prefix": "8.8.8.0/24",
@@ -1382,7 +1383,7 @@
     },
     {
       "category": "traffic",
-      "checkedAt": "2026-12-23T21:35:44.287428Z",
+      "checkedAt": "2026-12-24T01:55:26.614068Z",
       "id": "radar-traffic",
       "provider": "cloudflare",
       "scope": "Radar observational coverage, not global exhaustive coverage",
@@ -1393,17 +1394,17 @@
     },
     {
       "category": "grid_frequency",
-      "checkedAt": "2026-12-23T21:35:44.287459Z",
-      "deviationHz": -0.035,
+      "checkedAt": "2026-12-24T01:55:26.614101Z",
+      "deviationHz": 0.063,
       "expectedHz": 50.0,
-      "frequencyHz": 49.965,
+      "frequencyHz": 50.063,
       "id": "elexon-gb-frequency",
       "provider": "elexon",
-      "sampleAgeSeconds": 119,
-      "sampleCount": 73,
+      "sampleAgeSeconds": 102,
+      "sampleCount": 74,
       "scope": "Great Britain only. Frequency is not UPS availability, load shedding or worldwide grid state.",
       "source": "Elexon BMRS / National Energy System Operator",
-      "sourceTime": "2026-12-23T21:33:45Z",
+      "sourceTime": "2026-12-24T01:53:45Z",
       "sourceUrl": "https://bmrs.elexon.co.uk/rolling-system-frequency",
       "status": "observed",
       "title": "Great Britain transmission grid frequency",
@@ -1411,7 +1412,7 @@
     },
     {
       "category": "ixp_directory",
-      "checkedAt": "2026-12-23T21:35:44.986083Z",
+      "checkedAt": "2026-12-24T01:55:26.951466Z",
       "exchange": "AMS-IX",
       "exchangeId": 26,
       "id": "peeringdb-amsix",
@@ -1424,10 +1425,10 @@
     },
     {
       "category": "pki_transport",
-      "checkedAt": "2026-12-23T21:35:45.161155Z",
+      "checkedAt": "2026-12-24T01:55:27.097171Z",
       "httpStatus": 200,
       "id": "gts-crl-transport",
-      "latencyMs": 110.1,
+      "latencyMs": 12.1,
       "provider": "google-trust-services",
       "requestMethod": "HEAD",
       "scope": "HTTP HEAD to a pinned official root CRL distribution point. No OCSP query, signature validation, revocation decision, or CA request-volume monitoring.",
