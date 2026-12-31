@@ -1,28 +1,24 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-31T07:15:20Z",
+  "checkedAt": "2026-12-31T20:10:47Z",
   "status": "ok",
   "metrics": [
     {
       "id": "sofr-rate",
       "label": "US secured overnight financing rate",
-      "value": 4.21,
-      "previous": 4.22,
-      "period": "2026-12-29",
-      "previousPeriod": "2026-12-28",
+      "value": 4.2,
+      "previous": 4.21,
+      "period": "2026-12-30",
+      "previousPeriod": "2026-12-29",
       "interval": "daily",
       "unit": "% annualized",
       "group": "US",
       "compareMode": "basis-points",
-      "changePct": -0.237,
+      "changePct": -0.238,
       "changeBps": -1.0,
       "source": "Federal Reserve Bank of New York",
       "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/sofr",
       "history": [
-        {
-          "period": "2026-12-15",
-          "value": 4.2
-        },
         {
           "period": "2026-12-16",
           "value": 4.18
@@ -58,29 +54,29 @@
         {
           "period": "2026-12-29",
           "value": 4.21
+        },
+        {
+          "period": "2026-12-30",
+          "value": 4.2
         }
       ]
     },
     {
       "id": "sofr-volume",
       "label": "SOFR overnight repo transaction volume",
-      "value": 3277.0,
-      "previous": 3246.0,
-      "period": "2026-12-29",
-      "previousPeriod": "2026-12-28",
+      "value": 3247.0,
+      "previous": 3277.0,
+      "period": "2026-12-30",
+      "previousPeriod": "2026-12-29",
       "interval": "daily",
       "unit": "US$ billions",
       "group": "US",
       "compareMode": "percent",
-      "changePct": 0.955,
+      "changePct": -0.915,
       "changeBps": null,
       "source": "Federal Reserve Bank of New York",
       "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/sofr",
       "history": [
-        {
-          "period": "2026-12-15",
-          "value": 3336.0
-        },
         {
           "period": "2026-12-16",
           "value": 3297.0
@@ -116,6 +112,10 @@
         {
           "period": "2026-12-29",
           "value": 3277.0
+        },
+        {
+          "period": "2026-12-30",
+          "value": 3247.0
         }
       ]
     },
@@ -4649,6 +4649,16 @@
       "scope": "Worldwide vulnerability context, not country incident attribution",
       "events": [
         {
+          "id": "cisa-kev-CVE-2026-160777",
+          "title": "Halo Service Solutions HaloPSA — CVE-2026-160777",
+          "observedAt": "2026-12-31",
+          "group": "global",
+          "severity": "Known exploited vulnerability",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "officialAlert": false,
+          "note": "CISA KEV listing confirms exploitation in the wild, not a breach of a particular organization."
+        },
+        {
           "id": "cisa-kev-CVE-2026-107105",
           "title": "Trellix Trellix HX Console — CVE-2026-107105",
           "observedAt": "2026-12-30",
@@ -4787,16 +4797,6 @@
           "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "officialAlert": false,
           "note": "CISA KEV listing confirms exploitation in the wild, not a breach of a particular organization."
-        },
-        {
-          "id": "cisa-kev-CVE-2026-155261",
-          "title": "Rocket Software Rocket Terminal Emulator — CVE-2026-155261",
-          "observedAt": "2026-12-28",
-          "group": "global",
-          "severity": "Known exploited vulnerability",
-          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-          "officialAlert": false,
-          "note": "CISA KEV listing confirms exploitation in the wild, not a breach of a particular organization."
         }
       ]
     },
@@ -4807,9 +4807,9 @@
       "scope": "Planetary Kp observations; not localized outage evidence",
       "events": [
         {
-          "id": "noaa-kp-2026-12-31T03:00",
-          "title": "Observed planetary geomagnetic Kp 3.33",
-          "observedAt": "2026-12-31T03:00:00",
+          "id": "noaa-kp-2026-12-31T15:00",
+          "title": "Observed planetary geomagnetic Kp 3.67",
+          "observedAt": "2026-12-31T15:00:00",
           "group": "global",
           "severity": "Observed",
           "sourceUrl": "https://www.swpc.noaa.gov/products/planetary-k-index",
@@ -4825,157 +4825,476 @@
       "scope": "U.S. active severe/extreme advisories; bounded first 100 per severity; not complete coverage",
       "events": [
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-9077b85c7f44dbb58fcd4b12bfc7450890c706b5-006-1",
-          "title": "High Wind Watch — Parker Valley; Kofa; Yuma; Central La Paz; Southeast Yuma County; Gila River Valley; Palo Verde Vall",
-          "observedAt": "2026-12-31T00:00:00-07:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-312aae049df9f983d805f1937b55aaade82a80dd-001-1",
+          "title": "Winter Storm Warning — Southern Mountains",
+          "observedAt": "2026-12-31T12:55:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9077b85c7f44dbb58fcd4b12bfc7450890c706b5.006.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.312aae049df9f983d805f1937b55aaade82a80dd.001.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T15:30:00-07:00",
+          "expiresAt": "2027-01-01T04:00:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-7df9ed1fb001a489621389126c426c377b6be504-015-1",
-          "title": "Storm Warning — West of Barren Islands Including Kamishak Bay",
-          "observedAt": "2026-12-30T21:58:00-09:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-64cf80cac67359547291f90b42d10ac66d9beb08-001-1",
+          "title": "High Wind Watch — Sacramento Mountains Above 7500 Feet",
+          "observedAt": "2026-12-31T12:53:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7df9ed1fb001a489621389126c426c377b6be504.015.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.64cf80cac67359547291f90b42d10ac66d9beb08.001.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T10:15:00-09:00",
+          "expiresAt": "2026-12-31T23:00:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-7df9ed1fb001a489621389126c426c377b6be504-015-2",
-          "title": "Heavy Freezing Spray Warning — West of Barren Islands Including Kamishak Bay",
-          "observedAt": "2026-12-30T21:58:00-09:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-64cf80cac67359547291f90b42d10ac66d9beb08-002-1",
+          "title": "High Wind Watch — East Slopes Sacramento Mountains Below 7500 Feet",
+          "observedAt": "2026-12-31T12:53:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7df9ed1fb001a489621389126c426c377b6be504.015.2",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.64cf80cac67359547291f90b42d10ac66d9beb08.002.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T10:15:00-09:00",
+          "expiresAt": "2026-12-31T23:00:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-7df9ed1fb001a489621389126c426c377b6be504-022-2",
-          "title": "Heavy Freezing Spray Warning — Shelikof Strait",
-          "observedAt": "2026-12-30T21:58:00-09:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-6daeea3c89031c4cf6c73223655cf500f0182655-001-1",
+          "title": "Flood Warning — Sonoma, CA",
+          "observedAt": "2026-12-31T11:43:00-08:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7df9ed1fb001a489621389126c426c377b6be504.022.2",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6daeea3c89031c4cf6c73223655cf500f0182655.001.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T10:15:00-09:00",
+          "expiresAt": "2026-12-31T18:30:00-08:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-ff5954120b82024107c321688ed8d68d5397e240-001-1",
-          "title": "Special Marine Warning — Coastal Waters from Point Arena to Point Reyes California out to 10 nm; Coastal Waters from Point Re",
-          "observedAt": "2026-12-30T22:57:00-08:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-ffa86d208628faa68df1505f77f4e752cbadda73-001-2",
+          "title": "Winter Storm Warning — White Mountains of Graham and Greenlee Counties including Hannagan Meadow",
+          "observedAt": "2026-12-31T12:32:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ff5954120b82024107c321688ed8d68d5397e240.001.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffa86d208628faa68df1505f77f4e752cbadda73.001.2",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T00:00:00-08:00",
+          "expiresAt": "2026-12-31T20:45:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-85cf4fc27dc760a635d539e77aa918080d197c1a-001-1",
-          "title": "Winter Storm Watch — Eastern San Juan Mountains Above 10000 Ft",
-          "observedAt": "2026-12-30T23:35:00-07:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-e9feaad41651671fdd75d6e348ca43f7d9cf16ce-001-1",
+          "title": "Flood Watch — San Diego County Coastal Areas; San Diego County Inland Valleys",
+          "observedAt": "2026-12-31T11:24:00-08:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.85cf4fc27dc760a635d539e77aa918080d197c1a.001.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9feaad41651671fdd75d6e348ca43f7d9cf16ce.001.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T07:45:00-07:00",
+          "expiresAt": "2027-01-01T04:30:00-08:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-7d4ad6249b8479b95afd507cfb78a63bc7b264cd-001-1",
-          "title": "Flood Warning — Santa Barbara, CA; Ventura, CA",
-          "observedAt": "2026-12-30T22:33:00-08:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-4f45e5350a4f5665a5287f6d8f326a2905d5883b-002-1",
+          "title": "Winter Storm Watch — Beaverhead/Lemhi Highlands; Lost River Valleys; Lost River Range; Sun Valley Region; Big Lost Highla",
+          "observedAt": "2026-12-31T12:10:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7d4ad6249b8479b95afd507cfb78a63bc7b264cd.001.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f45e5350a4f5665a5287f6d8f326a2905d5883b.002.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T00:30:00-08:00",
+          "expiresAt": "2027-01-01T03:30:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-bbb5dbb6becc24ce97f0f3959a788acf49f6bcad-001-1",
-          "title": "Winter Storm Watch — Tusas Mountains Including Chama",
-          "observedAt": "2026-12-30T23:19:00-07:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-4f45e5350a4f5665a5287f6d8f326a2905d5883b-001-1",
+          "title": "Winter Storm Warning — Marsh and Arbon Highlands; Bear River Range; Blackfoot Mountains; Caribou Range",
+          "observedAt": "2026-12-31T12:10:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bbb5dbb6becc24ce97f0f3959a788acf49f6bcad.001.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f45e5350a4f5665a5287f6d8f326a2905d5883b.001.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T10:15:00-07:00",
+          "expiresAt": "2027-01-01T03:30:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-323196e025e4086804427260a31e30146bf73b9c-002-1",
-          "title": "Winter Storm Watch — Southwest San Juan Mountains",
-          "observedAt": "2026-12-30T22:52:00-07:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-73e7d3f37d1d82272124fd30be8be0974937368f-004-1",
+          "title": "Flood Watch — Southwestern Humboldt; Northeastern Interior Humboldt; Southeastern Interior Humboldt",
+          "observedAt": "2026-12-31T10:59:00-08:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.323196e025e4086804427260a31e30146bf73b9c.002.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73e7d3f37d1d82272124fd30be8be0974937368f.004.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T11:45:00-07:00",
+          "expiresAt": "2027-01-01T03:00:00-08:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-7a59bbc8a70b771a0c0d0a33f958fe02cc7a6c0e-001-1",
+          "id": "nws-urn-oid-2-49-0-1-840-0-73e7d3f37d1d82272124fd30be8be0974937368f-002-1",
+          "title": "Flood Watch — Northern Lake; Western Lake; Southwestern Lake; Eastern Lake",
+          "observedAt": "2026-12-31T10:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73e7d3f37d1d82272124fd30be8be0974937368f.002.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T03:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-73e7d3f37d1d82272124fd30be8be0974937368f-001-1",
+          "title": "Flood Watch — Coastal Mendocino; Northwestern Interior Mendocino; Northeastern Interior Mendocino; Southwestern In",
+          "observedAt": "2026-12-31T10:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73e7d3f37d1d82272124fd30be8be0974937368f.001.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T03:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-73e7d3f37d1d82272124fd30be8be0974937368f-003-1",
+          "title": "Flood Watch — Northern Coastal Humboldt",
+          "observedAt": "2026-12-31T10:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73e7d3f37d1d82272124fd30be8be0974937368f.003.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T03:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-3f6316049afc580d0831531987789206523db27f-001-1",
           "title": "Flood Watch — San Diego County Coastal Areas",
-          "observedAt": "2026-12-30T21:42:00-08:00",
+          "observedAt": "2026-12-31T10:58:00-08:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7a59bbc8a70b771a0c0d0a33f958fe02cc7a6c0e.001.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f6316049afc580d0831531987789206523db27f.001.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T05:45:00-08:00",
+          "expiresAt": "2027-01-01T02:00:00-08:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-bd27d56d6e7d490d3d1aa669cd1bb54bd4a4256b-001-1",
-          "title": "Winter Storm Warning — Southern Trinity",
-          "observedAt": "2026-12-30T21:28:00-08:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-6df0cee6dca4b6209de2ab6e858fc6af44f0dab7-002-2",
+          "title": "Winter Storm Warning — Western Mogollon Rim; Eastern Mogollon Rim",
+          "observedAt": "2026-12-31T11:56:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd27d56d6e7d490d3d1aa669cd1bb54bd4a4256b.001.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6df0cee6dca4b6209de2ab6e858fc6af44f0dab7.002.2",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T11:00:00-08:00",
+          "expiresAt": "2027-01-01T13:15:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-bd27d56d6e7d490d3d1aa669cd1bb54bd4a4256b-003-1",
-          "title": "Winter Storm Warning — Northwestern and Central Trinity; Northeastern Trinity",
-          "observedAt": "2026-12-30T21:28:00-08:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-6df0cee6dca4b6209de2ab6e858fc6af44f0dab7-003-2",
+          "title": "Winter Storm Warning — White Mountains",
+          "observedAt": "2026-12-31T11:56:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd27d56d6e7d490d3d1aa669cd1bb54bd4a4256b.003.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6df0cee6dca4b6209de2ab6e858fc6af44f0dab7.003.2",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T11:00:00-08:00",
+          "expiresAt": "2027-01-01T13:15:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-bd27d56d6e7d490d3d1aa669cd1bb54bd4a4256b-002-1",
-          "title": "Winter Storm Warning — Northeastern Interior Mendocino",
-          "observedAt": "2026-12-30T21:28:00-08:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-6df0cee6dca4b6209de2ab6e858fc6af44f0dab7-001-2",
+          "title": "Winter Storm Warning — Kaibab Plateau",
+          "observedAt": "2026-12-31T11:56:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd27d56d6e7d490d3d1aa669cd1bb54bd4a4256b.002.1",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6df0cee6dca4b6209de2ab6e858fc6af44f0dab7.001.2",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T11:00:00-08:00",
+          "expiresAt": "2027-01-01T13:15:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         },
         {
-          "id": "nws-urn-oid-2-49-0-1-840-0-2986d5090b155ca750e57e1238ce13391d29a2cd-002-2",
-          "title": "Winter Storm Warning — San Diego County Mountains",
-          "observedAt": "2026-12-30T21:24:00-08:00",
+          "id": "nws-urn-oid-2-49-0-1-840-0-ac079abbf0693b1fe9c5aeea4ca151769c953fe7-002-1",
+          "title": "Winter Storm Watch — Southwest San Juan Mountains",
+          "observedAt": "2026-12-31T11:48:00-07:00",
           "group": "US",
           "severity": "Severe",
-          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2986d5090b155ca750e57e1238ce13391d29a2cd.002.2",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ac079abbf0693b1fe9c5aeea4ca151769c953fe7.002.1",
           "officialAlert": true,
-          "expiresAt": "2026-12-31T06:15:00-08:00",
+          "expiresAt": "2027-01-01T15:30:00-07:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-7f0896b84d9aad0d55562f8bf4dbd8ca8c7daa0b-001-2",
+          "title": "High Wind Warning — Western Pima County Including Ajo/Organ Pipe Cactus National Monument",
+          "observedAt": "2026-12-31T11:47:00-07:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f0896b84d9aad0d55562f8bf4dbd8ca8c7daa0b.001.2",
+          "officialAlert": true,
+          "expiresAt": "2026-12-31T20:00:00-07:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-7f0896b84d9aad0d55562f8bf4dbd8ca8c7daa0b-002-2",
+          "title": "High Wind Warning — Tohono O'odham Nation including Sells; Baboquivari Mountains including Kitt Peak",
+          "observedAt": "2026-12-31T11:47:00-07:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f0896b84d9aad0d55562f8bf4dbd8ca8c7daa0b.002.2",
+          "officialAlert": true,
+          "expiresAt": "2026-12-31T20:00:00-07:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-cdf6691f9a65a89ee72a34716294942ebe7e4244-001-1",
+          "title": "Flood Watch — Apple and Lucerne Valleys",
+          "observedAt": "2026-12-31T10:47:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cdf6691f9a65a89ee72a34716294942ebe7e4244.001.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T05:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-37d95436637937bc58688bf20cc5dda3219444be-004-1",
+          "title": "Winter Storm Watch — Western Siskiyou County",
+          "observedAt": "2026-12-31T10:32:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37d95436637937bc58688bf20cc5dda3219444be.004.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T04:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-37d95436637937bc58688bf20cc5dda3219444be-005-1",
+          "title": "Winter Storm Watch — South Central Siskiyou County; North Central and Southeast Siskiyou County",
+          "observedAt": "2026-12-31T10:32:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37d95436637937bc58688bf20cc5dda3219444be.005.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T04:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-acd278418581968a4978aa5236e76f4c04bc47b7-003-1",
+          "title": "Flood Warning — Chesterfield, VA; Dinwiddie, VA; City of Petersburg, VA",
+          "observedAt": "2026-12-31T13:24:00-05:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.acd278418581968a4978aa5236e76f4c04bc47b7.003.1",
+          "officialAlert": true,
+          "expiresAt": "2026-12-31T21:00:00-05:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-acd278418581968a4978aa5236e76f4c04bc47b7-004-1",
+          "title": "Flood Warning — Charles City, VA; New Kent, VA",
+          "observedAt": "2026-12-31T13:24:00-05:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.acd278418581968a4978aa5236e76f4c04bc47b7.004.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T01:30:00-05:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-acd278418581968a4978aa5236e76f4c04bc47b7-007-1",
+          "title": "Flood Warning — Southampton, VA; Sussex, VA",
+          "observedAt": "2026-12-31T13:24:00-05:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.acd278418581968a4978aa5236e76f4c04bc47b7.007.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T01:30:00-05:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-acd278418581968a4978aa5236e76f4c04bc47b7-005-1",
+          "title": "Flood Warning — Amelia, VA; Chesterfield, VA; Powhatan, VA",
+          "observedAt": "2026-12-31T13:24:00-05:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.acd278418581968a4978aa5236e76f4c04bc47b7.005.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T01:30:00-05:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-acd278418581968a4978aa5236e76f4c04bc47b7-006-1",
+          "title": "Flood Warning — Greensville, VA; Sussex, VA",
+          "observedAt": "2026-12-31T13:24:00-05:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.acd278418581968a4978aa5236e76f4c04bc47b7.006.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T01:30:00-05:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-40891907391a2aa8fcb15ef4eaa3a723e0b819e6-001-1",
+          "title": "Flood Watch — Joshua Tree NP West; Joshua Tree NP East; Chiriaco Summit",
+          "observedAt": "2026-12-31T10:20:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.40891907391a2aa8fcb15ef4eaa3a723e0b819e6.001.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T01:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-40891907391a2aa8fcb15ef4eaa3a723e0b819e6-004-1",
+          "title": "Flood Watch — Cave Creek/New River; New River Mesa; Rio Verde/Salt River; Tonto Basin; Mazatzal Mountains; Pinal/S",
+          "observedAt": "2026-12-31T10:20:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.40891907391a2aa8fcb15ef4eaa3a723e0b819e6.004.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T01:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-40891907391a2aa8fcb15ef4eaa3a723e0b819e6-003-1",
+          "title": "Flood Watch — Parker Valley; Central La Paz; Aguila Valley; Northwest Valley; Deer Valley",
+          "observedAt": "2026-12-31T10:20:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.40891907391a2aa8fcb15ef4eaa3a723e0b819e6.003.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T01:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-40891907391a2aa8fcb15ef4eaa3a723e0b819e6-002-1",
+          "title": "Flood Watch — Imperial County Southwest; Salton Sea; Chuckwalla Mountains; Imperial County Southeast; Imperial Cou",
+          "observedAt": "2026-12-31T10:20:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.40891907391a2aa8fcb15ef4eaa3a723e0b819e6.002.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T01:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-11c6a51c9c4f1ff1c64b1a0a60d648647bad06f4-001-1",
+          "title": "High Wind Warning — Parker Valley; Kofa; Yuma; Central La Paz; Southeast Yuma County; Gila River Valley; Palo Verde Vall",
+          "observedAt": "2026-12-31T11:16:00-07:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.11c6a51c9c4f1ff1c64b1a0a60d648647bad06f4.001.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T02:30:00-07:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-69b41865d99c35fddeee8150869184352dc8d38b-001-1",
+          "title": "High Wind Watch — Guadalupe Mountains of Eddy County; Guadalupe Mountains Above 7000 Feet; Guadalupe and Delaware Moun",
+          "observedAt": "2026-12-31T11:10:00-07:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69b41865d99c35fddeee8150869184352dc8d38b.001.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-04T09:00:00-07:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-69b41865d99c35fddeee8150869184352dc8d38b-002-1",
+          "title": "High Wind Watch — Eastern Culberson County; Davis Mountains",
+          "observedAt": "2026-12-31T11:10:00-07:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69b41865d99c35fddeee8150869184352dc8d38b.002.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-03T05:00:00-07:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-cc000bd732a3970ef7f0a4660d45d8528d428c5a-002-1",
+          "title": "Flood Watch — Esmeralda and Central Nye County",
+          "observedAt": "2026-12-31T09:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc000bd732a3970ef7f0a4660d45d8528d428c5a.002.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T04:30:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-cc000bd732a3970ef7f0a4660d45d8528d428c5a-003-1",
+          "title": "Flood Watch — Owens Valley South; Owens Valley North",
+          "observedAt": "2026-12-31T09:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc000bd732a3970ef7f0a4660d45d8528d428c5a.003.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T04:30:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-cc000bd732a3970ef7f0a4660d45d8528d428c5a-006-1",
+          "title": "Flood Watch — Northwest Plateau; Lake Havasu and Fort Mohave; Lake Mead - AZ side; Lake Mohave - AZ side; Hualapai",
+          "observedAt": "2026-12-31T09:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc000bd732a3970ef7f0a4660d45d8528d428c5a.006.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T04:30:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-cc000bd732a3970ef7f0a4660d45d8528d428c5a-004-1",
+          "title": "Flood Watch — Death Valley National Park",
+          "observedAt": "2026-12-31T09:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc000bd732a3970ef7f0a4660d45d8528d428c5a.004.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T04:30:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-cc000bd732a3970ef7f0a4660d45d8528d428c5a-005-1",
+          "title": "Flood Watch — Western Mojave Desert",
+          "observedAt": "2026-12-31T09:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc000bd732a3970ef7f0a4660d45d8528d428c5a.005.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T04:30:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-cc000bd732a3970ef7f0a4660d45d8528d428c5a-001-1",
+          "title": "Flood Watch — Western Clark and Southern Nye County",
+          "observedAt": "2026-12-31T09:59:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc000bd732a3970ef7f0a4660d45d8528d428c5a.001.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T04:30:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-532e546a5db7837101c199c372a2a765adfdbaa8-001-1",
+          "title": "Flash Flood Warning — Ventura, CA",
+          "observedAt": "2026-12-31T09:47:00-08:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.532e546a5db7837101c199c372a2a765adfdbaa8.001.1",
+          "officialAlert": true,
+          "expiresAt": "2026-12-31T15:00:00-08:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-0b65a0e1516fd24b78f7d1e2a48089c3cf391dbf-005-1",
+          "title": "Winter Storm Warning — Wind River Mountains East",
+          "observedAt": "2026-12-31T10:35:00-07:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b65a0e1516fd24b78f7d1e2a48089c3cf391dbf.005.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T07:00:00-07:00",
+          "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
+        },
+        {
+          "id": "nws-urn-oid-2-49-0-1-840-0-0b65a0e1516fd24b78f7d1e2a48089c3cf391dbf-003-1",
+          "title": "Winter Storm Warning — Jackson Hole",
+          "observedAt": "2026-12-31T10:35:00-07:00",
+          "group": "US",
+          "severity": "Severe",
+          "sourceUrl": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b65a0e1516fd24b78f7d1e2a48089c3cf391dbf.003.1",
+          "officialAlert": true,
+          "expiresAt": "2027-01-01T07:00:00-07:00",
           "note": "Active NWS advisory with local area, expiry and direct official record; not global coverage."
         }
       ]
@@ -4985,10 +5304,10 @@
     {
       "repository": "curl/curl",
       "score": 8.7,
-      "published": "2026-12-30",
+      "published": "2026-12-31",
       "previousScore": 8.7,
-      "previousCheckedAt": "2026-12-30T19:52:59Z",
-      "checkedAt": "2026-12-31T07:15:24Z",
+      "previousCheckedAt": "2026-12-31T07:15:24Z",
+      "checkedAt": "2026-12-31T20:10:51Z",
       "codeReview": 0,
       "signedReleases": 10,
       "sourceUrl": "https://scorecard.dev/viewer/?uri=github.com/curl/curl",
@@ -4999,8 +5318,8 @@
       "score": 6.3,
       "published": "2026-11-30",
       "previousScore": 6.3,
-      "previousCheckedAt": "2026-12-30T19:52:59Z",
-      "checkedAt": "2026-12-31T07:15:24Z",
+      "previousCheckedAt": "2026-12-31T07:15:24Z",
+      "checkedAt": "2026-12-31T20:10:51Z",
       "codeReview": 0,
       "signedReleases": 8,
       "sourceUrl": "https://scorecard.dev/viewer/?uri=github.com/openssl/openssl",
@@ -5011,8 +5330,8 @@
       "score": 7.7,
       "published": "2026-11-30",
       "previousScore": 7.7,
-      "previousCheckedAt": "2026-12-30T19:52:59Z",
-      "checkedAt": "2026-12-31T07:15:24Z",
+      "previousCheckedAt": "2026-12-31T07:15:24Z",
+      "checkedAt": "2026-12-31T20:10:51Z",
       "codeReview": 3,
       "signedReleases": 8,
       "sourceUrl": "https://scorecard.dev/viewer/?uri=github.com/libexpat/libexpat",
@@ -5023,110 +5342,110 @@
     {
       "id": "sofr",
       "status": "ok",
-      "detail": "2 measurements; source period 2026-12-29",
-      "checkedAt": "2026-12-31T07:15:20Z"
+      "detail": "2 measurements; source period 2026-12-30",
+      "checkedAt": "2026-12-31T20:10:47Z"
     },
     {
       "id": "pink-sheet",
       "status": "ok",
       "detail": "11 measurements; source period 2026-11",
-      "checkedAt": "2026-12-31T07:15:21Z"
+      "checkedAt": "2026-12-31T20:10:48Z"
     },
     {
       "id": "fao-food",
       "status": "ok",
       "detail": "6 measurements; source period 2026-11",
-      "checkedAt": "2026-12-31T07:15:21Z"
+      "checkedAt": "2026-12-31T20:10:48Z"
     },
     {
       "id": "gps:world",
       "status": "ok",
       "detail": "1 measurements; source period 2026-12-30",
-      "checkedAt": "2026-12-31T07:15:21Z"
+      "checkedAt": "2026-12-31T20:10:48Z"
     },
     {
       "id": "gps:united-states",
       "status": "ok",
       "detail": "1 measurements; source period 2026-12-30",
-      "checkedAt": "2026-12-31T07:15:22Z"
+      "checkedAt": "2026-12-31T20:10:49Z"
     },
     {
       "id": "gps:taiwan-strait",
       "status": "ok",
       "detail": "1 measurements; source period 2026-12-30",
-      "checkedAt": "2026-12-31T07:15:22Z"
+      "checkedAt": "2026-12-31T20:10:49Z"
     },
     {
       "id": "gps:persian-gulf",
       "status": "ok",
       "detail": "1 measurements; source period 2026-12-30",
-      "checkedAt": "2026-12-31T07:15:22Z"
+      "checkedAt": "2026-12-31T20:10:49Z"
     },
     {
       "id": "gps:baltic-sea",
       "status": "ok",
       "detail": "1 measurements; source period 2026-12-30",
-      "checkedAt": "2026-12-31T07:15:22Z"
+      "checkedAt": "2026-12-31T20:10:49Z"
     },
     {
       "id": "gps:strait-of-hormuz",
       "status": "ok",
       "detail": "1 measurements; source period 2026-12-28",
-      "checkedAt": "2026-12-31T07:15:23Z"
+      "checkedAt": "2026-12-31T20:10:50Z"
     },
     {
       "id": "gps:eastern-mediterranean",
       "status": "ok",
       "detail": "1 measurements; source period 2026-12-30",
-      "checkedAt": "2026-12-31T07:15:23Z"
+      "checkedAt": "2026-12-31T20:10:50Z"
     },
     {
       "id": "gps:east-asia",
       "status": "ok",
       "detail": "1 measurements; source period 2026-12-30",
-      "checkedAt": "2026-12-31T07:15:23Z"
+      "checkedAt": "2026-12-31T20:10:50Z"
     },
     {
       "id": "usgs-significant",
       "status": "ok",
       "detail": "0 bounded source-linked event leads; not confirmed threats",
-      "checkedAt": "2026-12-31T07:15:23Z"
+      "checkedAt": "2026-12-31T20:10:50Z"
     },
     {
       "id": "cisa-kev",
       "status": "ok",
       "detail": "15 bounded source-linked event leads; not confirmed threats",
-      "checkedAt": "2026-12-31T07:15:24Z"
+      "checkedAt": "2026-12-31T20:10:50Z"
     },
     {
       "id": "noaa-space-weather",
       "status": "ok",
       "detail": "1 bounded source-linked event leads; not confirmed threats",
-      "checkedAt": "2026-12-31T07:15:24Z"
+      "checkedAt": "2026-12-31T20:10:51Z"
     },
     {
       "id": "nws-severe-1",
       "status": "ok",
-      "detail": "14 bounded source-linked event leads; not confirmed threats",
-      "checkedAt": "2026-12-31T07:15:24Z"
+      "detail": "43 bounded source-linked event leads; not confirmed threats",
+      "checkedAt": "2026-12-31T20:10:51Z"
     },
     {
       "id": "scorecard:curl/curl",
       "status": "ok",
-      "detail": "Published Scorecard 2026-12-30; current score 8.7/10",
-      "checkedAt": "2026-12-31T07:15:24Z"
+      "detail": "Published Scorecard 2026-12-31; current score 8.7/10",
+      "checkedAt": "2026-12-31T20:10:51Z"
     },
     {
       "id": "scorecard:openssl/openssl",
       "status": "ok",
       "detail": "Published Scorecard 2026-11-30; current score 6.3/10",
-      "checkedAt": "2026-12-31T07:15:24Z"
+      "checkedAt": "2026-12-31T20:10:51Z"
     },
     {
       "id": "scorecard:libexpat/libexpat",
       "status": "ok",
       "detail": "Published Scorecard 2026-11-30; current score 7.7/10",
-      "checkedAt": "2026-12-31T07:15:24Z"
+      "checkedAt": "2026-12-31T20:10:51Z"
     }
   ],
   "limitations": [
