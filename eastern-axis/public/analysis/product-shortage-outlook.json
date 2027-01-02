@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T05:53:19Z",
-  "sourceCheckedAt": "2027-01-01T20:26:23Z",
+  "generatedAt": "2027-01-02T07:02:10Z",
+  "sourceCheckedAt": "2027-01-02T07:01:46Z",
   "status": "source-dated",
   "inventoryContext": {
-    "checkedAt": "2027-01-02T05:53:17Z",
+    "checkedAt": "2027-01-02T07:02:08Z",
     "directProducts": 0,
     "sectorRatios": [
       {
@@ -92,10 +92,11 @@
     "portwatch": "observed",
     "status": "partial",
     "model": "qwen2.5:1.5b",
-    "reviewed": 2,
+    "reviewed": 1,
     "eligibleForModel": 3,
     "screened": 14,
     "errors": [
+      "sugar: ValueError",
       "fertilizer: ValueError"
     ],
     "note": "No AI rationale is used as standalone evidence or eligibility for Command Center."
@@ -109,7 +110,7 @@
     "inventoryFeeds": 4,
     "dataGaps": 2,
     "commandEligible": 0,
-    "modelReviewed": 2
+    "modelReviewed": 1
   },
   "forecasts": [
     {
@@ -130,7 +131,7 @@
       "horizonType": "planning-scenario-not-predicted-onset",
       "confidence": "limited",
       "coverage": "two-channel",
-      "modelReviewed": true,
+      "modelReviewed": false,
       "inventorySeriesAvailable": 0,
       "inventoryStockScreen": false,
       "countryScope": "global-input-proxy; destination markets unknown",
@@ -179,16 +180,7 @@
           "recentDays": 7,
           "baselineDays": 7
         }
-      ],
-      "modelAssessment": {
-        "decision": "investigate",
-        "rationale": "The observed input price decrease and increased corridor transit activity suggest a potential shortage of sugar-containing foods. Given the low score and the lack of inventory stock screening, further investigation is warranted to confirm the situation and take appropriate measures.",
-        "sourceEvidenceIds": [
-          "https://www.fao.org/worldfoodsituation/foodpricesindex",
-          "https://portwatch.imf.org/",
-          "https://portwatch.imf.org/"
-        ]
-      }
+      ]
     },
     {
       "id": "fuel",
@@ -260,7 +252,7 @@
       ],
       "modelAssessment": {
         "decision": "investigate",
-        "rationale": "The evidence of a significant price drop and a sharp increase in transit times for transport fuels suggests a potential shortage. Given the untrusted nature of the source metadata, further investigation is warranted to confirm the situation and ensure appropriate action is taken.",
+        "rationale": "The observed price change and reduced vessel transit times suggest a potential market disruption. Further investigation is warranted to confirm if there is a shortage of transport fuels.",
         "sourceEvidenceIds": [
           "https://www.worldbank.org/en/research/commodity-markets",
           "https://portwatch.imf.org/",
@@ -1186,5 +1178,5 @@
     "No calibrated shortage probabilities, verified stockout data or country-specific product exposure are available.",
     "Lack of evidence is not evidence of adequate stock."
   ],
-  "reviewedAt": "2027-01-02T05:54:38Z"
+  "reviewedAt": "2027-01-02T07:03:18Z"
 }
